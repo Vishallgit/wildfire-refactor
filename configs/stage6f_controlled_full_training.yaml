@@ -1,0 +1,57 @@
+schema_version: 1
+stage: stage6f_controlled_full_training
+
+purpose: >
+  Controlled full-training launcher for real month-region specialists using the
+  canonical Stage 6D trainer. Default mode is dry-run. The first recommended
+  full-training scope is one month at a time, with at most two regions running
+  concurrently.
+
+execution_guard:
+  default_mode: dry_run
+  execute_flag: "--execute-full-training"
+  rebuilds_stage3_stage4_or_stage5_features: false
+  selects_thresholds_or_policies: false
+  full_training_may_take_hours: true
+  no_test_label_selection_required: true
+  require_explicit_execute_flag: true
+
+parent_store:
+  root_name: canonical_monthly_feature_store_v2
+  stage6c_validation_report: stage6c_controlled_training_launcher/stage6c_validation_report.json
+  stage6c_command_plan_csv: stage6c_controlled_training_launcher/stage6c_training_command_plan.csv
+  stage6e_validation_report: stage6e_smoke_training/stage6e_validation_report.json
+
+trainer:
+  script: scripts/train_month_region_specialist.py
+
+default_training_scope:
+  months: [aug]
+  regions: [R1, R2, R3, R4, R5, R6, R7]
+  reason: "Start full training with one known month before expanding."
+
+training_execution:
+  epochs: 8
+  batch_size: 65536
+  max_parallel_regions: 2
+  skip_existing_checkpoints: true
+  command_timeout_minutes_per_region: 240
+  environment:
+    WILDFIRE_OUTPUT_ROOT: /home/ubuntu/model_outputs
+    HDF5_USE_FILE_LOCKING: "FALSE"
+    PYTHONUNBUFFERED: "1"
+
+output:
+  audit_dir: stage6f_controlled_full_training
+  docs_file: docs/stage6f_controlled_full_training_report.md
+  run_scripts_dir: run_scripts
+  logs_dir: logs
+
+validation_rules:
+  require_stage6c_ok: true
+  require_stage6e_ok: true
+  require_selected_commands_runnable: true
+  require_stage6d_execute_training_flag: true
+  require_no_feature_rebuild: true
+  require_no_policy_selection: true
+  require_no_test_label_selection: true

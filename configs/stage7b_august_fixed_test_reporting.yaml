@@ -1,0 +1,59 @@
+schema_version: 1
+stage: stage7b_august_fixed_test_reporting
+
+purpose: >
+  Fixed August test reporting after Stage 7A policy selection. Stage 7B scores
+  2021-2022 test_reporting_only rows from fixed Stage 6F checkpoints, applies
+  the frozen Stage 7A policy exactly, and reports metrics only.
+
+execution_guard:
+  trains_models: false
+  rebuilds_stage3_stage4_or_stage5_features: false
+  modifies_stage6_checkpoints: false
+  selects_thresholds_or_topk: false
+  changes_frozen_policy: false
+  uses_test_labels_for_selection: false
+  uses_test_labels_for_fixed_reporting: true
+  requires_stage7a_policy_frozen: true
+
+parent_store:
+  root_name: canonical_monthly_feature_store_v2
+  stage6f_artifacts_root: stage6f_controlled_full_training/model_artifacts
+  stage7a_policy_report: stage7a_august_policy_selection/stage7a_policy_selection_report.json
+  stage7a_selected_policy_yaml: stage7a_august_policy_selection/stage7a_selected_august_policy.yaml
+  stage7a_no_test_selection_audit: stage7a_august_policy_selection/stage7a_no_test_label_selection_audit.json
+
+default_scope:
+  month: aug
+  regions: [R1, R2, R3, R4, R5, R6, R7]
+  scoring_split: test_reporting_only
+  reporting_years: [2021, 2022]
+
+scoring:
+  batch_size: 262144
+  output_dir: stage7b_august_test_scores
+  scores_subdir: scores
+  score_npz_name: test_scores.npz
+  target_month_map_name: target_month_map.json
+  score_inventory_csv: stage7b_test_score_inventory.csv
+  score_metrics_csv: stage7b_test_score_metrics_by_region.csv
+  validation_report_json: stage7b_test_scoring_report.json
+  reproducibility_stamp_json: stage7b_scoring_reproducibility_stamp.json
+
+fixed_reporting:
+  output_dir: stage7b_august_fixed_test_reporting
+  metrics_by_region_csv: stage7b_fixed_policy_metrics_by_region.csv
+  metrics_by_target_month_csv: stage7b_fixed_policy_metrics_by_target_month.csv
+  metrics_overall_csv: stage7b_fixed_policy_metrics_overall.csv
+  applied_policy_csv: stage7b_applied_policy_by_region.csv
+  no_test_selection_audit_json: stage7b_no_test_selection_audit.json
+  validation_report_json: stage7b_fixed_reporting_report.json
+  reproducibility_stamp_json: stage7b_fixed_reporting_reproducibility_stamp.json
+
+output:
+  docs_file: docs/stage7b_august_fixed_test_reporting_report.md
+
+notes:
+  - "Stage 7B may use test labels only after the Stage 7A policy is frozen."
+  - "Stage 7B must not select or alter thresholds/top-K values."
+  - "Stage 8 will use the same frozen policy to make final plots/maps."

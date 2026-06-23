@@ -1,0 +1,94 @@
+schema_version: 1
+stage: stage5a_model_view_plan
+
+purpose: >
+  Define model-ready month-region training views from the Stage 4C canonical
+  parent feature store. Stage 5A writes contracts, manifests, and row/positive
+  count summaries only. It does not rebuild features, train models, or create
+  large materialized matrices.
+
+execution_guard:
+  default_mode: plan_only
+  writes_heavy_arrays: false
+  rebuilds_stage3_stage4_or_stage5_features: false
+  trains_models: false
+  requires_stage4c_built: true
+  refuses_if_stage4c_incomplete: true
+
+parent_store:
+  root_name: canonical_monthly_feature_store_v2
+  static_features: parent_arrays/static/x_static_features_float32.npy
+  static_feature_names: parent_arrays/static/static_feature_names.json
+  domain_region_ids: parent_arrays/static/domain_region_id_uint8.npy
+  monthly_features_template: parent_arrays/monthly/target_month_YYYY-MM/x_monthly_features_float32.npy
+  labels_template: parent_arrays/monthly/target_month_YYYY-MM/y_target_labels_uint8.npy
+  monthly_feature_names_template: parent_arrays/monthly/target_month_YYYY-MM/monthly_feature_names.json
+  stage4c_execute_result: stage4c_audits/stage4c_execute_result.json
+
+output:
+  plan_dir: stage5_model_view_plan
+  docs_file: docs/stage5_model_view_contract.md
+  view_root: model_views
+
+calendar:
+  target_months: ["2008-01", "2022-12"]
+  train_target_months: ["2008-01", "2018-12"]
+  calibration_target_months: ["2019-01", "2020-12"]
+  test_target_months_reporting_only: ["2021-01", "2022-12"]
+  month_order:
+    - jan
+    - feb
+    - mar
+    - apr
+    - may
+    - jun
+    - jul
+    - aug
+    - sep
+    - oct
+    - nov
+    - dec
+
+regions:
+  region_order: [R1, R2, R3, R4, R5, R6, R7]
+  training_scope: inside_region_only
+
+view_contract:
+  feature_assembly_order:
+    - shared_static_features
+    - monthly_features
+  row_scope: >
+    Each regional specialist only sees rows whose Stage 3/4 domain block belongs
+    to that region. Rows outside that region must behave as if they do not exist.
+  split_scope: >
+    Each month model uses only target rows for that calendar month. For example,
+    the August model trains on Aug 2008-Aug 2018, calibrates on Aug 2019-Aug
+    2020, and reports on Aug 2021-Aug 2022.
+  materialization_policy: >
+    Stage 5A does not materialize row-index arrays or model matrices. Stage 5B
+    may create a tiny smoke view, and Stage 5C may create full row-index views.
+  future_view_layout_template: model_views/MONTH_ID/REGION_ID/SPLIT/
+  future_index_file: row_index_uint32.npy
+  future_manifest_file: view_manifest.json
+
+validation_rules:
+  require_stage4c_ok: true
+  require_static_matrix_exists: true
+  require_domain_region_ids_exists: true
+  require_all_180_monthly_feature_files: true
+  require_all_180_label_files: true
+  require_feature_counts_match_stage4c:
+    static_features: 52
+    monthly_features: 356
+    full_logical_features: 408
+  require_region_ids:
+    valid_ids: [1, 2, 3, 4, 5, 6, 7]
+    forbid_region_zero_in_domain_rows: true
+    require_nonempty_regions: true
+  leakage_rules:
+    - no_feature_rebuild
+    - no_model_training
+    - no_policy_selection
+    - test_labels_counted_for_reporting_inventory_only
+    - test_labels_not_used_for_model_policy_or_threshold_selection
+

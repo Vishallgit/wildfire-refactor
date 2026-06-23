@@ -1,0 +1,111 @@
+schema_version: 1
+
+months:
+  aug:
+    month_id: aug
+    month_name: Aug
+    target_month_number: 8
+    target_calendar_year_offset_from_season_year: 0
+    anchor_month: 5
+    anchor_calendar_year_offset_from_season_year: 0
+    pair_id: augsep
+    month_category: 0.0
+  sep:
+    month_id: sep
+    month_name: Sep
+    target_month_number: 9
+    target_calendar_year_offset_from_season_year: 0
+    anchor_month: 6
+    anchor_calendar_year_offset_from_season_year: 0
+    pair_id: augsep
+    month_category: 1.0
+  oct:
+    month_id: oct
+    month_name: Oct
+    target_month_number: 10
+    target_calendar_year_offset_from_season_year: 0
+    anchor_month: 7
+    anchor_calendar_year_offset_from_season_year: 0
+    pair_id: octnov
+    month_category: 0.0
+  nov:
+    month_id: nov
+    month_name: Nov
+    target_month_number: 11
+    target_calendar_year_offset_from_season_year: 0
+    anchor_month: 8
+    anchor_calendar_year_offset_from_season_year: 0
+    pair_id: octnov
+    month_category: 1.0
+  dec:
+    month_id: dec
+    month_name: Dec
+    target_month_number: 12
+    target_calendar_year_offset_from_season_year: 0
+    anchor_month: 9
+    anchor_calendar_year_offset_from_season_year: 0
+    pair_id: decjan
+    month_category: 0.0
+  jan:
+    month_id: jan
+    month_name: Jan
+    target_month_number: 1
+    target_calendar_year_offset_from_season_year: 1
+    anchor_month: 10
+    anchor_calendar_year_offset_from_season_year: 0
+    pair_id: decjan
+    month_category: 1.0
+  feb:
+    month_id: feb
+    month_name: Feb
+    target_month_number: 2
+    target_calendar_year_offset_from_season_year: 1
+    anchor_month: 11
+    anchor_calendar_year_offset_from_season_year: 0
+    pair_id: febmar
+    month_category: 0.0
+  mar:
+    month_id: mar
+    month_name: Mar
+    target_month_number: 3
+    target_calendar_year_offset_from_season_year: 1
+    anchor_month: 12
+    anchor_calendar_year_offset_from_season_year: 0
+    pair_id: febmar
+    month_category: 1.0
+  apr:
+    month_id: apr
+    month_name: Apr
+    target_month_number: 4
+    target_calendar_year_offset_from_season_year: 1
+    anchor_month: 1
+    anchor_calendar_year_offset_from_season_year: 1
+    pair_id: aprmay
+    month_category: 0.0
+  may:
+    month_id: may
+    month_name: May
+    target_month_number: 5
+    target_calendar_year_offset_from_season_year: 1
+    anchor_month: 2
+    anchor_calendar_year_offset_from_season_year: 1
+    pair_id: aprmay
+    month_category: 1.0
+  jun:
+    month_id: jun
+    month_name: Jun
+    target_month_number: 6
+    target_calendar_year_offset_from_season_year: 1
+    anchor_month: 3
+    anchor_calendar_year_offset_from_season_year: 1
+    pair_id: junjul
+    month_category: 0.0
+  jul:
+    month_id: jul
+    month_name: Jul
+    target_month_number: 7
+    target_calendar_year_offset_from_season_year: 1
+    anchor_month: 4
+    anchor_calendar_year_offset_from_season_year: 1
+    pair_id: junjul
+    month_category: 1.0

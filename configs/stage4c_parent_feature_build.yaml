@@ -1,0 +1,110 @@
+schema_version: 1
+stage: stage4c_full_parent_feature_store_build
+
+purpose: >
+  Build the full canonical parent feature store once for Jan 2008 through Dec
+  2022, using source-month caches so future month modelling does not repeatedly
+  rebuild the same static, dynamic, and burn-history features.
+
+execution_guard:
+  default_mode: plan_only
+  required_execute_flag: "--execute-parent-feature-build"
+  required_heavy_approval_flag: "--allow-heavy-feature-rebuild"
+  writes_parent_feature_arrays: true
+  writes_production_model_roots: false
+  writes_rd_roots: false
+  refuse_without_explicit_approval: true
+
+store:
+  root_name: canonical_monthly_feature_store_v2
+  parent_arrays_dir: parent_arrays
+  source_month_cache_dir: parent_arrays/source_month_cache
+  static_dir: parent_arrays/static
+  monthly_dir: parent_arrays/monthly
+  drift_profiles_dir: drift_profiles
+  stage4c_audits_dir: stage4c_audits
+
+calendar:
+  target_months: ["2008-01", "2022-12"]
+  source_history_months: ["2006-11", "2022-09"]
+  train_target_months: ["2008-01", "2018-12"]
+  calibration_target_months: ["2019-01", "2020-12"]
+  test_target_months_reporting_only: ["2021-01", "2022-12"]
+  anchor_rule: target_month_minus_3_months
+  input_history_window_months: 12
+  max_lookback_months_from_anchor: 11
+
+output_layout:
+  shared_static:
+    x_static: parent_arrays/static/x_static_features_float32.npy
+    feature_names: parent_arrays/static/static_feature_names.json
+    manifest: parent_arrays/static/static_feature_manifest.json
+    domain_block_ids: parent_arrays/static/domain_block_id_int64.npy
+    domain_block_rows: parent_arrays/static/domain_block_row_uint16.npy
+    domain_block_cols: parent_arrays/static/domain_block_col_uint16.npy
+    domain_region_ids: parent_arrays/static/domain_region_id_uint8.npy
+    pyroregion_grid: parent_arrays/static/pyroregion_mode_block4_float32.npy
+  source_month_caches:
+    dynamic_block_mean: parent_arrays/source_month_cache/dynamic/SOURCE/YYYY-MM_block_mean_float32.npy
+    burn_history_block: parent_arrays/source_month_cache/burn_history/burned_block4_YYYY-MM_uint8.npy
+  monthly_partition:
+    x_monthly: parent_arrays/monthly/target_month_YYYY-MM/x_monthly_features_float32.npy
+    y: parent_arrays/monthly/target_month_YYYY-MM/y_target_labels_uint8.npy
+    feature_names: parent_arrays/monthly/target_month_YYYY-MM/monthly_feature_names.json
+    manifest: parent_arrays/monthly/target_month_YYYY-MM/feature_manifest.json
+    profile: parent_arrays/monthly/target_month_YYYY-MM/feature_profile_summary.csv
+  note: >
+    Static features are not copied into each monthly file. Training views should
+    concatenate shared static features with monthly features lazily.
+
+feature_counts:
+  static_features: 52
+  monthly_features: 356
+  full_logical_features: 408
+  dynamic_features: 323
+  lagged_burn_history_features: 9
+  spatial_neighborhood_features: 18
+  region_context_features: 6
+
+parallelism:
+  default_source_workers: 8
+  default_month_workers: 2
+  default_profile_workers: 4
+  max_month_workers_without_override: 2
+  memory_policy: >
+    Keep at most two full target-month monthly feature builders active at once.
+    Each builder writes features column-by-column into a memmap to avoid holding
+    the full matrix in RAM.
+
+build_steps:
+  - validate_prerequisites
+  - build_shared_static_features
+  - build_dynamic_source_month_cache
+  - build_burn_history_source_month_cache
+  - build_monthly_feature_partitions
+  - write_drift_profiles
+  - validate_outputs
+
+leakage_rules:
+  forbidden:
+    - target_month_label_as_feature
+    - post_anchor_dynamic_source_month
+    - post_anchor_burn_history
+    - calibration_or_test_distribution_for_training_normalization
+    - test_labels_for_feature_model_policy_or_threshold_selection
+  allowed:
+    - train_labels_for_training
+    - train_labels_for_drift_baseline
+    - calibration_labels_for_model_or_policy_selection
+    - test_labels_for_final_reporting_only
+
+local_sync_policy:
+  sync_by_default:
+    - manifests
+    - audits
+    - docs
+    - validation reports
+  do_not_sync_by_default:
+    - parent_arrays/static/*.npy
+    - parent_arrays/monthly/**/*.npy
+    - parent_arrays/source_month_cache/**/*.npy

@@ -1,0 +1,91 @@
+schema_version: 1
+stage: stage8a_august_final_plots
+
+purpose: >
+  Final August visual QA/reporting for the frozen Stage 7A regional policy.
+  This stage renders 2019-2022 ground truth, raw probability, frozen selected
+  policy alerts, and the R1-R7 region mask. It does not train models, rebuild
+  features, or change policies.
+
+execution_guard:
+  trains_models: false
+  rebuilds_stage3_stage4_or_stage5_features: false
+  modifies_stage6_checkpoints: false
+  selects_thresholds_or_topk: false
+  changes_frozen_policy: false
+  calibration_labels_used_for_selection: false
+  test_labels_used_for_selection: false
+  test_labels_used_only_for_fixed_visual_reporting: true
+
+parent_store:
+  root_name: canonical_monthly_feature_store_v2
+  domain_mask: masks/domain_mask_block4_uint8.npy
+  region_mask: masks/region_id_r1_r7_block4_uint8.npy
+  orientation_audit: audits/stage3_orientation_audit.json
+  stage7a_score_root: stage7a_august_calibration_scores
+  stage7b_score_root: stage7b_august_test_scores
+  frozen_policy_yaml: stage7a_august_policy_selection/stage7a_selected_august_policy.yaml
+  stage7a_no_test_selection_audit: stage7a_august_policy_selection/stage7a_no_test_label_selection_audit.json
+  stage7b_no_test_selection_audit: stage7b_august_fixed_test_reporting/stage7b_no_test_selection_audit.json
+
+default_scope:
+  month: aug
+  target_month_number: 8
+  years: [2019, 2020, 2021, 2022]
+  calibration_years: [2019, 2020]
+  test_years: [2021, 2022]
+  regions: [R1, R2, R3, R4, R5, R6, R7]
+
+score_inputs:
+  scores_subdir: scores
+  calibration_score_npz_name: calibration_scores.npz
+  test_score_npz_name: test_scores.npz
+  target_month_map_name: target_month_map.json
+  required_npz_keys: [row_id, target_month_index, score, label]
+
+plotting:
+  output_dir: stage8a_august_final_visual_review
+  plots_subdir: plots
+  contact_sheets_subdir: contact_sheets
+  audits_subdir: audits
+  metrics_subdir: metrics
+  figure_dpi: 170
+  per_year_filename_template: aug_{year}_stage8a_ground_truth_raw_probability_frozen_policy_region_mask.png
+  contact_sheet_filename: stage8a_aug_2019_2022_final_visual_review_contact_sheet.png
+  ocean_color: "#7fc4d6"
+  land_zero_color: "#efe6d2"
+  ground_truth_color: "#ff2a1a"
+  selected_alert_color: "#000000"
+  probability_cmap: plasma
+  region_colors:
+    R1: "#f8dc7d"
+    R2: "#a8d79a"
+    R3: "#c7a7df"
+    R4: "#f4ae76"
+    R5: "#f4b8ca"
+    R6: "#7fd3a3"
+    R7: "#82aee6"
+  region_names:
+    R1: R1 north/top
+    R2: R2 east/northeast
+    R3: R3 central/south
+    R4: R4 west/southwest
+    R5: R5 lower southeast mainland
+    R6: R6 upper southeast transition
+    R7: R7 Tasmania
+
+outputs:
+  visual_inventory_csv: stage8a_visual_inventory.csv
+  metrics_by_year_csv: stage8a_metrics_by_year.csv
+  orientation_audit_json: stage8a_orientation_audit.json
+  coverage_audit_json: stage8a_score_coverage_audit.json
+  no_test_selection_audit_json: stage8a_no_test_selection_audit.json
+  validation_report_json: stage8a_validation_report.json
+  reproducibility_stamp_json: stage8a_reproducibility_stamp.json
+  docs_file: docs/stage8a_august_final_plots_report.md
+
+notes:
+  - "2019-2020 use Stage 7A calibration scores with the already frozen policy applied for visualization only."
+  - "2021-2022 use Stage 7B test scores with the already frozen policy applied for fixed visual reporting only."
+  - "The display orientation is audited so R1 renders above R7. No origin='lower' plotting is used."
+  - "Any missing in-domain score pixels are filled as zero probability for display, not as ocean."

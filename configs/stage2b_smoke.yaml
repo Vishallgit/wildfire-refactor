@@ -1,0 +1,86 @@
+schema_version: 1
+stage: stage2b_tiny_feature_smoke_build
+
+purpose: >
+  Build a tiny, bounded, reviewable sample of the canonical monthly feature
+  store before any heavy Stage 3/4/5 build is allowed. The smoke build checks
+  block ordering, target label aggregation, representative static features,
+  representative dynamic 12-month windows, leakage-safe lagged burn-history
+  features, neighborhood edge handling, finite float32 output, and audit files.
+
+execution_guard:
+  default_mode: plan_only
+  required_execute_flag: "--execute-smoke-build"
+  heavy_parent_store_build_allowed: false
+  writes_parent_store: false
+  writes_production_roots: false
+
+calendar:
+  default_target_month: "2008-01"
+  anchor_rule: "target_month_minus_3_months"
+  input_history_window_months: 12
+  expected_anchor_for_default_target: "2007-10"
+  expected_source_window_for_default_target: ["2006-11", "2007-10"]
+
+block_window:
+  # Block coordinates are on the 4x4 block grid, not raw pixels.
+  # This is intentionally tiny: 90 x 120 blocks = 10,800 rows.
+  row_start: 700
+  row_count: 90
+  col_start: 1250
+  col_count: 120
+  max_block_rows: 20000
+
+source_subset:
+  static_sources:
+    - elevation
+    - slope
+    - vegetation_type
+    - pyroregion
+  dynamic_sources:
+    - fuel_e0
+    - clim_precip
+    - clim_tmax
+    - ign_observed
+
+feature_checks:
+  static_numeric_stats: ["mean", "min", "max", "std"]
+  static_categorical_stats: ["mode", "fraction_top_category"]
+  dynamic_windows:
+    - id: "anchor_value"
+      months: 1
+      stats: ["mean_block4"]
+    - id: "last_3m"
+      months: 3
+      stats: ["mean", "min", "max", "std", "sum", "last_minus_first"]
+    - id: "last_6m"
+      months: 6
+      stats: ["mean", "min", "max", "std", "sum", "last_minus_first"]
+    - id: "last_12m"
+      months: 12
+      stats: ["mean", "min", "max", "std", "sum", "last_minus_first"]
+  lagged_burn_history:
+    windows_months: [1, 3, 6, 12]
+    include_months_since_last_burn: true
+    include_same_calendar_month_prior_1y: true
+  neighborhood_burn_history:
+    neighborhoods: ["3x3", "5x5"]
+    edge_rule: "zero_pad_counts_and_ignore_out_of_slice_for_fraction_denominator"
+
+region_assignment:
+  mode: deferred_until_parent_region_mask
+  reason: >
+    The final R1-R7 production mask is a parent-store mask artifact. Stage 2B
+    validates block IDs and row order only; it must not hard-code approximate
+    plotting regions as training masks.
+
+expected_outputs:
+  plan: "stage2b_smoke_plan.json"
+  validation: "stage2b_smoke_validation_report.json"
+  manifest: "stage2b_smoke_manifest.json"
+  feature_matrix: "smoke_feature_matrix_float32.npy"
+  labels: "smoke_target_labels_uint8.npy"
+  block_ids: "smoke_block_ids_int64.npy"
+  feature_names: "smoke_feature_names.json"
+  profile_summary: "smoke_feature_profile_summary.csv"
+  leakage_audit: "stage2b_leakage_audit.json"

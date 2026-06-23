@@ -1,0 +1,11 @@
+[project]
+name = "wildfire-refactor"
+version = "0.10.0"
+description = "Dry-run-first staged wildfire prediction pipeline refactor"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["wildfire_pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = []

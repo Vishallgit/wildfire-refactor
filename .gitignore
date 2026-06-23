@@ -1,0 +1,65 @@
+# Python/runtime caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local environments and machine-specific files
+.env
+.env.*
+.venv/
+venv/
+ENV/
+.DS_Store
+Thumbs.db
+
+# Generated pipeline outputs at repo root
+stage*/
+model_outputs/
+outputs/
+plots/
+contact_sheets/
+artifacts/
+
+# Heavy model/data artifacts anywhere
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.nc
+*.nc4
+*.tif
+*.tiff
+*.parquet
+*.feather
+
+# Generated images and visual reviews
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.pdf
+
+# Logs and process markers
+*.log
+*.pid
+*.status
+*.logpath
+nohup.out
+
+# Model artifacts/checkpoints if nested under code folders
+checkpoints/
+model_artifacts/
+drift_profiles/
+parent_arrays/
+model_views/

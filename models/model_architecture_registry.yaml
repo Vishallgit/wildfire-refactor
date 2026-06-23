@@ -1,0 +1,140 @@
+version: 1
+updated: "2026-06-20"
+status: "architecture_only_retrain_required"
+reason_trained_checkpoints_removed: >
+  Final models must be retrained after adding leakage-safe lagged target-block
+  history features. Old checkpoints were trained without the corrected parent
+  feature-store logic and are no longer considered production-ready.
+
+data_contract:
+  target_prediction_months: "Jan 2008 through Dec 2022"
+  parent_feature_months_current_contract: "Nov 2006 through Sep 2022"
+  first_target_month: "2008-01"
+  first_anchor_month: "2007-10"
+  current_input_history_window_months: 12
+  earliest_required_source_history_month: "2006-11"
+  last_target_month: "2022-12"
+  last_anchor_month: "2022-09"
+  block_size: "4x4 raw pixels per model block"
+  block_target_positive_rule: "block label is positive if any raw burned pixel exists inside the 4x4 block"
+  required_new_feature_family:
+    name: "lagged_target_block_history"
+    description: >
+      Use previous known target-variable burn blocks as features, such as prior
+      same-month and recent historical burn presence/counts, only from months
+      known before the prediction cutoff.
+    leakage_rule: "No target-month or post-cutoff burned labels may be used as features."
+  heavy_feature_rebuild_requires_user_approval: true
+  raw_lambda_data_to_keep: "/lambda/nfs/operational-seasonal"
+
+splits:
+  train_target_months: "2008-01 through 2018-12"
+  drift_reference_target_months: "2008-01 through 2018-12"
+  calibration_target_months: "2019-01 through 2020-12"
+  test_target_months_reporting_only: "2021-01 through 2022-12"
+  selection_rule: "Model, hyperparameter, feature, and policy selection use train/calibration only."
+
+regions:
+  R1: "north/top"
+  R2: "east/northeast"
+  R3: "central/south"
+  R4: "west/southwest"
+  R5: "lower southeast mainland"
+  R6: "upper southeast transition"
+  R7: "Tasmania"
+
+months:
+  aug:
+    folder: "models/aug"
+    status: "retrain_required"
+    previous_final_policy_family: "F8M seven-region hybrid"
+    scripts_folder: "models/aug/scripts"
+    architecture_by_region:
+      R1: "B4-style blend baseline/policy family"
+      R2: "region-only ConvGRU/U-Net"
+      R3: "region-only tabular/logistic rescue family"
+      R4: "region-only tabular/logistic rescue family"
+      R5: "region-only ConvGRU/U-Net"
+      R6: "region-only random-forest/tabular rescue family"
+      R7: "region-only ConvGRU/U-Net"
+    previous_policy_hints:
+      R2_top_k: 250
+      R3_top_k: 500
+      R4_top_k: 150
+      R5_top_k: 100
+      R6_top_k: 100
+      R7_top_k: 2
+
+  sep:
+    folder: "models/sep"
+    status: "retrain_required"
+    previous_final_policy_family: "S10C S10A/S10B seven-region hybrid"
+    scripts_folder: "models/sep/scripts"
+    architecture_by_region:
+      R1: "S10A BCE/Dice ConvGRU/U-Net"
+      R2: "S10A BCE/Dice ConvGRU/U-Net"
+      R3: "S10B focal/Tversky ConvGRU/U-Net"
+      R4: "S10B focal/Tversky ConvGRU/U-Net"
+      R5: "S10B focal/Tversky ConvGRU/U-Net"
+      R6: "S10B focal/Tversky ConvGRU/U-Net"
+      R7: "S10B focal/Tversky ConvGRU/U-Net clipped to land/domain"
+    previous_policy_hints:
+      R4_top_k: 50
+
+  oct:
+    folder: "models/oct"
+    status: "retrain_required"
+    previous_final_policy_family: "O6C regional fine blend"
+    scripts_folder: "models/oct/scripts"
+    architecture: "O1A/O1B/O2B ConvGRU/U-Net candidates plus calibration-selected regional blend/top-k policy"
+    previous_policy_hints:
+      R2_top_k: 200
+
+  nov:
+    folder: "models/nov"
+    status: "retrain_required"
+    previous_final_policy_family: "N5C regional fine blend"
+    scripts_folder: "models/nov/scripts"
+    architecture: "N1A/N1B/N2B ConvGRU/U-Net candidates plus calibration-selected regional blend/top-k policy"
+
+  dec:
+    folder: "models/dec"
+    status: "retrain_required"
+    previous_final_policy_family: "D6B stage5 compact precision focal regional specialists"
+    scripts_folder: "models/dec/scripts"
+    architecture: "Seven region-specific ConvGRU/U-Net specialists with two-at-a-time parallel training support"
+
+  jan:
+    folder: "models/jan"
+    status: "to_be_decided"
+    architecture: "Not finalized yet. Must be selected after parent feature store rebuild and month-specific review."
+
+  feb:
+    folder: "models/feb"
+    status: "to_be_decided"
+    architecture: "Not finalized yet. Must be selected after parent feature store rebuild and month-specific review."
+
+  mar:
+    folder: "models/mar"
+    status: "to_be_decided"
+    architecture: "Not finalized yet. Must be selected after parent feature store rebuild and month-specific review."
+
+  apr:
+    folder: "models/apr"
+    status: "to_be_decided"
+    architecture: "Not finalized yet. Must be selected after parent feature store rebuild and month-specific review."
+
+  may:
+    folder: "models/may"
+    status: "to_be_decided"
+    architecture: "Not finalized yet. Must be selected after parent feature store rebuild and month-specific review."
+
+  jun:
+    folder: "models/jun"
+    status: "to_be_decided"
+    architecture: "Not finalized yet. Must be selected after parent feature store rebuild and month-specific review."
+
+  jul:
+    folder: "models/jul"
+    status: "to_be_decided"
+    architecture: "Not finalized yet. Must be selected after parent feature store rebuild and month-specific review."

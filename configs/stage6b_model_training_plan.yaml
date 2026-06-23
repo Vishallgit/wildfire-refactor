@@ -1,0 +1,76 @@
+schema_version: 1
+stage: stage6b_model_training_plan
+
+purpose: >
+  Compile the month-region model training recipe from the cleaned production
+  architecture registry and Stage 5C model views. Stage 6B is a planning and
+  validation step only; it does not train models or rebuild feature arrays.
+
+execution_guard:
+  default_mode: plan_only
+  writes_heavy_arrays: false
+  rebuilds_stage3_stage4_or_stage5_features: false
+  trains_models: false
+  selects_hyperparameters: false
+  selects_thresholds_or_policies: false
+  requires_stage5c_passed: true
+  requires_stage6a_passed: true
+
+parent_store:
+  root_name: canonical_monthly_feature_store_v2
+  stage5c_validation_report: stage5c_full_model_views/stage5c_validation_report.json
+  stage5c_model_view_inventory: stage5c_full_model_views/stage5c_model_view_inventory.csv
+  stage6a_validation_report: stage6a_training_loader_smoke/stage6a_validation_report.json
+
+inputs:
+  model_architecture_registry: models/model_architecture_registry.yaml
+  months_config: configs/months.yaml
+  region_schema: configs/region_schema.yaml
+
+output:
+  audit_dir: stage6b_model_training_plan
+  docs_file: docs/stage6b_model_training_plan.md
+
+splits:
+  train:
+    target_months: "2008-01 through 2018-12"
+    allowed_use: "model fitting and train-only normalization fitting"
+  calibration:
+    target_months: "2019-01 through 2020-12"
+    allowed_use: "model, hyperparameter, and policy selection"
+  test_reporting_only:
+    target_months: "2021-01 through 2022-12"
+    allowed_use: "fixed final reporting only"
+    forbidden_use: "model, feature, hyperparameter, threshold, policy, or normalization selection"
+
+training_contract:
+  region_scope: inside_region_only
+  expected_feature_count: 408
+  feature_source: stage5c_month_region_views
+  model_output_root_template: models/MONTH_ID/artifacts/REGION_ID
+  checkpoint_dir_name: checkpoints
+  metrics_dir_name: metrics
+  predictions_dir_name: predictions
+  plots_dir_name: plots
+  max_parallel_regions_per_month: 2
+  test_reporting_only_is_not_selection: true
+  train_calibration_selection_only: true
+
+months:
+  order: [jan, feb, mar, apr, may, jun, jul, aug, sep, oct, nov, dec]
+  known_architecture_months: [aug, sep, oct, nov, dec]
+  undecided_architecture_months: [jan, feb, mar, apr, may, jun, jul]
+
+regions:
+  order: [R1, R2, R3, R4, R5, R6, R7]
+
+validation_rules:
+  require_stage5c_ok: true
+  require_stage6a_ok: true
+  require_all_month_region_split_views: true
+  require_region_only_training_scope: true
+  require_known_month_architectures: true
+  allow_undecided_months: true
+  require_no_model_training: true
+  require_no_feature_rebuild: true
+  require_no_policy_selection: true

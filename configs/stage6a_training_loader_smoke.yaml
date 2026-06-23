@@ -1,0 +1,101 @@
+schema_version: 1
+stage: stage6a_training_loader_smoke
+
+purpose: >
+  Define and smoke-test the Stage 6 model-training loader contract. Stage 6A
+  proves that model code can read Stage 5C month-region views and lazily assemble
+  shared static features plus monthly features into 408-feature batches.
+
+execution_guard:
+  default_mode: plan_only
+  execute_flag: "--execute-loader-smoke"
+  writes_heavy_arrays: false
+  rebuilds_stage3_stage4_or_stage5_features: false
+  trains_models: false
+  selects_hyperparameters: false
+  selects_thresholds_or_policies: false
+  requires_stage4c_built: true
+  requires_stage5c_passed: true
+
+parent_store:
+  root_name: canonical_monthly_feature_store_v2
+  static_features: parent_arrays/static/x_static_features_float32.npy
+  static_feature_names: parent_arrays/static/static_feature_names.json
+  monthly_features_template: parent_arrays/monthly/target_month_YYYY-MM/x_monthly_features_float32.npy
+  monthly_feature_names_template: parent_arrays/monthly/target_month_YYYY-MM/monthly_feature_names.json
+  labels_template: parent_arrays/monthly/target_month_YYYY-MM/y_target_labels_uint8.npy
+  model_view_inventory: stage5c_full_model_views/stage5c_model_view_inventory.csv
+  stage5c_validation_report: stage5c_full_model_views/stage5c_validation_report.json
+
+output:
+  audit_dir: stage6a_training_loader_smoke
+  docs_file: docs/stage6a_training_loader_contract.md
+
+loader_contract:
+  feature_assembly_order:
+    - shared_static_features
+    - monthly_features
+  expected_static_features: 52
+  expected_monthly_features: 356
+  expected_full_features: 408
+  x_dtype: float32
+  y_dtype: uint8
+  row_index_dtype: uint32
+  model_input_layout: tabular_block_rows
+  image_or_sequence_models_may_reshape_later: true
+  no_feature_normalization_in_stage6a: true
+  normalization_selection_rule: >
+    Any future normalization/scaler fitting must use train rows only. Calibration
+    may be used for model selection. Test/reporting rows must never influence
+    model, feature, threshold, policy, or normalization selection.
+
+splits:
+  train:
+    allowed_use: "model fitting and train-only normalization fitting"
+    labels_may_be_read: true
+  calibration:
+    allowed_use: "model, hyperparameter, and policy selection"
+    labels_may_be_read: true
+  test_reporting_only:
+    allowed_use: "fixed final reporting only"
+    labels_may_be_read: true
+    forbidden_use: "model, feature, hyperparameter, threshold, policy, or normalization selection"
+
+smoke_views:
+  - month_id: aug
+    region_id: R1
+    splits: [train, calibration, test_reporting_only]
+    reason: "Known final August baseline-style region and large row index."
+  - month_id: sep
+    region_id: R2
+    splits: [train, calibration, test_reporting_only]
+    reason: "Known important September R2 specialist region."
+  - month_id: oct
+    region_id: R2
+    splits: [train, calibration, test_reporting_only]
+    reason: "October known problem region after final regional work."
+  - month_id: jan
+    region_id: R7
+    splits: [train, calibration, test_reporting_only]
+    reason: "Small Tasmania region and calendar-boundary month."
+
+sample_policy:
+  sample_rows_per_target_month: 2048
+  sample_target_months_per_view: 2
+  batch_size: 512
+  deterministic_sampling: true
+  sample_seed: 20260620
+  write_sample_batches: false
+
+validation_rules:
+  require_stage5c_ok: true
+  require_view_manifest_exists: true
+  require_row_index_resolves: true
+  require_row_index_sorted_unique: true
+  require_feature_shapes_match: true
+  require_finite_features: true
+  require_label_dtype_uint8: true
+  require_no_nan_or_inf: true
+  require_no_model_training: true
+  require_no_test_label_selection: true
+

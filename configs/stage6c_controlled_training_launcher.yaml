@@ -1,0 +1,65 @@
+schema_version: 1
+stage: stage6c_controlled_training_launcher
+
+purpose: >
+  Create the controlled Stage 6 training launcher for month-region specialists.
+  Stage 6C converts the Stage 6B month-region recipe into guarded training
+  commands and optional run scripts. By default it is dry-run only.
+
+execution_guard:
+  default_mode: dry_run
+  execute_flag: "--execute-training"
+  writes_heavy_feature_arrays: false
+  rebuilds_stage3_stage4_or_stage5_features: false
+  dry_run_trains_models: false
+  execute_mode_may_train_models: true
+  selects_thresholds_or_policies: false
+  requires_stage6b_passed: true
+  require_explicit_months_for_execute: true
+  require_explicit_regions_for_execute: true
+
+parent_store:
+  root_name: canonical_monthly_feature_store_v2
+  stage6b_validation_report: stage6b_model_training_plan/stage6b_validation_report.json
+  stage6b_training_plan_csv: stage6b_model_training_plan/stage6b_month_region_training_plan.csv
+  stage6b_parallel_plan_csv: stage6b_model_training_plan/stage6b_parallel_execution_plan.csv
+
+output:
+  audit_dir: stage6c_controlled_training_launcher
+  docs_file: docs/stage6c_controlled_training_launcher.md
+  run_scripts_dir: run_scripts
+  logs_dir: logs
+
+trainer:
+  canonical_trainer_script: scripts/train_month_region_specialist.py
+  current_adapter_status: stage5c_adapter_ready
+  note: >
+    Stage 6C must not call older month scripts directly. A trainer is runnable
+    only after it explicitly reads Stage 5C model views and the Stage 4C parent
+    feature store.
+
+training_execution:
+  max_parallel_regions: 2
+  command_python: python3
+  common_flags:
+    - "--use-stage5c-views"
+    - "--train-split"
+    - "train"
+    - "--selection-split"
+    - "calibration"
+    - "--test-split"
+    - "test_reporting_only"
+    - "--no-test-label-selection"
+    - "--write-manifest"
+    - "--write-metrics"
+  environment:
+    WILDFIRE_OUTPUT_ROOT: /home/ubuntu/model_outputs
+    HDF5_USE_FILE_LOCKING: "FALSE"
+
+validation_rules:
+  require_only_train_ready_stage6b_rows: true
+  require_inside_region_only_scope: true
+  require_trainer_adapter_for_execute: true
+  require_no_stage3_stage4_stage5_rebuild_flags: true
+  require_no_policy_selection: true
+  require_no_test_label_selection: true

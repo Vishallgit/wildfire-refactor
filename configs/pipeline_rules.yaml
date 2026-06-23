@@ -1,0 +1,196 @@
+schema_version: 1
+
+pipeline_contract:
+  name: wildfire_monthly_regional_model_pipeline
+  objective: >
+    Build reusable parent features once, then train/evaluate month-specific
+    seven-region fire prediction models without leakage or repeated accidental
+    feature rebuilding.
+  raw_data_root: /lambda/nfs/operational-seasonal
+  ephemeral_output_root: /home/ubuntu/model_outputs
+  persistent_local_outputs_policy: >
+    Save only code, configs, model checkpoints, metrics, plots, audits, and
+    small manifests locally. Do not sync heavy feature arrays locally unless
+    explicitly requested.
+
+global_year_contract:
+  static_history_start_year: 2005
+  target_label_calendar_source: derive_from_raw_target_netcdf
+  fallback_target_label_calendar_years_available: [2005, 2022]
+  modelling_target_months: ["2008-01", "2022-12"]
+  train_target_months: ["2008-01", "2018-12"]
+  calibration_target_months: ["2019-01", "2020-12"]
+  test_target_months: ["2021-01", "2022-12"]
+  legacy_season_year_fields_are_deprecated: true
+  test_usage: reporting_only
+  note: >
+    The final production rebuild uses target calendar months as the row
+    contract, not the older season-year-only experiment split. The valid
+    modelling start is Jan 2008 because every static source, dynamic source
+    month, burn-history source, and target label needed by that row exists and
+    passes shape/schema validation.
+
+production_calendar_contract:
+  first_target_month: "2008-01"
+  last_target_month: "2022-12"
+  first_anchor_month: "2007-10"
+  last_anchor_month: "2022-09"
+  earliest_required_source_history_month: "2006-11"
+  latest_required_source_history_month: "2022-09"
+  input_history_window_months: 12
+  max_lookback_months_from_anchor: 11
+  derivation: >
+    Jan 2008 target uses Oct 2007 as the latest allowed feature anchor.
+    With a 12-month source/history window, the earliest required source
+    month is Nov 2006. Dec 2022 uses Sep 2022 as the latest anchor.
+  lagged_target_feature_rule: >
+    Burned-area target blocks from prior/cutoff-safe months may be used as
+    lagged burn-history features. The target month itself and any post-cutoff
+    burned labels are forbidden as input features.
+
+stage1_inventory_contract:
+  output_dir_name: stage1_source_inventory
+  metadata_read_policy: >
+    Stage 1 may inspect file existence, HDF5/NetCDF variables, shapes, dtypes,
+    attributes, and small time/band coordinate vectors only. It must not load
+    full raster payload arrays.
+  schema_shape_policy:
+    expected_raw_grid_shape: [6800, 9000]
+    fatal_on_shape_mismatch: true
+    fatal_on_missing_variable: true
+    fatal_on_missing_file: true
+  dtype_drift_policy:
+    fatal:
+      - non_numeric_dynamic_or_target_dtype
+      - categorical_dtype_that_cannot_preserve_codes
+      - unsafe_cast_or_unknown_semantics
+    warning:
+      - float32_to_float64_if_safely_downcastable
+      - integer_width_change_if_semantics_unchanged
+    allowed:
+      - numeric_dtype_compatible_with_downstream_float32_arrays
+  missingness_policy:
+    fatal_on_internal_dynamic_month_gap: true
+    fatal_on_missing_required_source_month: true
+    fatal_on_missing_target_label_month: true
+  halt_message_policy: >
+    Preflight failures must include the target month, anchor month, required
+    lookback window, source name, and first missing month where applicable.
+
+month_cutoff_contract:
+  anchor_policy: latest_allowed_feature_month
+  target_month_to_anchor_month:
+    aug: may
+    sep: jun
+    oct: jul
+    nov: aug
+    dec: sep
+    jan: oct
+    feb: nov
+    mar: dec
+    apr: jan
+    may: feb
+    jun: mar
+    jul: apr
+  forbidden_for_each_target:
+    - target_month_label_as_feature
+    - post_anchor_dynamic_features
+    - post_cutoff_burn_history
+    - test_labels_for_model_or_policy_selection
+
+feature_source_contract:
+  complete_feature_source_rule: >
+    The first usable model row is the first target row whose full feature
+    dependency closure is available. Do not start from 2005 merely because
+    static burn history starts there. Derive the row start from the intersection
+    of all required source calendars and static files.
+  dynamic_feature_window:
+    max_lookback_months_from_anchor: 11
+    meaning: >
+      Dynamic features include up to a 12-month window ending at the anchor
+      month, so the earliest dynamic source month for a row is anchor minus
+      11 months.
+    coverage_rule: >
+      A dynamic source must cover every source month from anchor-11 through
+      anchor inclusive. Checking only the anchor month is not sufficient.
+  static_fire_history:
+    starts_at_year: 2005
+    allowed_use: >
+      Static history features may use prior burned/fire history known before
+      the target season according to the feature builder contract.
+    start_year_note: >
+      This is a source-history boundary, not the modelling-row start boundary.
+      Modelling starts later if any other required feature source starts later.
+  parent_store_principle: >
+    Build the canonical parent Stage3/Stage4/Stage5 feature arrays once for
+    all requested months/anchors, then train monthly models by selecting views
+    from that parent store.
+
+heavy_rebuild_rule:
+  stage3_stage4_stage5_rebuild_requires_user_approval: true
+  modelling_must_stop_if_required_heavy_arrays_missing: true
+  approval_flag: --allow-heavy-feature-rebuild
+  protected_roots:
+    - canonical_monthly_feature_store_v2
+    - raw_target_fireseason_2005_2022_v1
+    - raw_cell_candidate_universe_prior_aso_ge1_fireseason_v1
+    - raw_cell_dynamic_anchor_fireseason_v1
+    - raw_cell_static_history_fireseason_v1
+    - block4_shared_feature_store_fireseason_v1
+
+stages:
+  stage1_preflight:
+    purpose: >
+      Validate the exact month, cutoff, split, feature source years/months,
+      parent feature availability, storage policy, and rebuild permissions
+      before any model training or heavy data creation starts.
+    allowed_actions:
+      - load_pipeline_rules
+      - load_core_configs
+      - validate_month_cutoff
+      - compute_training_target_years
+      - compute_training_feature_source_calendar_range
+      - validate_split_contract
+      - validate_parent_feature_arrays_exist
+      - validate_region_mask
+      - write_preflight_audit_json
+      - write_preflight_checks_csv
+    forbidden_actions:
+      - build_stage3
+      - build_stage4
+      - build_stage5
+      - train_models
+      - run_predictions
+      - create_final_plots
+      - delete_outputs
+      - change_final_policy
+    audit_must_include:
+      - target_month
+      - target_calendar_year_convention
+      - latest_allowed_feature_anchor_month
+      - training_data_year_contract
+      - train_target_months_used_for_model_training
+      - train_target_calendar_range
+      - train_latest_allowed_feature_anchor_range
+      - train_dynamic_source_calendar_range
+      - train_static_history_source_year_range
+      - complete_feature_source_coverage
+      - first_valid_anchor_month_after_all_feature_sources
+      - invalid_requested_season_years_due_to_feature_source_coverage
+      - calibration_target_months
+      - calibration_target_calendar_range
+      - test_target_months_reporting_only
+      - test_target_calendar_range_reporting_only
+      - train_row_examples
+      - required_parent_arrays
+      - missing_parent_arrays
+      - heavy_rebuild_required
+      - may_start_modelling
+    pass_condition:
+      - configs_valid
+      - month_cutoff_valid
+      - split_contract_valid
+      - feature_source_calendar_range_declared
+      - required_parent_arrays_exist_or_user_approved_rebuild
+      - no_test_selection_rule_confirmed
+      - seven_region_mask_valid

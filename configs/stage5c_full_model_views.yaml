@@ -1,0 +1,66 @@
+schema_version: 1
+stage: stage5c_full_model_views
+
+purpose: >
+  Materialize the full lightweight model-view index tree for every month,
+  region, and split defined by Stage 5A. Stage 5C writes shared region row
+  indexes, per-view manifests, inventories, and validation reports. It does not
+  copy feature matrices, train models, select policies, or rebuild features.
+
+execution_guard:
+  writes_heavy_feature_arrays: false
+  rebuilds_stage3_stage4_or_stage5_features: false
+  trains_models: false
+  selects_thresholds_or_policies: false
+  requires_stage4c_built: true
+  requires_stage5a_passed: true
+  requires_stage5b_passed: true
+
+parent_store:
+  root_name: canonical_monthly_feature_store_v2
+  static_features: parent_arrays/static/x_static_features_float32.npy
+  static_feature_names: parent_arrays/static/static_feature_names.json
+  domain_region_ids: parent_arrays/static/domain_region_id_uint8.npy
+  monthly_features_template: parent_arrays/monthly/target_month_YYYY-MM/x_monthly_features_float32.npy
+  labels_template: parent_arrays/monthly/target_month_YYYY-MM/y_target_labels_uint8.npy
+  monthly_feature_names_template: parent_arrays/monthly/target_month_YYYY-MM/monthly_feature_names.json
+
+stage5a:
+  validation_report: stage5_model_view_plan/stage5a_validation_report.json
+  model_view_plan: stage5_model_view_plan/stage5a_model_view_plan.csv
+  target_month_region_counts: stage5_model_view_plan/stage5a_target_month_region_counts.csv
+
+stage5b:
+  validation_report: stage5b_smoke_views/stage5b_validation_report.json
+
+output:
+  view_root: model_views
+  shared_region_index_root: model_views/_shared_region_indexes
+  audit_dir: stage5c_full_model_views
+  docs_file: docs/stage5c_full_model_views_report.md
+
+view_contract:
+  expected_view_count: 252
+  expected_month_count: 12
+  expected_region_count: 7
+  expected_split_count: 3
+  months: [jan, feb, mar, apr, may, jun, jul, aug, sep, oct, nov, dec]
+  regions: [R1, R2, R3, R4, R5, R6, R7]
+  splits: [train, calibration, test_reporting_only]
+  row_index_dtype: uint32
+  prefer_symlink_per_view: true
+  symlink_name: row_index_uint32.npy
+  manifest_name: view_manifest.json
+  shared_index_name: row_index_uint32.npy
+  metadata_name: region_index_manifest.json
+
+validation_rules:
+  row_indexes_sorted: true
+  row_indexes_unique: true
+  all_rows_inside_region: true
+  per_view_positive_counts_match_stage5a: true
+  all_view_manifests_written: true
+  all_symlinks_or_copies_resolve: true
+  no_feature_matrix_copy: true
+  no_test_label_selection: true
+

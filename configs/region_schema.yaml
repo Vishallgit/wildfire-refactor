@@ -1,0 +1,61 @@
+schema_version: 1
+stage: stage2a_region_schema_contract
+
+region_contract:
+  region_count: 7
+  grid_level: "block4"
+  region_mask_dtype: "uint8"
+  valid_region_ids: [1, 2, 3, 4, 5, 6, 7]
+  no_region_id_for_ocean: 0
+  region_view_rule: >
+    Region-specific training and inference use only rows whose block_id falls
+    inside that region. Data outside the region must behave as if it does not
+    exist for that regional specialist.
+  shared_across_months: true
+  mask_build_stage: "stage3_or_stage5_parent_masks"
+
+regions:
+  R1:
+    id: 1
+    name: "north/top"
+    description: "Northern/top fire-season regime."
+    training_scope: "inside_region_only"
+  R2:
+    id: 2
+    name: "east/northeast"
+    description: "East and northeast coastal/inland transition regime."
+    training_scope: "inside_region_only"
+  R3:
+    id: 3
+    name: "central/south"
+    description: "Central and southern inland regime."
+    training_scope: "inside_region_only"
+  R4:
+    id: 4
+    name: "west/southwest"
+    description: "Western and southwest regime."
+    training_scope: "inside_region_only"
+  R5:
+    id: 5
+    name: "lower southeast mainland"
+    description: "Lower southeast mainland regime."
+    training_scope: "inside_region_only"
+  R6:
+    id: 6
+    name: "upper southeast transition"
+    description: "Upper southeast transition regime."
+    training_scope: "inside_region_only"
+  R7:
+    id: 7
+    name: "Tasmania"
+    description: "Tasmania regime."
+    training_scope: "inside_region_only"
+
+validation_rules:
+  all_land_blocks_must_have_region_id: true
+  all_region_ids_must_be_nonempty: true
+  region_masks_must_not_overlap: true
+  ocean_blocks_must_not_be_trainable_region_rows: true
+  merged_prediction_rule: >
+    A month-level final prediction is the union/merge of seven region-specific
+    outputs using the region mask. No region may write alerts outside its mask.

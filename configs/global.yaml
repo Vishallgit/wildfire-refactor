@@ -1,0 +1,170 @@
+schema_version: 1
+
+paths:
+  default_output_root: /home/ubuntu/model_outputs
+  output_root_env_var: WILDFIRE_OUTPUT_ROOT
+  raw_data_root: /lambda/nfs/operational-seasonal
+  raw_data_symlink: /home/ubuntu/operational-seasonal
+  legacy_model_output_root: /home/ubuntu/model_outputs
+  target_netcdf_relative_path: 0.Target_variable/MODIS_BA_nc_005_Aus.nc
+  shared_target_root: raw_target_fireseason_2005_2022_v1
+  shared_candidate_universe_root: raw_cell_candidate_universe_prior_aso_ge1_fireseason_v1
+  shared_static_history_root: raw_cell_static_history_fireseason_v1
+  shared_dynamic_anchor_root: raw_cell_dynamic_anchor_fireseason_v1
+  shared_block4_root: block4_shared_feature_store_fireseason_v1
+  canonical_monthly_feature_root: canonical_monthly_feature_store_v1
+  block4_monthly_burn_cache_root: block4_monthly_burn_cache_v1
+  output_root_note: >
+    Default outputs use local Lambda instance storage at /home/ubuntu/model_outputs
+    to avoid persistent storage cost. Outputs may be lost after instance restart
+    or termination. Never write outputs inside operational-seasonal raw-data roots.
+
+grid:
+  raw_grid_shape: [6800, 9000]
+  block_scale: 4
+  block_grid_shape: [1700, 2250]
+  total_block4_cells: 3825000
+
+years:
+  history_start_year: 2005
+  build_years: [2008, 2022]
+  train_years: [2008, 2018]
+  calibration_years: [2019, 2020]
+  test_years: [2021, 2022]
+  final_target_month_contract:
+    build_target_months: ["2008-01", "2022-12"]
+    train_target_months: ["2008-01", "2018-12"]
+    calibration_target_months: ["2019-01", "2020-12"]
+    test_target_months_reporting_only: ["2021-01", "2022-12"]
+    earliest_source_history_month: "2006-11"
+    latest_source_history_month: "2022-09"
+    note: >
+      Final production uses target calendar months as the row contract.
+      The older season-year fields are retained only for compatibility with
+      legacy helpers until Stage 2 replaces them with the canonical schema.
+
+candidate_policy: prior_ASO_count_ge_1
+
+feature_contract:
+  raw_static_history_features: 37
+  kept_static_history_features: 36
+  raw_dynamic_features: 288
+  static_block_features: 128
+  dynamic_block_features: 1152
+  month_category_features: 1
+  final_model_features: 1281
+
+lightgbm_defaults:
+  objective: binary
+  boosting_type: gbdt
+  learning_rate: 0.03
+  num_leaves: 511
+  max_depth: -1
+  min_data_in_leaf: 400
+  feature_fraction: 0.85
+  bagging_fraction: 0.85
+  bagging_freq: 1
+  lambda_l1: 0.2
+  lambda_l2: 8.0
+  verbosity: -1
+  num_threads: 64
+  force_col_wise: true
+  feature_pre_filter: false
+  seed: 20260509
+  metric:
+    - binary_logloss
+    - auc
+  num_boost_round: 2500
+  early_stopping_rounds: 200
+  log_evaluation_period: 50
+  optional_gpu_env_var: WILDFIRE_LGBM_USE_GPU
+  legacy_optional_gpu_env_var: BLOCK4_LGBM_USE_GPU
+  thread_env_var: BLOCK4_LGBM_THREADS
+
+pair_model_overrides: {}
+
+threshold_audit:
+  super_block_h: 28
+  super_block_w: 28
+  thresholds:
+    - NO_ALERT
+    - 0.05
+    - 0.10
+    - 0.15
+    - 0.20
+    - 0.25
+    - 0.30
+    - 0.35
+    - 0.40
+    - 0.45
+    - 0.50
+    - 0.55
+    - 0.60
+  objective: candidate_f1
+  include_no_alert: true
+  allow_no_alert_when_learn_has_positives: false
+  alert_package_max_csv_rows: 250000
+  policy_families:
+    - all_years_oracle
+    - learn_2010_2018_apply_all
+    - learn_2019_2020_apply_all
+    - learn_2010_2020_apply_all
+    - leave_one_year_out
+    - rolling_past_years
+    - single_learn_year_transfer
+
+final_selected_alert_policy:
+  default:
+    region_1_west_yellow:
+      min_score: 0.05
+      keep_top: 1000
+      x_min: 0.02
+      x_max: 0.58
+      y_min: 0.24
+      y_max: 0.75
+    region_2_east_yellow:
+      min_score: 0.05
+      keep_top: 1000
+      x_min: 0.58
+      x_max: 1.00
+      y_min: 0.12
+      y_max: 0.75
+    outside_yellow:
+      min_score: 0.65
+  pair_overrides:
+    augsep:
+      region_3_south_diagonal:
+        min_score: 0.05
+        keep_top: 1000
+        x_min: 0.10
+        x_max: 0.98
+        line_y_at_x_min: 0.55
+        line_y_at_x_max: 0.36
+        relation: below
+      region_4_central_box:
+        min_score: 0.05
+        keep_top: 1000
+        x_min: 0.38
+        x_max: 0.64
+        y_min: 0.42
+        y_max: 0.60
+  month_overrides: {}
+
+final_plotting_default:
+  panels:
+    - Ground Truth
+    - Raw Probability
+    - Model Prediction
+
+final_outputs:
+  plot_years: [2019, 2020, 2021, 2022]
+  focus_years: [2021, 2022]
+  plot_raw_probability: true
+  build_contact_sheets: true
+  write_alert_packages: true
+  save_maps: true
+  build_combined_all_months: false
+  require_stage7_outputs: false
+  plot_dpi: 140
+  domain_mask_plausible_min: 1800000
+  domain_mask_plausible_max: 2500000

@@ -1,0 +1,84 @@
+schema_version: 1
+stage: stage2a_drift_profile_schema_contract
+
+drift_contract:
+  baseline_reference_target_months: ["2008-01", "2018-12"]
+  calibration_comparison_target_months: ["2019-01", "2020-12"]
+  test_reporting_target_months: ["2021-01", "2022-12"]
+  future_data_comparison_rule: >
+    Future incoming data must be compared against the training baseline
+    reference distribution, not against calibration or test data.
+  baseline_selection_rule: >
+    Baseline statistics, normalization references, feature filters, and drift
+    alert thresholds must be computed only from training rows.
+
+profile_levels:
+  - global_all_train_rows
+  - month
+  - region
+  - month_region
+  - pyroregion_if_available
+
+feature_profile_stats:
+  numeric:
+    - count
+    - finite_count
+    - finite_rate
+    - missing_count
+    - missing_rate
+    - zero_count
+    - zero_rate
+    - min
+    - max
+    - mean
+    - std
+    - p01
+    - p05
+    - p10
+    - p25
+    - p50
+    - p75
+    - p90
+    - p95
+    - p99
+  categorical:
+    - count
+    - missing_rate
+    - top_category
+    - top_category_fraction
+    - category_count
+  target:
+    - positive_blocks
+    - total_land_blocks
+    - positive_rate
+    - positive_rate_by_month
+    - positive_rate_by_region
+    - positive_rate_by_month_region
+
+drift_metrics:
+  numeric:
+    - population_stability_index
+    - ks_statistic
+    - mean_shift_zscore
+    - std_ratio
+    - p50_shift
+    - p95_shift
+  categorical:
+    - category_frequency_shift
+    - jensen_shannon_distance
+  target:
+    - prevalence_ratio
+    - prevalence_difference
+
+storage_rules:
+  save_full_histograms: false
+  save_compact_histogram_bins: true
+  histogram_bins: 50
+  sample_raw_values: false
+  output_dtype_for_stats: "float64"
+
+validation_rules:
+  drift_baseline_must_use_train_only: true
+  calibration_may_be_compared_but_not_define_baseline: true
+  test_may_be_reported_but_not_define_baseline: true
+  no_future_data_can_update_baseline_without_explicit_version_bump: true
