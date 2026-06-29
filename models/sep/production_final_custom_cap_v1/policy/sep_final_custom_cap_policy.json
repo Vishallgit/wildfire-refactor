@@ -1,0 +1,146 @@
+{
+  "created_at_utc": "2026-06-29T00:42:53.370918+00:00",
+  "large_experiment_outputs_required": false,
+  "large_experiment_outputs_to_ignore": [
+    "/home/ubuntu/model_outputs/canonical_monthly_feature_store_v2/sep_region_crop_reranker_specialists/20260628_025153",
+    "/home/ubuntu/model_outputs/canonical_monthly_feature_store_v2/r7_sep_rescue_specialist/20260628_094100",
+    "/home/ubuntu/model_outputs/canonical_monthly_feature_store_v2/r7_sep_crop_reranker_fast_full/20260627_235515",
+    "/home/ubuntu/model_outputs/canonical_monthly_feature_store_v2/models/sep/custom_cap_all_region_visual_review"
+  ],
+  "month_view": "sep_v2",
+  "no_training_required": true,
+  "policy_id": "SEP_FINAL_CUSTOM_CAP_ALL_REGION_V1",
+  "production_inference_contract": {
+    "feature_stage": "Build/rebuild canonical Sep V2 features first.",
+    "score_stage": "Score using saved artifacts in this bundle and fixed region policies.",
+    "selection_stage": "Apply per-region alert caps, then union all selected cells.",
+    "test_labels_used_for_policy_choice": false,
+    "total_alert_cap_per_year": 18500
+  },
+  "r8_fallback": {
+    "csv": "/home/ubuntu/model_outputs/canonical_monthly_feature_store_v2/models/sep/production_final_custom_cap_v1/fallback/r8_train_2008_2018_top500_fire_frequency_rows.csv",
+    "history_years": [
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ],
+    "max_train_fire_count": 8,
+    "npz": "/home/ubuntu/model_outputs/canonical_monthly_feature_store_v2/models/sep/production_final_custom_cap_v1/fallback/r8_train_2008_2018_top500_fire_frequency_rows.npz",
+    "rows": 500
+  },
+  "region_policies": {
+    "R1": {
+      "alert_cap": 2500,
+      "candidate_m": 60000,
+      "candidate_source": "stage7v2_region_prior",
+      "checkpoint": "artifacts/R1/checkpoint.pt",
+      "checkpoint_manifest": "artifacts/R1/checkpoint_manifest.csv",
+      "fusion": "crop50_prior50",
+      "model_family": "p48_region_crop_pairrank",
+      "normalization_stats": "artifacts/R1/normalization_stats.npz",
+      "parameters": 593906,
+      "selected_epoch": 3
+    },
+    "R2": {
+      "alert_cap": 5000,
+      "candidate_m": 60000,
+      "candidate_source": "stage7v2_region_prior",
+      "checkpoint": "artifacts/R2/checkpoint.pt",
+      "checkpoint_manifest": "artifacts/R2/checkpoint_manifest.csv",
+      "fusion": "crop_only",
+      "model_family": "p48_region_crop_pairrank",
+      "normalization_stats": "artifacts/R2/normalization_stats.npz",
+      "parameters": 593906,
+      "selected_epoch": 7
+    },
+    "R3": {
+      "alert_cap": 4000,
+      "candidate_m": 60000,
+      "candidate_source": "stage7v2_region_prior",
+      "checkpoint": "artifacts/R3/checkpoint.pt",
+      "checkpoint_manifest": "artifacts/R3/checkpoint_manifest.csv",
+      "fusion": "crop_only",
+      "model_family": "p48_region_crop_pairrank",
+      "normalization_stats": "artifacts/R3/normalization_stats.npz",
+      "parameters": 593906,
+      "selected_epoch": 1
+    },
+    "R4": {
+      "alert_cap": 3000,
+      "candidate_m": 60000,
+      "candidate_source": "stage7v2_region_prior",
+      "checkpoint": "artifacts/R4/checkpoint.pt",
+      "checkpoint_manifest": "artifacts/R4/checkpoint_manifest.csv",
+      "fusion": "crop_only",
+      "model_family": "p48_region_crop_pairrank",
+      "normalization_stats": "artifacts/R4/normalization_stats.npz",
+      "parameters": 593906,
+      "selected_epoch": 4
+    },
+    "R5": {
+      "alert_cap": 2000,
+      "candidate_m": 60000,
+      "candidate_source": "stage7v2_region_prior",
+      "checkpoint": "artifacts/R5/checkpoint.pt",
+      "checkpoint_manifest": "artifacts/R5/checkpoint_manifest.csv",
+      "fusion": "crop_only",
+      "model_family": "p48_region_crop_pairrank",
+      "normalization_stats": "artifacts/R5/normalization_stats.npz",
+      "parameters": 593906,
+      "selected_epoch": 2
+    },
+    "R6": {
+      "alert_cap": 1000,
+      "candidate_m": 60000,
+      "candidate_source": "stage7v2_region_prior",
+      "checkpoint": "artifacts/R6/checkpoint.pt",
+      "checkpoint_manifest": "artifacts/R6/checkpoint_manifest.csv",
+      "fusion": "crop_only",
+      "model_family": "p48_region_crop_pairrank",
+      "normalization_stats": "artifacts/R6/normalization_stats.npz",
+      "parameters": 593906,
+      "selected_epoch": 2
+    },
+    "R7": {
+      "alert_cap": 500,
+      "core_crop_checkpoint": "artifacts/R7/core_crop_checkpoint.pt",
+      "core_source": "baseline_listwise_rankavg_m20000",
+      "final_rank_source": "saved_rescue_specialist_score",
+      "frozen_policy_source": "r7_sep_p48_rescue_specialist_v1__K20000__rescue2000__specialist_only",
+      "high_lgbm_rescue_source": "artifacts/R7/high_lgbm_rescue_source.joblib",
+      "high_rescue_source": "r7_sep_strong_gbdt_binary_hardmix_v2_cap5000_hw0p5_m60000",
+      "model_family": "p48_rescue_specialist",
+      "normalization_stats": "artifacts/R7/normalization_stats.npz",
+      "rescue_specialist_checkpoint": "artifacts/R7/rescue_specialist_checkpoint.pt",
+      "selected_epoch": 7
+    },
+    "R8": {
+      "alert_cap": 500,
+      "fallback_rows_csv": "fallback/r8_train_2008_2018_top500_fire_frequency_rows.csv",
+      "fallback_rows_npz": "fallback/r8_train_2008_2018_top500_fire_frequency_rows.npz",
+      "history_years": [
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "model_family": "train_history_frequency_fallback",
+      "selection_rule": "top cells by 2008-2018 September burn frequency, deterministic row_id tie break"
+    }
+  }
+}

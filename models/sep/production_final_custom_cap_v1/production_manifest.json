@@ -1,0 +1,13 @@
+{
+  "artifact_bytes": 20685964,
+  "artifact_count": 27,
+  "bundle_root": "/home/ubuntu/model_outputs/canonical_monthly_feature_store_v2/models/sep/production_final_custom_cap_v1",
+  "created_at_utc": "2026-06-29T00:42:53.370918+00:00",
+  "notes": [
+    "This bundle contains only frozen deployable artifacts and evidence.",
+    "Training sample indices, candidate-score CSVs, and exploratory run folders are not required for production inference.",
+    "Historical experiment folders were not deleted by this packager; the production runner should use this bundle only."
+  ],
+  "parent_root": "/home/ubuntu/model_outputs/canonical_monthly_feature_store_v2",
+  "policy_id": "SEP_FINAL_CUSTOM_CAP_ALL_REGION_V1"
+}
