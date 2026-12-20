@@ -1,5 +1,16 @@
 # Wildfire Prediction Production Rebuild
 
+## Start here for the 12 monthly models
+
+1. [Prepare the input folders](input_data/README.md) using the shared register of 34 predictors and one separate burned-area target.
+2. [Validate the inputs](02_data_validation/README.md) for a single month or the whole year. The guide covers installation, commands, date windows, checks and reports.
+
+The current input workflow uses 24 months of predictors per forecast. The earlier rebuild notes below describe a different prototype. Use the two guides above for the current input requirements.
+
+---
+
+## Earlier rebuild notes
+
 This repository is the cleaned production rebuild skeleton for the operational
 seasonal wildfire prediction workflow.
 

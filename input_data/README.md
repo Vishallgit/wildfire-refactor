@@ -17,5 +17,6 @@ Use this directory as a layout for the 12 monthly models. The 35 small NetCDF fi
 1. Copy the five folders into a separate data directory **outside the Git checkout**. These examples are tracked by Git. Replacing them inside this repository could expose real data in a future commit.
 2. Replace the placeholders in your working copy with the corresponding full NetCDF files. All months share one set of predictors. Keep the burned-area target separate from forecast predictors.
 3. Check that the real data cover the dates for the chosen model year and use the common 6,800 × 9,000 grid with 0.005° spacing. Check coordinates as well as array size.
+4. [Run the shared input validator](../02_data_validation/README.md) for the month or year you plan to use. Choose forecast, training or evaluation to check the correct files and dates.
 
 Every placeholder has a global `placeholder` attribute of `true` and a 2 × 3 sample grid. Time-varying examples have one illustrative date in January 2001. The small grid intentionally fails the production grid check. None of these files contain observations, weights or forecasts.
