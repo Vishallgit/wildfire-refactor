@@ -1,0 +1,2 @@
+-r ../11_performance_evaluation/requirements.txt
+Pillow>=10.1,<14

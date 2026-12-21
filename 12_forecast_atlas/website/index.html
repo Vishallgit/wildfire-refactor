@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Forecast atlas · Australian Fire Forecast</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="geography.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+<a class="skip" href="#map">Skip to map</a>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<header>
+  <div class="wrap mast">
+    <div class="brand">
+      <svg aria-hidden="true" width="38" height="38" viewBox="0 0 40 40" fill="none">
+        <path stroke="#f9ba54" stroke-width="2.6" d="M19 3C18 14 5 17 6 26c1 8 7 11 14 11 8 0 14-6 14-13 0-5-2-8-4-10-1 4-3 6-5 7 2-7 0-13-6-18Z"/>
+        <path fill="#f9ba54" d="M20 19c-1 4-7 6-7 11 0 4 3 7 7 7s7-3 7-7c0-2-1-4-2-5 0 2-1 4-3 4 1-4 0-7-2-10Z"/>
+      </svg>
+      Australian Fire Forecast
+    </div>
+    <nav aria-label="Atlas sections">
+      <a href="#forecast">Map</a><a href="#recall">Recall</a><a href="#history">Block history</a><a href="#method">Method</a>
+    </nav>
+    <a href="results.csv" download class="button top-download"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Results CSV</a>
+  </div>
+</header>
+<main class="wrap" id="forecast">
+  <noscript>Enable JavaScript to use the atlas. The CSV files and PNG maps in the exports folder work independently.</noscript>
+  <div id="error" role="alert" hidden></div>
+  <section aria-labelledby="date-title">
+    <div class="toolbar">
+      <div>
+        <div class="eyebrow">National forecast atlas</div>
+        <h1 id="date-title">Loading atlas…</h1>
+      </div>
+      <div class="controls">
+        <label>Month<select id="month"></select></label>
+        <label>Year<select id="year"></select></label>
+        <div class="field">Resolution
+          <div class="switch" role="group" aria-label="Resolution">
+            <button data-scale="blocks" aria-pressed="true">Blocks</button>
+            <button data-scale="cells" aria-pressed="false">500 m cells</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="workspace">
+      <div class="map-card">
+        <div class="map-bar">
+          <div class="switch" role="group" aria-label="Map view">
+            <button data-view="overlay" aria-pressed="true">Overlay</button>
+            <button data-view="compare" aria-pressed="false">Side by side</button>
+          </div>
+          <label title="Enabling this option requests street tiles from OpenStreetMap."><input type="checkbox" id="streets">Streets <small>online</small></label>
+        </div>
+        <div class="surface">
+          <canvas id="map" tabindex="0" aria-label="Australian fire forecast" aria-describedby="map-help">
+            See the alert CSV and recall table for map counts.
+          </canvas>
+          <div class="zoom" role="group" aria-label="Map navigation">
+            <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+            <button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+            <button id="reset" aria-label="Reset map" title="Reset map"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <div class="loading" id="loading" role="status">Loading map…</div>
+        </div>
+        <div class="caption">
+          <span id="map-help">Drag to pan · Scroll or pinch to zoom · Arrow keys, +, − and Home</span>
+          <span id="street-status" role="status"></span>
+          <a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden>© OpenStreetMap contributors</a>
+        </div>
+      </div>
+      <aside aria-label="Map layers and recall">
+        <div class="summary">
+          <div class="summary-heading"><h2 id="scale-heading">Map layers</h2><span id="regions"></span></div>
+          <label class="layer"><input type="checkbox" checked id="predicted"><span id="pred-label">Predicted</span><strong id="pred-count"></strong></label>
+          <label class="layer"><input type="checkbox" checked id="observed"><span id="obs-label">Observed</span><strong id="obs-count"></strong></label>
+          <p id="scale-note"></p>
+        </div>
+        <div class="metric">
+          <label>Recall distance<select id="radius"></select></label>
+          <div aria-live="polite"><strong id="recall-value"></strong><p id="hit-count"></p></div>
+        </div>
+        <div class="downloads">
+          <a class="button" id="png" target="_blank" rel="noopener" title="Open the full-size map in a new tab. Use Save image as to copy the PNG.">Open PNG</a>
+          <a class="button" id="csv" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Alerts CSV</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="report" id="recall" aria-labelledby="recall-title">
+    <div class="eyebrow">Forecast performance</div>
+    <div class="section-head">
+      <h2 id="recall-title">Recall</h2>
+      <div class="switch" role="group" aria-label="Recall and map resolution">
+        <button data-table-scale="blocks" aria-pressed="true">Blocks</button>
+        <button data-table-scale="cells" aria-pressed="false">500 m cells</button>
+      </div>
+    </div>
+    <p id="recall-note"></p>
+    <div class="table-scroll" role="region" aria-labelledby="recall-title" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Year</th><th scope="col">Predicted</th><th scope="col">Observed</th><th scope="col">Exact ID</th><th scope="col">5 km</th><th scope="col">8 km</th><th scope="col">10 km</th><th scope="col">12 km</th><th scope="col">15 km</th></tr></thead>
+        <tbody id="results-rows"></tbody>
+        <tfoot id="results-total"></tfoot>
+      </table>
+    </div>
+    <p>Pooled recall uses the matched and observed totals for evaluated years. A dash means no observed fires. A pending forecast has no observations yet. <a href="results.csv" download>Download results for all months</a></p>
+  </section>
+  <section class="report" id="history" aria-labelledby="history-title">
+    <div class="eyebrow">Historical context</div>
+    <div class="section-head">
+      <h2 id="history-title">Block history</h2>
+      <div class="controls" id="area-controls">
+        <label>Geography<select id="geography">
+          <option value="australia">Australia</option>
+          <option value="states">State or territory</option>
+          <option value="pyroregions">Pyroregion</option>
+        </select></label>
+        <label id="area-label">Area<select id="area"></select></label>
+      </div>
+    </div>
+    <p id="history-status" role="status"></p>
+    <div id="history-content" hidden>
+      <p id="history-note"></p>
+      <div class="key"><span>Issued alerts</span><span>Observed fire blocks</span></div>
+      <div class="figures">
+        <article>
+          <h3 id="chart-title">Earlier years</h3>
+          <p id="chart-description"></p>
+          <div id="chart" class="chart" aria-hidden="true"></div>
+          <details><summary>Show historical counts</summary>
+            <table><thead><tr><th scope="col">Year</th><th scope="col">Observed</th><th scope="col">Alerts</th></tr></thead><tbody id="history-rows"></tbody></table>
+          </details>
+        </article>
+        <article>
+          <h3>Predicted and observed</h3>
+          <p>Paired block counts for available years from 2021 to 2025.</p>
+          <div id="paired" class="chart" aria-hidden="true"></div>
+          <details><summary>Show paired counts</summary>
+            <table><thead><tr><th scope="col">Year</th><th scope="col">Observed</th><th scope="col">Alerts</th></tr></thead><tbody id="paired-rows"></tbody></table>
+          </details>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="report" id="method" aria-labelledby="method-title">
+    <div class="eyebrow">Method</div>
+    <h2 id="method-title">How to read the atlas</h2>
+    <div class="notes">
+      <div><h3>Alerts and burns</h3><p>Blue marks predicted alerts. Red marks observed burns. A 4 × 4 block counts once if any eligible cell burned. The block map shows eligible land in the block. The 500 m view shows representative alerts and individual burned cells. Alert counts and footprints do not estimate burned area.</p></div>
+      <div><h3>Matching distance</h3><p>Each observed fire location counts once if an alert shares its ID or falls within the chosen distance, measured between centres on WGS84. Unknown observations are excluded. Changing the distance updates recall while the forecast stays fixed. Recall alone cannot measure false alarms.</p></div>
+      <div><h3>Historical performance</h3><p>The 2021–2025 results are retrospective. Historical observations informed policy selection, including the October V6 revision. For forecasts awaiting observations, the atlas shows alerts only. The 5 km cell selection check measures coverage of alerts, which is separate from recall.</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Boundaries adapted from © Commonwealth of Australia (ABS), ASGS Edition 3, 2021 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Pyroregions by <a href="https://doi.org/10.6084/m9.figshare.24881856.v1">Cunningham et al. (2024)</a>.</p>
+    <p>Land and water masks from CSIRO (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and Geoscience Australia (<a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0 AU</a>).</p>
+  </div>
+</footer>
+</body>
+</html>
