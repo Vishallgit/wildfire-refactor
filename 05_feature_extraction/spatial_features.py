@@ -104,6 +104,8 @@ class SpatialFeatures:
             raise ValueError("Step 5 date index omits required predictor months")
         self._months = np.array(expected, dtype=np.int32)
         self._date_count = len(dates)
+        self._manifest = manifest
+        self._model = model
 
         if not isinstance(region_label, str) or not region_label:
             raise ValueError("Use an external region label as a string")
@@ -140,11 +142,13 @@ class SpatialFeatures:
     def __exit__(self, *exc):
         self._closed = True
 
-    def _read(self, field, spans, ids, members, values, valid):
+    def _read(self, field, spans, ids, members, values, valid, history=None):
         path = self._root / "features" / f"{field.name}.nc"
         monthly = field.role == "monthly"
         times = self._time if monthly else slice(0, 1)
         dates = self._months if monthly else [0]
+        if history is not None:
+            times, dates = history
         dtype = np.int32 if field.name == "ignitions" else values.dtype
         with netCDF4.Dataset(str(path), "r") as ds:
             ds.set_auto_maskandscale(False)
@@ -181,8 +185,7 @@ class SpatialFeatures:
                 valid[batch] = active
                 np.copyto(values[batch], raw, where=active)
 
-    def batch(self, start, stop):
-        """Gather [start, stop) without reading predictor values outside the window."""
+    def _selection(self, start, stop):
         if self._closed:
             raise ValueError("This selection is closed")
         if (any(not isinstance(x, (int, np.integer)) or isinstance(x, bool) for x in (start, stop))
@@ -191,8 +194,38 @@ class SpatialFeatures:
         ids = self._ids[start:stop].copy()
         members = (self._bits[start:stop, None] & _SLOTS) != 0
         spans = tuple(_spans(self._positions[start:stop]))
+        return spans, ids, members
+
+    def training_batches(self, name, batch_size):
+        """Stream a single predictor's chronological training prefix, counting shared months once."""
+        if type(batch_size) is not int or batch_size < 1:
+            raise ValueError("Expected a positive training batch size")
+        field = next((f for f in self._fields if f.name == name and f.role == "monthly"), None)
+        if field is None:
+            raise ValueError(f"Unknown monthly predictor {name}")
+        train = windows(self._model["month"], self._manifest["year"], "train")
+        if any(self._model["windows"].get(str(k)) != v for k, v in train.items()):
+            raise ValueError("Missing historical training windows")
+        dates = sorted({d for window in train.values() for d in window})
+        timeline = self._manifest["dates"]
+        first = timeline.index(dates[0])
+        times = slice(first, first + len(dates))
+        if timeline[times] != dates:
+            raise ValueError("Incomplete training timeline")
+        for start in range(0, self.block_count, batch_size):
+            spans, ids, members = self._selection(start, min(start + batch_size, self.block_count))
+            values = np.full((len(ids), len(dates), 16), np.nan, dtype=np.float32)
+            valid = np.empty_like(values, dtype=bool)
+            self._read(field, spans, ids, members, values, valid, history=(times, dates))
+            yield start, dates, values, valid
+
+    def batch(self, start, stop, *, static_only=False):
+        """Gather [start, stop) for the target window or read only its static fields."""
+        spans, ids, members = self._selection(start, stop)
         result = dict(global_block_id=ids, member_mask=members, months=self._months.copy())
         for role, (key, mask_key, dtype) in _GROUPS.items():
+            if static_only and role == "monthly":
+                continue
             group = [f for f in self._fields if f.role == role]
             monthly = role == "monthly"
             shape = (len(ids), 24 if monthly else 1, 16, len(group))
