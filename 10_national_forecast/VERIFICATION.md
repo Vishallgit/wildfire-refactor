@@ -6,8 +6,9 @@ The comparison covers 63 distinct monthly issues. These are the 60 months of 202
 | --- | ---: | ---: |
 | 10A · National union | 63 | 0 |
 | 10B · National filter | 53 | 10 |
+| [10C · Land and water correction](#step-10c-replay) | 63 | 0 |
 
-An exact match means the same global block IDs. The checks exclude the subsequent land mask and representative cell optimisation. They measure agreement with the released implementation. A forecast accuracy evaluation would require observed fires.
+An exact match means the same global block IDs. Step 10C also checks all eligible cell positions. Representative cell optimisation comes in Step 10D. These comparisons measure agreement with the released implementation. A forecast accuracy evaluation would require observed fires.
 
 ## What the checks used
 
@@ -18,6 +19,28 @@ An exact match means the same global block IDs. The checks exclude the subsequen
 - **December 2021–2026.** The filter used regional score arrays and alert lists and matched all six issues through grouping, reductions and geographic thinning. A clean checkout also ran the Step 9 and Step 10 commands together on the archived December 2026 inputs. See [December results](december/README.md).
 - **January 2027.** The saved national scoring matrix reproduced all 10,181 filtered IDs. The 18,632 input IDs were also matched to the regional source memberships.
 - **February 2027.** The initial branch folder had 37 regions. The approved Region 30 top-90 exception completed the 38th. The resulting union matched all 7,365 IDs and the original provenance. A separate filter replay from final memberships and model forecasts matched all 2,666 national alerts. This comparison does not establish that all 38 policies can be regenerated from the deleted raw inputs.
+
+## Step 10C replay
+
+The packaged [land correction](land_water.py) ran on the archived Step 10B selections for all 63 issues. The replay used the Step 10B file writer to put the saved IDs into the current input format. Source labels were placeholders for this check. The correction reads cell ownership directly from the published Step 3 maps.
+
+We reopened each generated `blocks.npz` and checked the retained IDs, removed IDs and every retained block's 16-bit cell mask against the production arrays. All three comparisons matched in all 63 issues. For October V6, the archive records the input and retained lists, so the removed list is their set difference. December uses the final whole-block R3 release. The mask also matched the combined CSIRO and Geoscience Australia tests at every one of the 61,200,000 grid positions.
+
+These are sums across monthly forecasts. The same location can appear in multiple months. Eligible cells are candidates for Step 10D.
+
+| Forecasts | Step 10B blocks | Removed | Retained | Eligible cells |
+| --- | ---: | ---: | ---: | ---: |
+| 2021 (12 months) | 150,434 | 1,240 | 149,194 | 2,347,028 |
+| 2022 (12 months) | 168,187 | 1,448 | 166,739 | 2,627,824 |
+| 2023 (12 months) | 282,084 | 1,621 | 280,463 | 4,430,107 |
+| 2024 (12 months) | 211,174 | 1,150 | 210,024 | 3,314,923 |
+| 2025 (12 months) | 203,207 | 686 | 202,521 | 3,207,742 |
+| December 2026 | 17,161 | 179 | 16,982 | 268,228 |
+| January 2027 | 10,181 | 95 | 10,086 | 160,366 |
+| February 2027 | 2,666 | 13 | 2,653 | 41,810 |
+| **63 issues** | **1,045,094** | **6,432** | **1,038,662** | **16,398,028** |
+
+Use [Step 10C with `--compare`](README.md#8-apply-the-land-and-water-correction) to repeat the checks for a matching Step 10B run. [Reference values](masks/reference.json) are SHA-256 digests of the ascending input, kept and removed IDs (little-endian signed 64-bit), plus the cell masks in kept ID order (little-endian unsigned 16-bit). They are consulted only after correction. This stage can be verified from saved selections even where [Step 10B inputs are missing](#remaining-gaps). It does not establish that those upstream selections can be rebuilt.
 
 ## Integrated checks
 

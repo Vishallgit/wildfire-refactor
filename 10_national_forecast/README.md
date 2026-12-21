@@ -1,8 +1,8 @@
-# Step 10A and 10B · National wildfire block forecasts
+# Steps 10A, 10B and 10C · National wildfire block forecasts
 
 Start with a complete [Step 9](../09_regional_policies/README.md) run. The same command handles one month or all 12 months and 383 month–region combinations. After installation it runs locally on CPU. All national rules, October amendments and reference checksums are included. No cloud account, original project scripts or fire observations for the target month are required.
 
-**Step 10A** merges the two regional alert lists by global block ID. **Step 10B** selects national alerts from that union. The result is one list per month before land and water correction. Each row is a selected 4 × 4 block with its centre coordinates. Cell selection and geographic masking come later.
+**Step 10A** merges the two regional alert lists by global block ID. **Step 10B** selects national alerts from that union. **[Step 10C](#8-apply-the-land-and-water-correction)** applies the common land mask to each 4 × 4 block and saves eligible cell positions. Run Step 10C separately if you already have the filtered national forecasts.
 
 ## 1. Install and verify
 
@@ -127,3 +127,62 @@ For January–November you can also compare one historical issue with `--panel /
 python -m unittest discover -s 10_national_forecast/tests -v
 python -m unittest discover -s 10_national_forecast/december -v
 ~~~
+
+## 8. Apply the land and water correction
+
+Run [land_water.py](land_water.py) from the repository root in the same environment. It needs one completed Step 10B directory and the files included in this repository. It reads the forecast year from the manifest. The optional `--year` checks that you selected the intended run. No cloud login, GIS installation, target observations or extra downloads are needed.
+
+### Check the package
+
+~~~sh
+python 10_national_forecast/land_water.py --check-assets
+~~~
+
+This checks the fixed mask against the original 61,200,000 grid positions, loads all 12 Step 3 maps and checks the 63 reference records against Step 10B. It does not run an accuracy evaluation.
+
+### Correct one month or a full year
+
+Point `--national-dir` at the directory containing the Step 10B `manifest.json`, one level above the monthly folders. Replace the sample run path with the path printed by Step 10B.
+
+~~~sh
+python 10_national_forecast/land_water.py --national-dir outputs/national/national_2025_RUN --month July --year 2025 --output-dir outputs/land
+~~~
+
+For a complete annual run, use the same command with `--month all` (the default). To verify a historical reproduction, add `--compare` as in this example.
+
+~~~sh
+python 10_national_forecast/land_water.py --national-dir outputs/national/national_2025_RUN --month all --year 2025 --output-dir outputs/land --compare
+~~~
+
+Use one command per run directory if you ran the months separately. Omit `--compare` for a new forecast. The comparison requires exact matches to the saved Step 10B IDs, retained IDs, removed IDs and eligible cell positions for a [known issue](VERIFICATION.md#step-10c-replay). Unavailable references or mismatches stop the run.
+
+The program checks completion, month, year, region count and checksums down to `filtered.npy` and `filtered.csv`. A Step 10A union is insufficient. For October it requires final V6 through 2025 and V2 from 2026 onward. Use the default Step 10B version for these runs. The V2 intermediate file in a historical V6 run is ignored.
+
+### Which cells qualify?
+
+Each block has 16 possible 500 m cells. For each position, the program checks both the month's [Step 3 region map](../03_spatial_preparation/README.md) and the [shared land mask](masks/mask_metadata.json). The cell must belong to a modelled region and pass both geographical tests at its centre.
+
+1. The containing CSIRO 100 m pixel has more than 50% land.
+2. Geoscience Australia's water layer classifies the centre as land (class 2). Mapped ocean, lakes, rivers, unclassified and missing positions are excluded. Water wins boundary ties.
+
+One eligible cell anywhere in the block keeps the alert. This includes eligible cells across a region boundary, even when only the neighbouring region raised the alert. December uses the final whole-block rule across all 40 regions, including `10.0` and `10.1`. A retained block keeps its original ID and centre. A block with no eligible cells is removed without replacement. The map is fixed across years and cannot reflect temporary flooding or seasonal water levels.
+
+### Read the corrected outputs
+
+The command creates a new `land_YEAR_TIMESTAMP/` directory. The input files are unchanged. Use a run only when its manifest says `COMPLETE`. A failed run may leave a `.partial` folder.
+
+| File in each monthly folder | Contents |
+| --- | --- |
+| `blocks.csv` | Retained Step 10B rows with the original source flags and region lists, plus `modeled_land_slot_bits` and `eligible_cells` |
+| `removed.csv` | Dropped Step 10B rows with zero eligible cells |
+| `blocks.npz` | Aligned `global_block_id`, `centre_latitude`, `centre_longitude` and `modeled_land_slot_bits` arrays, plus a separate `removed_global_block_id` array |
+| `summary.json` | Counts, map and file checksums, input record and optional comparison result |
+
+The 16-bit integer records eligible positions in row order. Bit `4 * row + column` is set for an eligible cell. Rows run south to north, columns west to east, both starting at zero. For example, December 2026 block `1015122` has value `62208`, so positions 8, 9, 12, 13, 14 and 15 are eligible. The centre remains at latitude −34.9725, longitude 117.4475. Step 10D selects individual fire cells from the eligible positions. Eligibility alone does not assign a fire value.
+
+### Mask sources and adaptations
+
+The project sampled both datasets at the centres of its EPSG:4326 grid and combined their classifications into one compressed boolean array. The [metadata](masks/mask_metadata.json) records the source files, versions, original checksums and grid definition.
+
+- Liu, Ning (2024). [Australian Land Fraction and Derived Masks](https://doi.org/10.25919/a9y2-hj91). CSIRO Data Collection. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Geoscience Australia (2011). [1 second SRTM derived water bodies mask](https://data.gov.au/data/dataset/806f5248-9c3e-42e0-9c2d-2d18cf8ff265). [CC BY 3.0 Australia](https://creativecommons.org/licenses/by/3.0/au/).

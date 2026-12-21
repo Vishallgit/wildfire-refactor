@@ -1,0 +1,70 @@
+{
+  "version": "land_water_corrected_v1/20261118_v1",
+  "manifest_sha256": "6ea7e945903229c830b2cdf26702225551019ad369a18aefc8ad051441b48fae",
+  "contract": {
+    "native_grid_shape": [
+      6800,
+      9000
+    ],
+    "native_id": "row * 9000 + column",
+    "longitude": "110 + 0.005 * column",
+    "latitude": "-44 + 0.005 * row",
+    "crs": "EPSG:4326",
+    "coast_rule": "Containing CSIRO 100 m pixel has Land_majority=1, meaning land fraction >0.5",
+    "inland_rule": "Native centre is in GA/SRTM DISSOLVE=2 land; DISSOLVE=1 mapped ocean/lake/river excluded",
+    "nodata_rule": "Outside source support, nodata255, NaN or unclassified DISSOLVE=0 are excluded",
+    "predicate": "CSIRO_land_majority == 1 AND GA_SRTM_class == 2",
+    "classification_location": "Native cell centre; not a statement that every square metre of the cell is land",
+    "water_boundary_tie": "Water wins",
+    "fire_outcomes_used": false,
+    "historical_years": "Identical fixed eligibility predicate across all years"
+  },
+  "source_context": {
+    "csiro": {
+      "dataset": "Australian Land Fraction and Derived Masks",
+      "collection": 62826,
+      "version": 1,
+      "published": "2024-10-17",
+      "doi": "10.25919/a9y2-hj91",
+      "resolution_m": 100,
+      "license": "CC BY 4.0",
+      "citation": "Liu, Ning (2024): Australian Land Fraction and Derived Masks. CSIRO. Data Collection. https://doi.org/10.25919/a9y2-hj91",
+      "methodology": "ABS 2021 national outline supplemented by disjoint GA Smartline2017 and OpenStreetMap2023 polygons. Marine land boundary, not sufficient alone for inland water."
+    },
+    "ga": {
+      "dataset": "1 second SRTM derived water bodies mask",
+      "catalog_date": "2011",
+      "source_vintage": "SRTM water-body polygons, supplied by NGA in 2005; static archived reference",
+      "native_resolution_arcsec": 1,
+      "license": "CC BY 3.0 Australia",
+      "attribution": "Geoscience Australia, 1 second SRTM derived water bodies mask (2011)",
+      "coverage_bounds": [
+        112,
+        -44,
+        156,
+        -10
+      ],
+      "limitation": "Static mapped-water reference, not a year-specific water extent or contemporary permanent-water probability."
+    }
+  },
+  "sources": [
+    {
+      "file": "Land_majority_epsg3577_100m.tif",
+      "sha256": "82283b99dbebdcdddd87d98d779632ecaa6b9236a9450cf3495ba4af1fe38ee5",
+      "url": "https://data.csiro.au/dap/ws/v2/collections/62826/data/76904679"
+    },
+    {
+      "file": "Land_fraction_epsg3577_100m.tif",
+      "sha256": "d8c4c462764241c313b6d9ca5ef0d8c20b3228acfd6eeb605035ff9594c9b114",
+      "url": "https://data.csiro.au/dap/ws/v2/collections/62826/data/77847920"
+    },
+    {
+      "file": "GA_SRTM_water_bodies_mask.zip",
+      "sha256": "577d395fdcd919c441d9e9604c799dc85e477be02ff949bd86d49fa4797641f8",
+      "url": "https://data.gov.au/data/dataset/806f5248-9c3e-42e0-9c2d-2d18cf8ff265/resource/8019317f-9f07-42b2-b93a-e46bfd7edc66/download/31c15f1e-b598-4f8c-a4c0-da392ff14204.zip"
+    }
+  ],
+  "allowed": 27594192,
+  "original_npy_sha256": "d10e46ea086e3a29230492add13664c6ad4eb5f330d54f4da645c16e0c3cec20",
+  "archive_sha256": "109b06e6e5d0bd1e8da25b126c33ff6abb302c4672b1ee23a2ae5d2286d6f205"
+}
