@@ -1,5 +1,6 @@
 """Read completed Step 7/8 results or a pre-outcome production forecast."""
 
+import re
 import sys
 from dataclasses import dataclass
 from hashlib import sha256
@@ -128,11 +129,51 @@ def _rank(r, year, activity, ids, scores, settings):
     return rank(r.month, r.label, year, value, ids, scores, settings)
 
 
+def _features_hash(manifest, field, step):
+    # Combined and prediction-only runs both record the extraction first.
+    hashes = manifest.get(field)
+    if (
+        not isinstance(hashes, list)
+        or not hashes
+        or not isinstance(hashes[0], str)
+        or not re.fullmatch(r"[0-9a-f]{64}", hashes[0])
+    ):
+        raise ValueError(f"Step {step} forecast lacks a valid Step 5 manifest hash")
+    return hashes[0]
+
+
+def _check_features(directory, expected):
+    path = directory / "manifest.json"
+    if directory.name.endswith(".partial") or digest(path) != expected:
+        raise ValueError(
+            "--features-dir does not match the Step 5 extraction used by Steps 7 and 8"
+        )
+    if "feature_sha256" not in read(path):
+        return  # Legacy manifests only identify the extraction.
+    step6 = str(STEP.parent / "06_feature_preprocessing")
+    if step6 not in sys.path:
+        sys.path.insert(0, step6)
+    from preprocessing_inputs import FeatureRun
+    from feature_integrity import feature_hashes
+
+    # Validate the register before opening any NetCDF file. This is one pass
+    # per paired command, shared by all months and all regions.
+    run = FeatureRun(directory)
+    if run.source_hash != expected:
+        raise ValueError("Step 5 manifest changed while checking the forecasts")
+    feature_hashes(run.root, run.manifest, "spatial")
+
+
 class ForecastRuns:
-    def __init__(self, activity, spatial, year):
+    def __init__(self, activity, spatial, year, features_dir=None):
         self.a, self.s, self.year = activity, spatial, year
         self.am = _main_manifest(activity, year)
         self.sm = _main_manifest(spatial, year)
+        self.features_manifest_sha256 = _features_hash(self.am, "input_hashes", 7)
+        if self.features_manifest_sha256 != _features_hash(self.sm, "inputs", 8):
+            raise ValueError("Step 7 and Step 8 forecasts use different Step 5 extractions")
+        if features_dir is not None:
+            _check_features(features_dir, self.features_manifest_sha256)
 
     def load(self, r, settings):
         a = _receipt(self.a, self.am, r, "FORECAST.json")

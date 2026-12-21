@@ -94,6 +94,36 @@ class SpatialChecks(unittest.TestCase):
                 crs.epsg_code = code
                 check_grid(ds, var, self.shape)
 
+    def test_explicit_projected_and_non_wgs84_declarations(self):
+        cases = (
+            ("crs", "EPSG:28355 - GDA94 / MGA zone 55"),
+            ("epsg_code", 3857.0),
+            ("epsg", "3857.0"),
+            ("spatial_ref", "+proj=utm +zone=55 +south +datum=WGS84 +units=m +no_defs"),
+            ("proj4", "+proj=longlat +datum=NAD83 +no_defs"),
+            ("crs", "urn:ogc:def:crs:EPSG::4283"),
+        )
+        for key, value in cases:
+            with self.subTest(key=key, value=value):
+                ds, var = self.grid()
+                ds.crs = "EPSG:4326"
+                var.grid_mapping = "ref: lat lon"
+                ref = ds.createVariable("ref", "i4")
+                ref.setncattr(key, value)
+                with self.assertRaisesRegex(ValueError, "EPSG:4326"):
+                    check_grid(ds, var, self.shape)
+
+    def test_geographic_crs_variants_and_unknown_text(self):
+        ds, var = self.grid()
+        for value in (4326.0, "EPSG:4326 - WGS 84", "urn:ogc:def:crs:EPSG::4326",
+                      "+proj=longlat +datum=WGS84 +no_defs", "OGC:CRS84"):
+            with self.subTest(value=value):
+                ds.setncattr("crs", value)
+                self.assertEqual(check_grid(ds, var, self.shape), (False, False, []))
+        ds.crs = "unverified local coordinate system"
+        warnings = check_grid(ds, var, self.shape)[2]
+        self.assertTrue(any("Cannot resolve crs" in msg for msg in warnings))
+
     def test_explicit_crs_without_mapping(self):
         ds, var = self.grid()
         ds.crs = "EPSG:3857"

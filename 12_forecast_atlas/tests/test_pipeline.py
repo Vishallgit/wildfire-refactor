@@ -14,6 +14,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import generate_atlas
+import verify_atlas
 
 
 def forecast_fixture():
@@ -43,6 +44,18 @@ class AtlasPipelineTests(unittest.TestCase):
         self.addCleanup(self.forecast.doCleanups)
         self.forecast.setUp()
         self.output = self.forecast.data.parent / "atlases"
+
+    def test_rejects_unlisted_files_in_copied_atlas(self):
+        run, _, _ = self.atlas()
+        verify_atlas.verify(run)
+        for name in ("exports/202511/cells.csv", "old-results.csv"):
+            with self.subTest(name=name):
+                extra = run / name
+                extra.parent.mkdir(parents=True, exist_ok=True)
+                extra.write_bytes((run / "exports/202512/cells.csv").read_bytes())
+                with self.assertRaisesRegex(ValueError, f"Unexpected atlas file {name}"):
+                    verify_atlas.verify(run)
+                extra.unlink()
 
     def evaluate(self):
         self.forecast.cli(*self.forecast.pair_args())

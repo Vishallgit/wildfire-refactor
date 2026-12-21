@@ -391,7 +391,9 @@ def execute(args):
     runs = (
         None
         if args.archive
-        else ForecastRuns(args.activity_dir, args.spatial_dir, args.year)
+        else ForecastRuns(
+            args.activity_dir, args.spatial_dir, args.year, features_dir=args.features_dir
+        )
     )
     inputs = [
         args.activity_dir,
@@ -429,6 +431,7 @@ def execute(args):
             status="COMPLETE",
             format="wildfire-regional-v1",
             stage=kind,
+            features_manifest_sha256=runs.features_manifest_sha256 if runs else None,
             year=args.year,
             october_version=args.october_version if 10 in args.months else None,
             october_inputs={

@@ -31,6 +31,14 @@
     <a href="results.csv" download class="button top-download"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Results CSV</a>
   </div>
 </header>
+<section class="wrap" id="date-picker" aria-labelledby="unavailable-title" hidden>
+  <h1 id="unavailable-title">Forecast unavailable</h1>
+  <p id="unavailable-message" role="alert"></p>
+  <div class="controls">
+    <label>Available forecasts<select id="available-date"></select></label>
+    <button id="open-forecast" class="button" type="button" disabled>Open forecast</button>
+  </div>
+</section>
 <main class="wrap" id="forecast">
   <noscript>Enable JavaScript to use the atlas. The CSV files and PNG maps in the exports folder work independently.</noscript>
   <div id="error" role="alert" hidden></div>

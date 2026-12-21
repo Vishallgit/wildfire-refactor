@@ -16,6 +16,7 @@ try:
     from activity_features import summarize
     from definitions import GRID, select_months
     from feature_store import BITS, check_sources, check_temperatures, inspect_inputs, write_field
+    from feature_integrity import feature_hashes
     from feature_validation import SupportRun
     from geometry import cell_area, coordinates
     from regional_extraction import build_layout
@@ -146,6 +147,7 @@ def extract(data_dir, output_dir, months, year, mode, *, targets_dir=None,
         report["activity_rows"] = activity.counts
 
     report["temperatures"] = check_temperatures(features, dates, len(blocks))
+    report["feature_sha256"] = feature_hashes(work, report, "both")
     check_sources(inventory)
     warnings = sum(len(field["warnings"]) + sum(len(layer["warnings"]) for layer in field["layers"])
                    for field in report["fields"])

@@ -31,6 +31,8 @@ Each path below must point to a completed run containing `manifest.json`. Replac
 
 The forecast year comes from the input records. A Step 5 `train` run produces weights alone. A `both` run also issues forecasts. A `forecast` extraction is used only for prediction with already trained weights. The Step 5 `--full-region-only` option is compatible with spatial training. The Step 4 historical observations are still required to supervise training.
 
+Before training or resuming, Step 8 checks the SHA-256 checksum of each of the 34 NetCDF files against the Step 6 fit. Allow time for one full read of the predictor files per command, even when selecting one region. If any checksum differs, restore the exact original files. If the fit predates these checksums, refit from a trusted extraction and start fresh. To pair predictions in Step 9, use the same Step 5 extraction for Steps 7 and 8.
+
 If you already have these folders, continue to section 3. Otherwise, the following example starts from validated inputs and prepares both modelling workflows for December 2026, region `10.0`.
 
 ~~~sh
@@ -45,7 +47,7 @@ python 06_feature_preprocessing/preprocess_features.py fit --features-dir "/data
 python 08_spatial_model/train_spatial.py --targets-dir "/data/targets/train_2026_RUN" --features-dir "/data/features/both_2026_RUN" --fit-dir "/data/preprocessing/fit_2026_RUN" --month December --region 10.0 --plan-only
 ~~~
 
-The plan reads the manifests, regional fit checksums, geometry and historical labels. It reports supervised examples, tile counts and temporary disk requirements without training or creating model outputs. It does not read every raw predictor value. The trainer checks predictor batches when preparing the cache.
+The plan reads the manifests, regional fit checksums, geometry and historical labels. It reports supervised examples, tile counts and temporary disk requirements without training or creating model outputs. The plan skips the full file scan. Training verifies the file contents and then checks individual predictor batches when preparing the cache.
 
 Use a fast local disk for `--scratch-dir`. Choose an existing directory with enough space for the largest selected region. The default is the system temporary directory. Training stages one region at a time, stores overlapping dates once and removes its temporary files when the region closes. A combined 2026 run requires about 0.44 MB of temporary space per fragment. Keep the output directory on persistent storage, separate from the inputs.
 
@@ -92,7 +94,7 @@ Use the original Step 6 fit and a matching Step 5 `forecast` or `both` extractio
 python 08_spatial_model/predict_spatial.py --model-dir "/data/spatial/spatial_2026_TIMESTAMP" --features-dir "/data/features/forecast_2026_RUN" --fit-dir "/data/preprocessing/fit_2026_RUN" --month December --region 10.0 --scratch-dir "/scratch" --output-dir "/data/spatial"
 ~~~
 
-The predictor checks the map, block order, cell membership, category sizes, fit receipt and weight checksums. It accepts this package's trained model format. To resume a separate forecast, replace `--output-dir` with `--resume-dir` and the printed `forecast_...partial` path. For another forecast year, prepare the new annual inputs and refit both preprocessing and the spatial model.
+The predictor checks the supplied forecast files against their Step 5 checksums when available. It also checks the map, block order, cell membership, category sizes, fit receipt and weight checksums. It accepts this package's trained model format. To resume a separate forecast, replace `--output-dir` with `--resume-dir` and the printed `forecast_...partial` path. For another forecast year, prepare the new annual inputs and refit both preprocessing and the spatial model.
 
 ## 6. Read the results
 

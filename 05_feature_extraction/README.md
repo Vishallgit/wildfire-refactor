@@ -106,6 +106,8 @@ forecast_2027_<UTC timestamp>/
 * `activity/numeric.csv.gz` contains area-weighted means, population standard deviations, eligible and observed cell counts, areas in km² and valid area fractions. Use the circular mean and resultant length for aspect in degrees. The ordinary linear mean remains available for comparison.
 * `activity/categories.jsonl` contains one JSON record per categorical field, region and coverage set, with sorted codes, counts and area per code. Static fields have an empty or null source month.
 
+Keep the complete extraction unchanged. Before marking a run complete, Step 5 reads the 34 NetCDF files and two activity summaries once to record each file's SHA-256 checksum under `feature_sha256` in `manifest.json`. Keep these files and their manifest together. Even recompressing a file can change its checksum. Use the same extraction for both model families when combining forecasts in Step 9.
+
 Filter activity rows by `model_month`, `region_label` and `support`. The `month` column is the **source** month. When several training targets share an observation, use the target's `windows` entry in the manifest to select the correct source rows. For example, a July model uses July's boundaries even for January predictor observations.
 
 `full_region` includes all regional member cells. `S_initial` includes only the blocks observed completely throughout the initial 61 months. A row marked `UNAVAILABLE` has no valid observations. Missing numeric summaries remain empty or null. A valid zero remains zero.

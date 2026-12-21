@@ -1,6 +1,6 @@
 # Step 4 · Prepare historical fire targets
 
-Use this step to turn observed burned area into labels for training and retrospective evaluation. The same command works for all twelve calendar months. **Skip this step when issuing a forecast from an already fitted model.** The observed fires for the forecast period are outcomes and must stay separate from predictors.
+Use this step to turn observed burned area into labels for training and retrospective evaluation. The same command works for all twelve calendar months. **Reuse a completed Step 4 archive when it matches the year, model month, regions and training inputs.** Saved weights alone do not replace the archive. Rebuilding both Step 5 activity summaries and applying feature-dependent January to November policies require the historical targets. If the archive is missing, rebuild it from the historical burned-area file. A standalone prediction with prepared inputs can reuse the trained model. The observed fires for the forecast period are outcomes and must stay separate from predictors.
 
 ## 1. Set up the target file
 

@@ -102,7 +102,7 @@ def completed_forecast(folder, data, record):
 def train_spatial(targets_dir, features_dir, fit_dir, months, *, region=None, plan_only=False,
                   device="cuda", output_dir=Path("outputs/spatial"), resume_dir=None,
                   scratch_dir=None):
-    inputs = Inputs(features_dir, fit_dir, months, region, targets_dir)
+    inputs = Inputs(features_dir, fit_dir, months, region, targets_dir, plan_only=plan_only)
     plan = dict(**run_plan(inputs, device), format=FORMAT, recipe=RECIPE)
     if not plan_only:
         configure(device)

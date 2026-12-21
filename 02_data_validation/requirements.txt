@@ -1,2 +1,4 @@
 numpy>=1.23.5,<3
 netCDF4>=1.6.5,<2
+pyproj==3.6.1; python_version < "3.11"
+pyproj==3.7.2; python_version >= "3.11"

@@ -3,6 +3,50 @@
 import re
 
 import numpy as np
+from pyproj import CRS
+from pyproj.exceptions import CRSError
+
+
+_WGS84 = CRS.from_epsg(4326)
+
+
+def _check_definition(key, value, warnings):
+    """Resolve a single explicit CRS, independently of cell geometry."""
+    value = str(value).strip()
+    if not value:
+        return
+    if re.match(r"(?:PROJCS|PROJCRS|PROJECTEDCRS)\s*[\[(]", value, re.I):
+        raise ValueError("Projected CRS conflicts with the geographic lat,lon grid")
+
+    # NetCDF often stores a code as a float or adds a human-readable label.
+    # Never interpret a datum or ellipsoid identifier inside WKT as a CRS.
+    code = re.fullmatch(r"(\d{4,6})(?:\.0+)?", value)
+    if not code:
+        code = re.match(
+            r"^(?:urn:ogc:def:crs:)?EPSG\s*[:/= ]\s*(?:[\d.]*[:/])?"
+            r"(\d{4,6})(?:\.0+)?(?=$|[\s,;(\-])", value, re.I,
+        )
+    if code and int(code[1]) != 4326:
+        raise ValueError(f"Expected EPSG:4326, found EPSG:{code[1]}")
+    try:
+        crs = CRS.from_user_input(int(code[1]) if code else value)
+    except CRSError:
+        # Some legacy WKT strings omit required fields. Only accept an
+        # explicit outer geographic authority in this fallback.
+        outer = re.search(
+            r'(?:AUTHORITY|ID)\s*\[\s*"EPSG"\s*,\s*"?(\d+)"?\s*\]\s*\]$',
+            value, re.I,
+        )
+        if outer and re.match(r"^(GEOGCS|GEOGCRS|GEOGRAPHICCRS)\s*\[", value, re.I):
+            if outer[1] != "4326":
+                raise ValueError(f"Expected EPSG:4326, found EPSG:{outer[1]}")
+            return
+        warnings.append(f"Cannot resolve {key} {value[:100]!r}. Check the source CRS.")
+        return
+
+    if not crs.equals(_WGS84, ignore_axis_order=True):
+        name = "Projected" if crs.is_projected else "Incompatible"
+        raise ValueError(f"{name} CRS {crs.name!r}. Expected EPSG:4326")
 
 
 def _check_crs(ds, var, warnings):
@@ -24,20 +68,19 @@ def _check_crs(ds, var, warnings):
     for source in sources:
         for key in source.ncattrs():
             attr = key.lower()
-            if attr not in {"grid_mapping_name", "grid_mapping", "crs", "crs_wkt",
-                            "spatial_ref", "epsg", "epsg_code"}:
-                continue
-            value = str(source.getncattr(key)).strip().upper()
-            if attr == "grid_mapping_name" and value and value != "LATITUDE_LONGITUDE":
-                raise ValueError(f"Incompatible grid_mapping_name {value!r}")
-            if re.match(r"(?:PROJCS|PROJCRS|PROJECTEDCRS)\s*\[", value):
-                raise ValueError("Projected CRS conflicts with the geographic lat,lon grid")
-            code = re.fullmatch(r"(?:.*\bEPSG(?:[:/][\d.]*)?[:/ =]\s*)?(\d{4,6})", value)
-            # Match only the outer WKT authority, never the ellipsoid or datum ID.
-            if not code:
-                code = re.search(r'(?:AUTHORITY|ID)\s*\[\s*"EPSG"\s*,\s*"?(\d+)"?\s*\]\s*\]$', value)
-            if code and code[1] != "4326":
-                raise ValueError(f"Expected EPSG:4326, found EPSG:{code[1]}")
+            if attr == "grid_mapping_name":
+                value = str(source.getncattr(key)).strip().lower()
+                if value and value != "latitude_longitude":
+                    raise ValueError(f"Incompatible grid_mapping_name {value!r}")
+            elif attr == "grid_mapping":
+                # This normally names another variable, but older files may
+                # put a direct EPSG identifier in the attribute instead.
+                direct = str(source.getncattr(key)).strip()
+                if re.search(r"EPSG|^\d{4,6}(?:\.0+)?$", direct, re.I):
+                    _check_definition(key, direct, warnings)
+            elif attr in {"crs", "crs_wkt", "spatial_ref", "epsg", "epsg_code",
+                          "proj4", "proj4text", "proj4_params", "proj_string"}:
+                _check_definition(key, source.getncattr(key), warnings)
 
 
 def _axis_reversed(ds, name, length, origin, direction):

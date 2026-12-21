@@ -33,6 +33,11 @@ a:hover { text-decoration-thickness: 2px }
 .skip { position: fixed; top: -100px; padding: 1rem; background: #fff; z-index: 5 }
 .skip:focus { top: 0 }
 #history, #recall, #method { scroll-margin-top: 1.5rem }
+#date-picker { padding-block: 3rem }
+#unavailable-message { margin: .75rem 0 1.5rem }
+#date-picker .controls { display: flex }
+#open-forecast { background: var(--teal); color: white }
+#open-forecast:enabled:hover { background: var(--dark) }
 #error, noscript { display: block; margin-top: 1rem; background: #ffefdb; padding: 1rem; border-left: 4px solid #c04c15 }
 .icon { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; fill: none }
 header { background: var(--dark); color: white }

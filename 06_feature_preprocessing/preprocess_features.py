@@ -12,6 +12,7 @@ try:
     import numpy as np
     from preprocessing_inputs import (FeatureRun, completed, digest, read_json, select_months,
                                       source_dates, windows, write_json)
+    from feature_integrity import feature_hashes, file_state
     from activity_preprocessing import ActivityIndex
     from spatial_preprocessing import BYTES_PER_BLOCK, fit_spatial, spatial_transform
 except ImportError as exc:
@@ -66,9 +67,11 @@ def fit(features_dir, output_dir, months, *, region=None, workflow="both",
         print("Plan only. No predictor values read or output files created.")
         return None
 
+    before = file_state(run.root, run.manifest, workflow)
+    checksums = feature_hashes(run.root, run.manifest, workflow)
     work, final = _start(output_dir, [run.root], "fit", run.year)
     report = dict(format=FORMAT, forecast_year=run.year, workflow=workflow, fields=run.names,
-                  uncompressed_seasonal_bytes=size, regions={})
+                  feature_sha256=checksums, uncompressed_seasonal_bytes=size, regions={})
     with _activity(run, regions, workflow) as summaries:
         for i, r in enumerate(regions, 1):
             print(f"Fitting {i}/{len(regions)}  {r.folder}  label {r.label}", flush=True)
@@ -84,6 +87,8 @@ def fit(features_dir, output_dir, months, *, region=None, workflow="both",
             record = directory / "FIT_RECEIPT.json"
             write_json(record, receipt)
             report["regions"][r.folder.as_posix()] = digest(record)
+    if file_state(run.root, run.manifest, workflow) != before:
+        raise ValueError("Step 5 feature files changed during fit")
     return _complete(run, work, final, report)
 
 
@@ -98,6 +103,22 @@ class FrozenFit:
             raise ValueError("Fit year or predictor register differs from Step 5")
         self.workflow = meta["workflow"]
         self.regions = meta["regions"]
+        self.source_hash = meta["features_manifest_sha256"]
+        self.feature_sha256 = meta.get("feature_sha256")
+
+    def verify_features(self, run, workflow, *, training=False, plan_only=False):
+        """Bind training to the fit, while allowing a distinct forecast extraction."""
+        same_source = self.source_hash == run.source_hash
+        if training and not same_source:
+            raise ValueError("Train with the same Step 5 extraction used to fit Step 6")
+        if training and not isinstance(self.feature_sha256, dict):
+            raise ValueError("Missing feature checksums. Refit Step 6 with trusted Step 5 files before training")
+        if plan_only:
+            return
+        expected = self.feature_sha256 if same_source else None
+        if expected is not None and not isinstance(expected, dict):
+            raise ValueError("Invalid Step 6 feature checksums")
+        return feature_hashes(run.root, run.manifest, workflow, fitted=expected)
 
     def verify(self, r, *, activity_only=False, spatial_only=False):
         """Verify one workflow independently when consuming a combined fit."""
@@ -194,6 +215,7 @@ def transform(features_dir, fit_dir, output_dir, months, *, region=None, target_
     regions = run.select(months, region, frozen.workflow)
     if export_batches and frozen.workflow == "activity":
         raise ValueError("A spatial fit is required to export spatial batches")
+    frozen.verify_features(run, frozen.workflow)
     work, final = _start(output_dir, [run.root, frozen.root], "transform", year)
     report = dict(forecast_year=run.year, target_year=year, workflow=frozen.workflow,
                   fit_manifest_sha256=frozen.sha, export_batches=export_batches, regions={})

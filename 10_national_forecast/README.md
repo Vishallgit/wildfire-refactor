@@ -21,6 +21,8 @@ On Windows activate the environment with `.venv-policy\Scripts\Activate.ps1` in 
 
 Use the directories containing the completed manifests. The examples use 2025. Replace the sample paths with your local run directories.
 
+For paired forecasts, use **one Step 5 extraction** for both regional models and any supplied `--features-dir`. The national runner compares the manifests with each other and with the Step 9 record when present. When you supply a Step 5 folder with file checksums, allow time to check the 34 NetCDF files against that record. Equal years and region labels alone cannot establish that the inputs match. If the check fails, select the matching runs or regenerate the affected forecasts and policies from one extraction. Leave the manifests intact. Older policy runs without a source fingerprint and archive replays still use the individual regional checks. For the strongest check, regenerate Step 9 from the paired runs.
+
 ~~~sh
 export POLICIES=/data/regional_policies/policies_2025_RUN
 export ACTIVITY=/data/activity/forecast_2025_RUN

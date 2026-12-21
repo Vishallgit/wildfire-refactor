@@ -2,6 +2,7 @@
 
 import csv
 import io
+import json
 import sys
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -93,7 +94,7 @@ class RunnerTests(unittest.TestCase):
             self.root / key for key in ("activity", "spatial", "results")
         )
 
-    def make_forecasts(self, scope, outcomes=False):
+    def make_forecasts(self, scope, outcomes=False, features_manifest=None):
         ids = np.arange(100, dtype=np.int64)
         scores = -np.arange(100, dtype=np.float32)
         tables = [{}, {}]
@@ -149,11 +150,19 @@ class RunnerTests(unittest.TestCase):
                 table[r.folder.as_posix()] = dict(
                     label=r.label, forecast_sha256=digest(path)
                 )
-        for folder, table in zip((self.a, self.s), tables):
-            write(
-                folder / "manifest.json",
-                dict(status="COMPLETE", forecast_year=2025, regions=table),
-            )
+        self.features = self.root / "features"
+        write(
+            self.features / "manifest.json",
+            features_manifest or dict(status="COMPLETE", mode="both"),
+        )
+        shared = digest(self.features / "manifest.json")
+        for folder, table, field, other in (
+            (self.a, tables[0], "input_hashes", "a" * 64),
+            (self.s, tables[1], "inputs", "b" * 64),
+        ):
+            manifest = dict(status="COMPLETE", forecast_year=2025, regions=table)
+            manifest[field] = [shared, other]
+            write(folder / "manifest.json", manifest)
 
     def run_cli(self, *args, success=True):
         cmd = [
@@ -176,6 +185,65 @@ class RunnerTests(unittest.TestCase):
             return final.parent
         self.assertFalse(list(self.out.glob("*/manifest.json")))
         return err.getvalue()
+
+    def test_forecasts_require_the_same_step_5_extraction(self):
+        self.make_forecasts(regions(6, "18"))
+        cmd = "--month", "6", "--region", "18", "--candidates-only"
+        for folder, field in ((self.a, "input_hashes"), (self.s, "inputs")):
+            path = folder / "manifest.json"
+            original = read(path)
+            for hashes in (None, [], [None], ["x" * 64], ["0" * 64]):
+                with self.subTest(field=field, hashes=hashes):
+                    changed = original.copy()
+                    if hashes is None:
+                        del changed[field]
+                    else:
+                        changed[field] = hashes
+                    path.write_text(json.dumps(changed), encoding="utf8")
+                    self.assertIn("Step 5", self.run_cli(*cmd, success=False))
+            path.write_text(json.dumps(original), encoding="utf8")
+
+    def test_supplied_extraction_must_match_and_is_recorded(self):
+        self.make_forecasts(regions(6, "18"))
+        cmd = "--month", "6", "--region", "18", "--features-dir", str(self.features)
+        path = self.features / "manifest.json"
+        original = path.read_bytes()
+        path.write_text("{}", encoding="utf8")
+        self.assertIn("--features-dir", self.run_cli(*cmd, success=False))
+        path.write_bytes(original)
+        report = read(self.run_cli(*cmd) / "manifest.json")
+        self.assertEqual(report["features_manifest_sha256"], digest(path))
+
+    def test_changed_predictor_with_unchanged_manifest(self):
+        with (STEP.parent / "input_data/variables.csv").open(encoding="utf-8-sig") as rows:
+            fields = [
+                dict(name=f["name"], role=f["role"], path=f["relative_path"])
+                for f in csv.DictReader(rows)
+                if f["role"] != "target"
+            ]
+        source = self.root / "features"
+        (source / "features").mkdir(parents=True)
+        hashes = {}
+        for field in fields:
+            path = source / "features" / (field["name"] + ".nc")
+            path.write_bytes(b"original")
+            hashes[path.relative_to(source).as_posix()] = digest(path)
+        window = dates(6, 2025)
+        manifest = dict(
+            status="COMPLETE",
+            year=2025,
+            mode="forecast",
+            models=[dict(month=6, windows={"202506": window})],
+            dates=window,
+            fields=fields,
+            feature_sha256=hashes,
+        )
+        self.make_forecasts(regions(6, "18"), features_manifest=manifest)
+        cmd = "--month", "6", "--region", "18", "--features-dir", str(source), "--candidates-only"
+        path.write_bytes(b"modified")
+        self.assertIn("Step 5 checksum mismatch", self.run_cli(*cmd, success=False))
+        path.write_bytes(b"original")
+        self.run_cli(*cmd)
 
     def test_year_of_candidates(self):
         self.make_forecasts(r for month in range(1, 13) for r in regions(month))

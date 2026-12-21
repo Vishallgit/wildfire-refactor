@@ -10,7 +10,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "06_feature_preprocessing"))
 from preprocess_features import FrozenFit
-from preprocessing_inputs import FeatureRun, digest, read_json, select_months
+from preprocessing_inputs import FeatureRun, digest, read_json as read_json, select_months
 from definitions import DEFINITIONS, REGION_COUNTS, month_name
 from spatial_preprocessing import spatial_transform
 from feature_validation import SupportRun
@@ -58,7 +58,7 @@ def _target(path, members):
 class Inputs:
     """Open a matching training triple or a forecast extraction and its existing fit."""
 
-    def __init__(self, features_dir, fit_dir, months, label=None, targets_dir=None):
+    def __init__(self, features_dir, fit_dir, months, label=None, targets_dir=None, *, plan_only=False):
         self.run = FeatureRun(features_dir)
         self.fit = FrozenFit(fit_dir, self.run)
         if self.fit.workflow not in ("spatial", "both"):
@@ -72,8 +72,6 @@ class Inputs:
         else:
             if self.run.mode == "forecast":
                 raise ValueError("Training requires a train or combined Step 5 run")
-            if read_json(self.fit.root / "manifest.json")["features_manifest_sha256"] != self.run.source_hash:
-                raise ValueError("Train with the same Step 5 extraction used to fit Step 6")
             self.targets = SupportRun(targets_dir, self.year)
             self.paths.append(self.targets.directory)
 
@@ -87,6 +85,7 @@ class Inputs:
         self.fields = [(self.run.root / "features" / (f["name"] + ".nc"), f["stored_bytes"])
                        for f in self.run.manifest["fields"]]
         self.source = self._identity()
+        self.fit.verify_features(self.run, "spatial", training=targets_dir is not None, plan_only=plan_only)
 
     def _identity(self):
         # Step 5 field files can span hundreds of GB. Detect replacement on

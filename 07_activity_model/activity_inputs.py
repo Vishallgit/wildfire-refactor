@@ -78,8 +78,6 @@ class Inputs:
         else:
             if self.run.mode == "forecast":
                 raise ValueError("Training requires a train or combined Step 5 run")
-            if read_json(self.fit.root / "manifest.json")["features_manifest_sha256"] != self.run.source_hash:
-                raise ValueError("Train with the same Step 5 extraction used to fit Step 6")
             self.targets = TargetIndex(targets_dir, self.year)
 
         self.regions = self.run.select(months, label, "activity")
@@ -95,9 +93,9 @@ class Inputs:
         if self.targets:
             self.paths.append(self.targets.support.directory)
         self.hashes = {str(p): digest(p) for root in self.paths for p in [root / "manifest.json"]}
-        for name in ("numeric.csv.gz", "categories.jsonl"):
-            path = self.run.root / "activity" / name
-            self.hashes[str(path)] = digest(path)
+        summaries = self.fit.verify_features(self.run, "activity", training=targets_dir is not None)
+        for name, value in summaries.items():
+            self.hashes[str(self.run.root / name)] = value
         self.source = list(self.hashes.values())
         self.summaries = ActivityIndex(self.run.root, selected, self.run.names["monthly"],
                                        self.run.names["numeric_static"], self.run.names["categorical_static"])

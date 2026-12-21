@@ -312,12 +312,43 @@
           throw new Error('Invalid forecast counts for ' + issue.date + '.');
       }
     }
-    const last = issues.at(-1);
+    // A shared link may refer to an issue outside this copy of the atlas.
+    const years = query.getAll('year'), months = query.getAll('month');
+    const valid = (!years.length || (years.length === 1 && /^\d{4}$/.test(years[0]))) &&
+      (!months.length || (months.length === 1 && /^(0?[1-9]|1[0-2])$/.test(months[0])));
+    const initial = valid && issues.filter(row =>
+      (!years.length || yearOf(row) === Number(years[0])) &&
+      (!months.length || monthOf(row) === Number(months[0]))).at(-1);
+    if (initial) return openIssue(initial);
+
+    const requested = valid ? [names[Number(months[0]) - 1], years[0]].filter(Boolean).join(' ') : 'The requested date';
+    text('unavailable-message', requested + ' is unavailable in this atlas. Choose another forecast.');
+    const content = all('#forecast, header nav, .top-download, .skip');
+    content.forEach(node => { node.hidden = true; });
+    $('date-picker').hidden = false;
+    const picker = $('available-date'), button = $('open-forecast');
+    const choices = new Map([...issues].reverse().map(row => [String(row.date), row]));
+    options('available-date', ['', ...choices.keys()], date => {
+      const row = choices.get(date);
+      return row ? names[monthOf(row) - 1] + ' ' + yearOf(row) : 'Choose a forecast';
+    }, '');
+    picker.onchange = () => { button.disabled = !choices.has(picker.value); };
+    button.onclick = () => {
+      const chosen = choices.get(picker.value);
+      if (!chosen) return;
+      $('date-picker').hidden = true;
+      content.forEach(node => { node.hidden = false; });
+      openIssue(chosen);
+      $('month').focus();
+    };
+  }
+
+  function openIssue(initial) {
     const months = [...new Set(issues.map(monthOf))].sort((a, b) => a - b);
-    options('month', months, m => names[m - 1], Number(query.get('month')) || monthOf(last));
+    options('month', months, m => names[m - 1], monthOf(initial));
     options('radius', radii, km => km ? km + ' km' : 'Exact ID',
       query.has('km') && radii.includes(Number(query.get('km'))) ? Number(query.get('km')) : 10);
-    options('year', [Number(query.get('year')) || yearOf(last)], String);
+    options('year', [yearOf(initial)], String);
     $('streets').checked = false;
     map = new window.AtlasMap($('map'), window.GEOGRAPHY, status => text('street-status', status));
     $('month').onchange = $('year').onchange = selectDate;

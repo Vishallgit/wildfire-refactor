@@ -218,10 +218,17 @@ class IntegrationTests(unittest.TestCase):
                 table[r.folder.as_posix()] = dict(
                     label=r.label, forecast_sha256=digest(path)
                 )
-        for root, table in zip((self.a, self.s), tables):
+        features = self.base / "features"
+        features.mkdir()
+        write(features / "manifest.json", {"forecast_year": 2025})
+        source = digest(features / "manifest.json")
+        for root, table, field in [
+            (self.a, tables[0], "input_hashes"),
+            (self.s, tables[1], "inputs"),
+        ]:
             write(
                 root / "manifest.json",
-                dict(status="COMPLETE", forecast_year=2025, regions=table),
+                {"status": "COMPLETE", "forecast_year": 2025, "regions": table, field: [source]},
             )
         runs = ForecastRuns(self.a, self.s, 2025)
         records = {}
@@ -246,6 +253,7 @@ class IntegrationTests(unittest.TestCase):
                 format="wildfire-regional-v1",
                 stage="policies",
                 regions=records,
+                features_manifest_sha256=source,
             ),
         )
         args = (
@@ -263,7 +271,19 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(
             info["filtered"]["ids_sha256"], id_hash(np.load(folder / "filtered.npy"))
         )
+        self.assertEqual(read(folder.parent / "manifest.json")["features_manifest_sha256"], source)
         self.assertIn("union differs", self.cli(*args, "--compare", ok=False))
+        self.cli(*args, "--features-dir", str(features))
+        (features / "manifest.json").write_text("{}", encoding="utf-8")
+        self.assertIn("Step 5", self.cli(*args, "--features-dir", str(features), ok=False))
+
+        manifest = self.p / "manifest.json"
+        original = manifest.read_bytes()
+        stale = read(manifest)
+        stale["features_manifest_sha256"] = "f" * 64
+        manifest.write_text(json.dumps(stale), encoding="utf-8")
+        self.assertIn("Step 9 used a different Step 5", self.cli(*args, ok=False))
+        manifest.write_bytes(original)
         with (self.p / scope[0].folder / "selections.npz").open("ab") as f:
             f.write(b"x")
         self.assertIn("Unexpected file contents", self.cli(*args, ok=False))

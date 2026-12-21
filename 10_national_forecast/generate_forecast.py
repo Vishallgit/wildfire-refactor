@@ -221,8 +221,16 @@ def execute(args):
         raise ValueError("Keep national results outside all input directories")
     doc = manifest(args.policies_dir, args.year)
     runs = (
-        ForecastRuns(args.activity_dir, args.spatial_dir, args.year) if paired else None
+        ForecastRuns(
+            args.activity_dir, args.spatial_dir, args.year, features_dir=args.features_dir
+        )
+        if paired else None
     )
+    # Older Step 9 runs and archive replays do not record a Step 5 identity.
+    # Keep their existing per-region forecast checks.
+    source = doc.get("features_manifest_sha256")
+    if runs is not None and source is not None and runs.features_manifest_sha256 != source:
+        raise ValueError("Step 9 used a different Step 5 extraction. Check the policy and model runs.")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     final = out / f"national_{args.year}_{stamp}"
     work = final.with_suffix(".partial")
@@ -241,6 +249,7 @@ def execute(args):
             months=results,
             regions=count,
             regional_manifest_sha256=digest(args.policies_dir / "manifest.json"),
+            features_manifest_sha256=runs.features_manifest_sha256 if paired else source,
             package_sha256=checksum(ROOT / "policies/package.json"),
             reference_comparison=args.compare,
             land_mask_applied=False,

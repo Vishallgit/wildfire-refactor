@@ -1,7 +1,7 @@
 {
   "december/__init__.py": "3cbbc1c82537709dc5cb1c21ce7b128b8f5be0da4c63f4f93bf7532934702b88",
   "features.py": "c078dc44f7eaaff71888aa572ac4adf65fa029f76ef6f0a41f55f0bad0baa039",
-  "generate_forecast.py": "900b04548924ee4761e36a7c29a7b4f4611183be18867065571219aba5eb3fba",
+  "generate_forecast.py": "4a8831610c5b363bf6d6467e8f1f230e3c05b5baa030021b864725abb0dd6ba0",
   "merge.py": "fa0504eff1f6a91da9c3c2d7ec5e070ae68bc8943151d8da5a7b921b95671608",
   "national.py": "d1b1ee0ddd8b95cca7d057b66721406265665bb62676ed0aa373fe939e8355b2",
   "october/__init__.py": "e00eccf890f6a3322df10c2eb6b78fa0a819b2e12a7a58d742b7e771a0cbf043",

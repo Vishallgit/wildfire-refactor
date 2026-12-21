@@ -6,6 +6,14 @@ The 12 monthly models cover 383 month–region combinations. Each forecast uses 
 
 Follow all 12 steps with the January 2027 worked example. The manual includes setup instructions, commands for training and forecasting, troubleshooting advice and a printable checklist.
 
+## Before you run or reuse a forecast
+
+- **Update the environment.** Run `python -m pip install -r 02_data_validation/requirements.txt` in the project environment. Step 2 uses pyproj to check the geographic WGS 84 grid (EPSG:4326). Investigate any unresolved coordinate reference before continuing.
+- **Keep the training history.** Saved weights can support standalone predictions with prepared inputs. Keep the matching [Step 4 target archive](04_target_preparation/README.md) for activity summaries and regional policies that require fire history. Rebuild missing archives from the historical burned-area data.
+- **Protect the extracted files.** Step 5 records checksums for 34 NetCDF files and two activity summaries. Step 6 records the files used for fitting. Steps 7 and 8 check the corresponding files before training or resuming. Allow time for a full read of the spatial data. With an older fit that lacks file checksums, you can still run standalone prediction. For training, [refit from a trusted extraction](06_feature_preprocessing/README.md#check-the-training-files) and start a new run.
+- **Pair forecasts from one extraction.** Use the same completed Step 5 folder for the activity and spatial forecasts and for Steps 9 and 10B. Use `--mode both` for the worked example. If the files or manifests differ, restore the originals or rebuild the affected stages. Keep the recorded checksums intact.
+- **Check the release before sharing.** Review [annual settings and selection limits](09_regional_policies/README.md#when-selection-stops-for-review). If a valid candidate count falls outside an approved rule, stop for review. Extract a transferred atlas into an empty folder and [verify it](12_forecast_atlas/README.md). If a link requests an unavailable date, explicitly select an available forecast before using its map or downloads.
+
 ## Run the 12 steps
 
 1. [Prepare the input folders](input_data/README.md) using the shared register of 34 predictors and one separate burned-area target.
@@ -24,3 +32,9 @@ Follow all 12 steps with the January 2027 worked example. The manual includes se
 **October update.** Regenerate October Step 9 with this release for Region 3 V2. Step 10 automatically uses historical V6 adjustments through 2025 and V2 for later years. Steps 9 and 10B support `--october-version v1` for inspecting the original historical results. Use the defaults for Step 10C.
 
 **December now has 40 model regions.** Use `10.0` (outer) and `10.1` (middle) as separate labels. If you have outputs from the former combined December region `10`, follow the [December update instructions](03_spatial_preparation/README.md#december-region-10) before running the models. January through November are unchanged.
+
+## What the historical checks establish
+
+The [regional comparison](09_regional_policies/VERIFICATION.md) matched all 1,755 original selections and 1,260 final policy selections. The other 495 final selections lack the historical predictors needed for an independent replay. The [national filter](10_national_forecast/VERIFICATION.md) matched 53 of 63 releases in full. January and July 2021–2025 have partial checks because some historical ranks are unavailable.
+
+The [720 evaluation results](11_performance_evaluation/VERIFICATION.md) were reproduced using saved national outputs. This verifies the scoring calculations. Reproducing a forecast from the beginning also requires the original inputs, fitted statistics, weights and applicable policy decisions. The repository supplies code, reference records and input templates. It does not include the environmental predictor maps for September–November 2026.

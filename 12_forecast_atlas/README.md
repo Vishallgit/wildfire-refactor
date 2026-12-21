@@ -76,9 +76,9 @@ python 12_forecast_atlas/generate_atlas.py --runs-csv "all_releases.csv" --evalu
 
 ## 3. Read and share an atlas
 
-Open the `index.html` printed after **COMPLETE**. Keep all sibling files and folders together. To transfer an atlas to another machine, zip the whole `atlas_<timestamp>` folder, extract it at the destination and open its index. The bundle contains the actual locations you supplied. The generator does not publish it.
+Open the `index.html` printed after **COMPLETE**. Keep all sibling files and folders together. To transfer an atlas to another machine, zip the whole `atlas_<timestamp>` folder, extract it into an empty folder and verify the copy before opening its index. Reusing an old folder can leave stale exports behind. The bundle contains the actual locations you supplied. The generator does not publish it.
 
-1. Choose the month and year. The latest available forecast opens first.
+1. Choose the month and year. A link without a date opens the latest forecast. A month or year alone opens the latest matching forecast. If a link requests an unavailable or invalid date, the map and downloads stay hidden. Select a month and year under **Available forecasts**, then choose **Open forecast**.
 2. Switch between **Blocks** and **500 m cells**. Blue shows alerts and red shows confirmed burns. Blocks display the eligible land cells within each 4 × 4 footprint. The cell map shows the selected native alert locations, including gap helpers. Small marks remain visible at national scale. Zoom in to inspect individual footprints.
 3. Toggle the layers or choose **Side by side** for synchronised maps. Drag to pan, scroll or pinch to zoom and use Home to reset. The optional **Streets** control requests visible map tiles from OpenStreetMap. Leave it off for a fully offline view.
 4. Choose exact ID or 5, 8, 10, 12 or 15 km. The initial distance is 10 km. This changes the recall readout while the issued locations stay fixed. A dash indicates undefined recall when observed data contain no fires. Pooled percentages use summed matches and observations from evaluated years only.
@@ -91,7 +91,7 @@ To verify a copied folder, run the following command with its actual directory n
 python 12_forecast_atlas/verify_atlas.py "outputs/atlas/atlas_RUN"
 ~~~
 
-The verifier checks the recorded file hashes, catalogue dates, PNG metadata and alert table lengths. It does not execute the atlas scripts. A folder ending in `.partial` is incomplete.
+The verifier rejects extra files, including unlisted CSV exports, and checks recorded file hashes, catalogue dates, PNG metadata and alert table lengths. It does not execute the atlas scripts. A folder ending in `.partial` is incomplete.
 
 ## 4. Output files and interpretation
 
@@ -118,7 +118,7 @@ See [geographic data and attribution](geography/README.md) for the source and me
 
 ~~~sh
 python -m unittest discover -s 12_forecast_atlas/tests -v
-node --test 12_forecast_atlas/tests/test_map.js
+node --test 12_forecast_atlas/tests/test_map.js 12_forecast_atlas/tests/test_atlas.js
 ~~~
 
 The optional JavaScript tests use Node.js 22. Generating or opening the atlas does not require Node.js.

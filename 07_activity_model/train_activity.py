@@ -133,7 +133,13 @@ def run_command(parser, function, argv):
     try:
         result = function(**options)
     except KeyboardInterrupt:
-        print("Interrupted. A partial training directory can be resumed.", file=sys.stderr)
+        if "model_dir" in options:
+            message = "Run prediction again to create a fresh forecast directory."
+        elif options.get("plan_only"):
+            message = "Run the plan again."
+        else:
+            message = "A partial training directory can be resumed."
+        print(f"Interrupted. {message}", file=sys.stderr)
         return 130
     except ERRORS as exc:
         print(f"FAIL  {exc}", file=sys.stderr)

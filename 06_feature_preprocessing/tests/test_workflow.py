@@ -35,6 +35,23 @@ class Preparation(unittest.TestCase):
             cls.fitted = app.fit(cls.source, case.root / "fits", [1], batch_size=1)
         cls.part = Path("01_january/R01")
 
+    def test_checksums_cover_all_files_and_prevent_fit_after_edits(self):
+        manifest = read_json(self.source / "manifest.json")
+        files = [f"features/{row['name']}.nc" for row in manifest["fields"]]
+        files += ["activity/numeric.csv.gz", "activity/categories.jsonl"]
+        self.assertEqual(len(files), 36)
+        expected = {name: app.digest(self.source / name) for name in files}
+        self.assertEqual(manifest["feature_sha256"], expected)
+        self.assertEqual(read_json(self.fitted / "manifest.json")["feature_sha256"], expected)
+        path = self.source / "activity/categories.jsonl"
+        self.addCleanup(path.write_bytes, path.read_bytes())
+        with path.open("ab") as stream:
+            stream.write(b" ")
+        out = self.root / "changed"
+        with redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, "Step 5.*categories.jsonl"):
+            app.fit(self.source, out, [1], workflow="activity")
+        self.assertFalse(out.exists())
+
     def test_fit_uses_distinct_training_dates_only(self):
         path = self.fitted / self.part
         record = read_json(path / "FIT_RECEIPT.json")

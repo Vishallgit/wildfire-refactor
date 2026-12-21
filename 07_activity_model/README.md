@@ -28,6 +28,8 @@ Use the completed run folders containing `manifest.json`. Replace the example pa
 
 The forecast year comes from the inputs. A Step 5 `train` store produces weights only. A `both` store also produces a forecast after training. Independent prediction accepts a `forecast` or `both` store with the matching fit. A Step 6 `transform_...` folder is unnecessary.
 
+Before training or resuming, Step 7 compares both `activity/numeric.csv.gz` and `activity/categories.jsonl` with the SHA-256 checksums saved by Step 6. Restore the original summaries if either differs. If an older fit has no checksums, refit from a trusted extraction and start fresh. Use the same Step 5 extraction for Step 8 if combining outputs in Step 9.
+
 **If you are starting from validated inputs**, the following example prepares December 2026 region `10.0`. Replace each sample run name before running the next command. Omit `--region` to include all 40 December regions. Use `--month all` without `--region` at every step for all twelve months.
 
 ~~~sh
@@ -90,6 +92,8 @@ Use the completed training directory as `--model-dir`. Use its original Step 6 f
 ~~~sh
 python 07_activity_model/predict_activity.py --model-dir "/data/activity/activity_2026_TIMESTAMP" --features-dir "/data/features/forecast_2026_RUN" --fit-dir "/data/preprocessing/fit_2026_RUN" --month December --region 10.0 --output-dir "/data/activity"
 ~~~
+
+If standalone prediction stops, rerun the prediction command to create a fresh output directory. Only training accepts `--resume-dir`.
 
 Prediction loads saved weights and never opens a target directory. It verifies the forecast year, map, regional block order, fixed coverage, preprocessing receipt and parameter checksums. To forecast a new year under the annual training protocol, prepare that year's inputs, refit preprocessing and train the corresponding models.
 

@@ -1,5 +1,6 @@
 """Spatial coverage, region identity and tile-level equivalence with Step 6."""
 
+import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -77,6 +78,18 @@ class SpatialInputTests(unittest.TestCase):
                     if year == 2021:
                         self.assertFalse(batch["valid"][1, -1, 1, 12])
                         self.assertEqual(batch["anomaly"][1, -1, 1, 12], 0)
+
+    def test_reject_same_size_edit_even_with_original_timestamp(self):
+        path = self.features / "features/precipitation.nc"
+        original = path.read_bytes()
+        info = path.stat()
+        times = (info.st_atime_ns, info.st_mtime_ns)
+        self.addCleanup(os.utime, path, ns=times)
+        self.addCleanup(path.write_bytes, original)
+        path.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
+        os.utime(path, ns=times)
+        with self.assertRaisesRegex(ValueError, "Step 6.*precipitation.nc"):
+            self.training_region()
 
     def test_reject_invalid_training_selection(self):
         with self.assertRaises(ValueError):

@@ -23,6 +23,12 @@ The default fit prepares **both models** and needs Step 5 extraction with `--tar
 
 The forecast year comes from the Step 5 manifest. Model weights or a 24-month forecast window alone cannot reconstruct a missing fit. Regeneration requires the original predictor history, static inputs, regional definitions and, for activity, the matching observation coverage.
 
+### Check the training files
+
+A fit reads the selected Step 5 files once to calculate SHA-256 checksums. Activity uses the two summary files, spatial uses the 34 NetCDF files and a combined fit uses all 36 files. Step 6 compares the checksums with the Step 5 record when present and saves them under `feature_sha256` in the fit manifest. This can take time on large stores. The plan skips this scan.
+
+If an older Step 5 extraction has no file checksums, refit only from a trusted copy. The new record starts at fit time and cannot verify earlier changes. A fit without these checksums can still support standalone prediction with its original trained model. To train again, generate a new fit and start a fresh training run. If a checksum fails, restore the exact original files or regenerate the extraction and fit.
+
 ## 2. Plan and fit one region
 
 The examples use January 2027 region `38` and illustrative paths. Replace the paths with the directories printed by your own runs. A region label is the external Step 3 label, including any decimal part.
@@ -56,7 +62,7 @@ For the 383 monthly regions in the supplied maps, the four seasonal layers toget
 
 December has 40 regions. The outer area `10.0` uses `12_december/R10/` and the middle area `10.1` uses `12_december/R40/`. Keep the decimal part in both CLI arguments and Python string labels. Each area has its own activity summaries, observation coverage, spatial statistics and category dictionaries.
 
-If your earlier run used the combined December region `10`, regenerate December with the current [Step 3 definitions](../03_spatial_preparation/README.md), [Step 4 coverage](../04_target_preparation/README.md) and [Step 5 features](../05_feature_extraction/README.md). Then refit December. The old December map and its fitted statistics are incompatible with the split. January through November can still use their existing runs.
+If your earlier run used the combined December region `10`, regenerate December with the current [Step 3 definitions](../03_spatial_preparation/README.md), [Step 4 coverage](../04_target_preparation/README.md) and [Step 5 features](../05_feature_extraction/README.md). Then refit December. The old December map and its fitted statistics are incompatible with the split. January through November can still use their existing layouts. Check the fit requirements above before training.
 
 For a Step 5 store containing all 40 December regions, one command produces independent fits for each. To fit or transform just one, append `--region 10.0` or `--region 10.1` to the respective command.
 

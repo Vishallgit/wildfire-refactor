@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -10,12 +11,28 @@ from PIL import Image
 from prepare_map_data import RADII, SCALES, digest, read
 
 
+def inventory(root):
+    """List all files, including hidden exports. Fail on unreadable directories."""
+    def fail(error):
+        raise error
+
+    files = set()
+    for directory, folders, names in os.walk(root, onerror=fail):
+        for name in folders + names:
+            path = Path(directory) / name
+            if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+                raise ValueError(f"Unexpected atlas link {path.relative_to(root)}")
+        for name in names:
+            path = Path(directory) / name
+            if not path.is_file():
+                raise ValueError(f"Unexpected atlas entry {path.relative_to(root)}")
+            if path != root / "manifest.json":
+                files.add(path.relative_to(root).as_posix())
+    return files
+
+
 def file_hashes(root):
-    return {
-        p.relative_to(root).as_posix(): digest(p)
-        for p in sorted(root.rglob("*"))
-        if p.is_file() and p != root / "manifest.json"
-    }
+    return {name: digest(root / name) for name in sorted(inventory(root))}
 
 
 def script_data(path, prefix):
@@ -38,6 +55,11 @@ def verify(root, record=None):
     ):
         raise ValueError("Unexpected atlas version or assets")
     files = record["files"]
+    actual = inventory(root)
+    if extra := actual.difference(files):
+        raise ValueError(f"Unexpected atlas file {min(extra)}. Copy into an empty folder.")
+    if missing := set(files) - actual:
+        raise ValueError(f"Missing atlas file {min(missing)}")
     for name, sha in files.items():
         p = root / name
         if (

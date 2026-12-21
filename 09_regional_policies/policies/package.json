@@ -1,11 +1,11 @@
 {
   "additional_history.py": "bf0936016844e7b9d23e41535857978e80ce7efa0152567c4b330c80ba43328e",
-  "apply_policies.py": "39f4a8ecfad7f44c8e2bfd9011307af110fef1488dded83f8f0258e1c72dded8",
+  "apply_policies.py": "8d1e94193c8d6be28370b95a5d881ec512fd5ce665c0e0ed46955b5c6ecca08e",
   "build_master.py": "67c144b28cc0b11af1508d2943deaf4eda96941c288c53fb4431637fb2c311cb",
   "compare_release.py": "f3905d4017aafccfa00d69b3aef5ce1888a2141a1d1d3e3bebff95b2e4c72159",
   "december_features.py": "80d0ef715e184d97603f498910f164f5f344cbe57ed4ca09ac8f471df465036e",
   "december_policy.py": "b1141c8015903f82eebe85e45bf6557a4151403aae2b0e21d29b0511a83db485",
-  "forecast_inputs.py": "6338fdee0544c781c5980128d8ed1c7b107dacc03ff53cee4454b29657f6889d",
+  "forecast_inputs.py": "fe797fc4288c68138a2725d6aecb76199f7ab3f437988bd32224d987414fc01e",
   "geodesic.py": "155f445eb524eff5cc36440c752d8c741342b624fde4c57d915190d9cdc5b05d",
   "issue_settings.py": "efc91fa5d33f58733097209832242558b7b99be618d3a1a713599265afb547a3",
   "policies/archive_layout.json": "6b57a357222cf25d93474c26f3f60cd8283b1398ea9c1e6b5e413d621bf2ae7f",

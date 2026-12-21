@@ -56,6 +56,10 @@ export WORK=/data/policy_scratch
 mkdir -p "$WORK"
 ~~~
 
+Use the same completed Step 5 extraction for both forecasts. Step 9 compares the SHA-256 of its `manifest.json` recorded by Step 7 (`input_hashes[0]`) and Step 8 (`inputs[0]`), including for prediction-only and `--candidates-only` runs. If you supply `--features-dir`, its manifest must match too. A copy with an unchanged manifest is fine. Matching dates alone are insufficient. If the hashes differ or are missing, locate the matching runs or regenerate the affected forecasts against a single extraction. Leave the recorded hashes unchanged.
+
+When `--features-dir` points to a Step 5 run with `feature_sha256`, Steps 9 and 10 each verify the 34 registered predictor NetCDF files once per paired command, before processing any regions. Allow time to read the full files. A changed file stops the run even if the manifest still matches. Restore the original files or regenerate the extraction and its dependent forecasts. Older manifests without file checksums support only the extraction identity check.
+
 - Steps 7 and 8 must contain the activity distribution and unfiltered spatial scores for the same region, year and predictor window.
 - January–November feature-dependent rules use Step 4 training targets and Step 5 in `both` mode. The [input guide](MASTER.md) describes the temporary regional stores and storage requirements. January and March also use Step 6 seasonal statistics for applicable rules.
 - December uses a Step 5 forecast or combined extraction and the Step 6 spatial or combined fit used by Step 8. The 40 ordered rule files are in [policies/december](policies/december).
@@ -109,9 +113,21 @@ Add `--config /data/issue_2027.json` to the Step 9 command for that year. The to
 
 **June rolling forecasts.** When running June for each prior year, add `--save-june-run /data/june_history/2025`, substituting that year. Use a fresh directory each time. This writes the ranked predictor matrices needed to update the rolling risk score for regions 13–17. Keep these local and give the corresponding directories in `months["6"].settings.prior_runs` of the new issue form. Forecasts for 2021–2025 use the included fitted trees. Starting a later issue without earlier runs requires recreating those years first. Missing historical observations, forecasts or seasonal fits cannot be recovered from the final policy rules.
 
+### When selection stops for review
+
+Even with complete annual settings, some rules only apply to specific candidate counts.
+
+| Month and region | Approved limits |
+|---|---|
+| February region 30 | Fewer than 50 candidates except in 2027. The 2027 rule requires 503 candidates and 17 original alerts, and keeps the top 90 candidates. |
+| August regions 23, 25, 26 and 30 | Fewer than 50 candidates per region. |
+| September regions 17 and 25, November region 25 | Fewer than 50 candidates per region. November region 4 applies its removal sequence even below 50. |
+
+If selection stops because a pool is outside these limits or a filter cannot meet its required count, use `--candidates-only` to inspect the original and expanded lists. Check the month, year, region, inputs and annual settings. Correct any input error and rerun. If the counts are valid, record them and request a reviewed rule for that issue. Do not truncate the pool or use a partial result.
+
 ## 7. Inspect the output and check predictions
 
-The command prints a new directory under `--output-dir`. Only use a run with `status` equal to `COMPLETE` in its top-level `manifest.json`. A failed run stays in a separate `.partial` directory. A complete annual run contains 383 regional entries.
+The command prints a new directory under `--output-dir`. Only use a run with `status` equal to `COMPLETE` in its top-level `manifest.json`. A failed run stays in a separate `.partial` directory. A complete annual run contains 383 regional entries. The manifest records the shared Step 5 hash as `features_manifest_sha256`. Archive replays use their original input reader and record `null` for this field.
 
 | File under `MM_month/Rnn/` | Contents |
 |---|---|

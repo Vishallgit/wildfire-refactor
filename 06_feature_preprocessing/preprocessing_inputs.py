@@ -12,16 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "05_feature_extraction"))
 from spatial_features import SpatialFeatures, _select, _unique
 from definitions import month_name, select_months, verify_december_model
+from feature_integrity import digest
 from file_checks import fields
 from temporal_windows import source_dates, windows
-
-
-def digest(path):
-    h = sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(4 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
 
 
 def read_json(path):
