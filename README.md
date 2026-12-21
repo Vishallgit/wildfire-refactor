@@ -1,6 +1,8 @@
-# Wildfire Prediction Production Rebuild
+# Australian wildfire forecasting
 
-## Start here for the 12 monthly models
+The 12 monthly models cover 383 month–region combinations. Each forecast uses 24 months of predictors aligned on the common 500 m grid. The input folders contain placeholders. Replace them with your data before running the workflow.
+
+## Run the 12 steps
 
 1. [Prepare the input folders](input_data/README.md) using the shared register of 34 predictors and one separate burned-area target.
 2. [Validate the inputs](02_data_validation/README.md) for a single month or the whole year. The guide covers installation, commands, date windows, checks and reports.
@@ -18,115 +20,3 @@
 **October update.** Regenerate October Step 9 with this release for Region 3 V2. Step 10 automatically uses historical V6 adjustments through 2025 and V2 for later years. Steps 9 and 10B support `--october-version v1` for inspecting the original historical results. Use the defaults for Step 10C.
 
 **December now has 40 model regions.** Use `10.0` (outer) and `10.1` (middle) as separate labels. If you have outputs from the former combined December region `10`, follow the [December update instructions](03_spatial_preparation/README.md#december-region-10) before running the models. January through November are unchanged.
-
-The current input workflow uses 24 months of predictors per forecast. The earlier rebuild notes below describe a different prototype. Use the guides above for the current input and region requirements.
-
----
-
-## Earlier rebuild notes
-
-This repository is the cleaned production rebuild skeleton for the operational
-seasonal wildfire prediction workflow.
-
-The old legacy pair-model production plan is deprecated. It may still exist as
-historical context outside this cleaned repo, but it is not the modeling
-direction we are following now.
-
-## Current Modeling Direction
-
-We will build one reusable parent feature store, then train month-specific,
-region-specific models.
-
-Every modeled month uses the same seven production regions:
-
-- `R1`: north/top
-- `R2`: east/northeast
-- `R3`: central/south
-- `R4`: west/southwest
-- `R5`: lower southeast mainland
-- `R6`: upper southeast transition
-- `R7`: Tasmania
-
-Regional specialists must train only on data inside their own region. The final
-month output is produced by merging the seven regional outputs with
-region-specific policies.
-
-## Feature Rebuild Direction
-
-The next parent feature store must include leakage-safe lagged target-block
-history features. The old trained checkpoints were removed because they were
-trained before this corrected feature logic.
-
-Production target months are `Jan 2008` through `Dec 2022`.
-
-Under the current 12-month input/history window, parent source/history features
-start at `Nov 2006`. This comes from the first target month:
-
-```text
-Jan 2008 target -> Oct 2007 anchor
-Oct 2007 anchor - 11 months = Nov 2006
-```
-
-The final target month is `Dec 2022`, whose anchor is `Sep 2022`, so the parent
-feature store must cover through `Sep 2022` for source/history inputs.
-
-Block target rule:
-
-- Model grid is based on `4x4` raw-pixel blocks.
-- A block is positive if any raw pixel inside that `4x4` block burned in the
-  target month.
-
-Lagged target-block history is allowed only when the burned/block labels were
-known before the target prediction cutoff. Target-month and post-cutoff labels
-must never be used as features.
-
-## Month Model Recipes
-
-The month folders keep architecture recipes and scripts only. They do not store
-trained checkpoints.
-
-- `models/aug`: previous best family was F8M seven-region hybrid.
-- `models/sep`: previous best family was S10C S10A/S10B regional hybrid.
-- `models/oct`: previous best family was O6C regional fine blend.
-- `models/nov`: previous best family was N5C regional fine blend.
-- `models/dec`: previous best family was D6B regional ConvGRU/U-Net specialists.
-- `models/jan` through `models/jul`: not finalized yet; architecture to be
-  decided when those months are modeled.
-
-See:
-
-```text
-models/model_architecture_registry.yaml
-```
-
-## Stage Summary
-
-- Stage 1: source inventory and feature calendar contract.
-- Stage 2: parent feature store design, including lagged target-block history.
-- Stage 3: target labels, candidate universe, block mapping, and region masks.
-- Stage 4: build parent static/dynamic/lagged-history feature store once.
-- Stage 5: create lightweight month/region dataset views.
-- Stage 6: train month-specific, seven-region specialist models.
-- Stage 7: calibrate region-specific policies using calibration years only.
-- Stage 8: fixed test reporting and visual review.
-- Stage 9: package reviewed final models.
-- Stage 10: future drift/profile checks.
-
-Heavy rebuild stages require explicit approval before execution.
-
-## Output Root Policy
-
-Generated outputs use:
-
-```bash
-export WILDFIRE_OUTPUT_ROOT=/home/ubuntu/model_outputs
-```
-
-Never write generated outputs into:
-
-```text
-/lambda/nfs/operational-seasonal
-```
-
-That path is the raw persistent data root and must remain read-only for
-generated outputs.

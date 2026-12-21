@@ -1,2 +1,0 @@
-model_name,crop_size,pairwise,parameters,selected_epoch,checkpoint_path,final_checkpoint_path,skipped,notes
-r3_crop48_bce_pairrank_v1,48,True,593906,1,/home/ubuntu/model_outputs/canonical_monthly_feature_store_v2/sep_region_crop_reranker_specialists/20260628_025153/R3/checkpoints/r3_crop48_bce_pairrank_v1_best_internal.pt,/home/ubuntu/model_outputs/canonical_monthly_feature_store_v2/sep_region_crop_reranker_specialists/20260628_025153/R3/checkpoints/r3_crop48_bce_pairrank_v1_final.pt,False,
