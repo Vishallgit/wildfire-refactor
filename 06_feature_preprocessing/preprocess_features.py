@@ -99,7 +99,10 @@ class FrozenFit:
         self.workflow = meta["workflow"]
         self.regions = meta["regions"]
 
-    def verify(self, r):
+    def verify(self, r, *, activity_only=False):
+        """Step 7 needs only the two activity files, even in a combined fit."""
+        if activity_only and self.workflow == "spatial":
+            raise ValueError("An activity or combined Step 6 fit is required")
         folder = self.root / r.folder
         path = folder / "FIT_RECEIPT.json"
         if self.regions.get(r.folder.as_posix()) is None:
@@ -119,7 +122,7 @@ class FrozenFit:
                              "numeric_scale.npy", "seasonal.nc", "regional_statistics.npy"))
         if set(receipt["files"]) != required:
             raise ValueError(f"Incomplete fit for {r.folder}")
-        for name in required:
+        for name in ({"PREPROCESSING_RECEIPT.json", "preprocessing.npz"} if activity_only else required):
             if digest(folder / name) != receipt["files"][name]:
                 raise ValueError(f"Changed fitted file {r.folder / name}")
         return receipt
