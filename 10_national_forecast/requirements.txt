@@ -1,1 +1,4 @@
 -r ../09_regional_policies/requirements.txt
+highspy==1.12.0
+pyproj==3.6.1; python_version < "3.11"
+pyproj==3.7.2; python_version >= "3.11"

@@ -1,0 +1,569 @@
+{
+  "01-2021": {
+    "initial": 2945,
+    "patches": 1982,
+    "selected": 2874,
+    "helpers": 28,
+    "protected_blocks": 26934,
+    "protected_native": 381202,
+    "selected_sha256": "365edb63624d8d1435e79b803667b5076dc6aec391a99277eff3dca9f319ebfc"
+  },
+  "01-2022": {
+    "initial": 3786,
+    "patches": 2064,
+    "selected": 3690,
+    "helpers": 30,
+    "protected_blocks": 35277,
+    "protected_native": 500871,
+    "selected_sha256": "bca26b156061f6f8d8ab5fad0e452cae69180ac14daa6de622d312adf8886863"
+  },
+  "01-2023": {
+    "initial": 4271,
+    "patches": 2512,
+    "selected": 4182,
+    "helpers": 25,
+    "protected_blocks": 39839,
+    "protected_native": 566270,
+    "selected_sha256": "7a03fd2b551497b0b0582f82a53e7d625046ccf3b5629251e3f2aada3a764223"
+  },
+  "01-2024": {
+    "initial": 6851,
+    "patches": 3293,
+    "selected": 6718,
+    "helpers": 31,
+    "protected_blocks": 64984,
+    "protected_native": 923894,
+    "selected_sha256": "0dffd0112306c7ec9ddb579fa9f60060ab9d285ecbeadeba725651d330ec3583"
+  },
+  "01-2025": {
+    "initial": 6249,
+    "patches": 3026,
+    "selected": 6138,
+    "helpers": 27,
+    "protected_blocks": 59098,
+    "protected_native": 841441,
+    "selected_sha256": "cbaf5d67dee2ef098417599ba12e11a5c822e990592ade0762f89f5be9e31ae6"
+  },
+  "01-2027": {
+    "initial": 5606,
+    "patches": 2970,
+    "selected": 5478,
+    "helpers": 9,
+    "protected_blocks": 53059,
+    "protected_native": 766764,
+    "selected_sha256": "803bc1542181102063fa837706625e490d9e74624fda20be33c2260f4feb1576"
+  },
+  "02-2021": {
+    "initial": 2537,
+    "patches": 1108,
+    "selected": 2490,
+    "helpers": 22,
+    "protected_blocks": 24426,
+    "protected_native": 338641,
+    "selected_sha256": "f05eb4cdf4d98b22a2edefca317248f49f65000d7582cb7abfe7f36023a8e3ab"
+  },
+  "02-2022": {
+    "initial": 3308,
+    "patches": 1317,
+    "selected": 3251,
+    "helpers": 20,
+    "protected_blocks": 31948,
+    "protected_native": 443419,
+    "selected_sha256": "afc1cdb6418a46c2598c4a48e91166be5e83e5aafb9303ab5887e10056470d87"
+  },
+  "02-2023": {
+    "initial": 3392,
+    "patches": 1490,
+    "selected": 3338,
+    "helpers": 18,
+    "protected_blocks": 32422,
+    "protected_native": 447452,
+    "selected_sha256": "019024412d253ce214f079f7c1591915822957cc08fea2cc44b1f4283679afcf"
+  },
+  "02-2024": {
+    "initial": 3009,
+    "patches": 1281,
+    "selected": 2964,
+    "helpers": 17,
+    "protected_blocks": 28862,
+    "protected_native": 393019,
+    "selected_sha256": "653d314225e5d7be0efaee1e972513c2c611cf154d2c30e4be3113547d03ca0c"
+  },
+  "02-2025": {
+    "initial": 2424,
+    "patches": 1026,
+    "selected": 2383,
+    "helpers": 8,
+    "protected_blocks": 23371,
+    "protected_native": 327785,
+    "selected_sha256": "d5f14e6dd312ca8e861c93fb41ae61eaa44acb19fe6f40ea0ffe3bac9adca8dc"
+  },
+  "02-2027": {
+    "initial": 2791,
+    "patches": 1369,
+    "selected": 2723,
+    "helpers": 7,
+    "protected_blocks": 26333,
+    "protected_native": 372541,
+    "selected_sha256": "03214f9a3886fa45119751e27b7f197f06aa0f0dba94196c2bfbeda484d32297"
+  },
+  "03-2021": {
+    "initial": 2869,
+    "patches": 1380,
+    "selected": 2823,
+    "helpers": 9,
+    "protected_blocks": 28150,
+    "protected_native": 411890,
+    "selected_sha256": "0cf999bb78cd741dea895cbbc322e206e41b6c2461c43ea9605b85e09c628d49"
+  },
+  "03-2022": {
+    "initial": 5765,
+    "patches": 2674,
+    "selected": 5661,
+    "helpers": 5,
+    "protected_blocks": 55950,
+    "protected_native": 820972,
+    "selected_sha256": "aee99cfa04862a7af23bcbf260599a68f1e40dbc57d3f25509029bfc3d92d8f8"
+  },
+  "03-2023": {
+    "initial": 4978,
+    "patches": 2256,
+    "selected": 4892,
+    "helpers": 11,
+    "protected_blocks": 48755,
+    "protected_native": 712387,
+    "selected_sha256": "6f23439063c17408c0569de85cf1e2725fe8441bf68dbc4ea422570f23c31a87"
+  },
+  "03-2024": {
+    "initial": 4250,
+    "patches": 1717,
+    "selected": 4192,
+    "helpers": 11,
+    "protected_blocks": 41311,
+    "protected_native": 596426,
+    "selected_sha256": "067d993e5135f67e19893e0c28198c7f4bea977aeb2fe521adc6f907631afd7e"
+  },
+  "03-2025": {
+    "initial": 4378,
+    "patches": 2177,
+    "selected": 4293,
+    "helpers": 18,
+    "protected_blocks": 42061,
+    "protected_native": 614236,
+    "selected_sha256": "bd087a182a076fc89d91876429ad0874becf258248e6422f7cc7d574a747fb52"
+  },
+  "04-2021": {
+    "initial": 6931,
+    "patches": 2351,
+    "selected": 6820,
+    "helpers": 28,
+    "protected_blocks": 68182,
+    "protected_native": 956777,
+    "selected_sha256": "c204a14b2a77d5283c17f130f2175e1e8ff7c03f47ffe92d4db11a5f7f148398"
+  },
+  "04-2022": {
+    "initial": 9337,
+    "patches": 2865,
+    "selected": 9222,
+    "helpers": 20,
+    "protected_blocks": 91626,
+    "protected_native": 1319584,
+    "selected_sha256": "aecccf50c82fd7df8e23697b2bc3444678a87c851724ae7fb38588ff5a7f6eaf"
+  },
+  "04-2023": {
+    "initial": 11899,
+    "patches": 2779,
+    "selected": 11750,
+    "helpers": 24,
+    "protected_blocks": 115236,
+    "protected_native": 1654509,
+    "selected_sha256": "637904b5cc663eb0a72657587a966aeeff3842ec397e9ec06aa80fd2cdfec511"
+  },
+  "04-2024": {
+    "initial": 11091,
+    "patches": 2857,
+    "selected": 10945,
+    "helpers": 32,
+    "protected_blocks": 106722,
+    "protected_native": 1524752,
+    "selected_sha256": "0e9fdec02eff2d074bf2db06f9e4a811bb823515639c1a3799b2db1ce1b0048b"
+  },
+  "04-2025": {
+    "initial": 9207,
+    "patches": 2998,
+    "selected": 9074,
+    "helpers": 23,
+    "protected_blocks": 89293,
+    "protected_native": 1275167,
+    "selected_sha256": "e7eaf5459a0f5328a323cc6abfc6cb23dc4e98ffb4981172653b6e861f7563da"
+  },
+  "05-2021": {
+    "initial": 9269,
+    "patches": 2665,
+    "selected": 9136,
+    "helpers": 46,
+    "protected_blocks": 89727,
+    "protected_native": 1293861,
+    "selected_sha256": "f0388d82781c76c95f2242d82ba135c005732822b72d41ba69f627db879af2c7"
+  },
+  "05-2022": {
+    "initial": 10307,
+    "patches": 2393,
+    "selected": 10189,
+    "helpers": 16,
+    "protected_blocks": 100800,
+    "protected_native": 1469997,
+    "selected_sha256": "a106c5cab10a87212db244cb491513adab03c5a20592e583c249adab84e1a52b"
+  },
+  "05-2023": {
+    "initial": 10378,
+    "patches": 2517,
+    "selected": 10260,
+    "helpers": 28,
+    "protected_blocks": 100267,
+    "protected_native": 1451493,
+    "selected_sha256": "fc87b5ab0faaab7c9524a9b52faee82120332afd2c0aac3a378fa4da6b03067f"
+  },
+  "05-2024": {
+    "initial": 8409,
+    "patches": 2617,
+    "selected": 8309,
+    "helpers": 18,
+    "protected_blocks": 81217,
+    "protected_native": 1177571,
+    "selected_sha256": "d46e326f96aa6aaa814d757d585dee481041e1b339bd7607c4e3da1724bd45a4"
+  },
+  "05-2025": {
+    "initial": 7045,
+    "patches": 2362,
+    "selected": 6963,
+    "helpers": 18,
+    "protected_blocks": 68445,
+    "protected_native": 997257,
+    "selected_sha256": "bb1bf678529d115c0f472930380997ccbfa53a543c3ac4cba3b5581de9bc8a14"
+  },
+  "06-2021": {
+    "initial": 5292,
+    "patches": 2338,
+    "selected": 5193,
+    "helpers": 35,
+    "protected_blocks": 49302,
+    "protected_native": 689024,
+    "selected_sha256": "3f74a622fd4fe39be78787031d3b11d687e9269ce49d463029f7ad5fc5921545"
+  },
+  "06-2022": {
+    "initial": 5549,
+    "patches": 2357,
+    "selected": 5449,
+    "helpers": 38,
+    "protected_blocks": 52016,
+    "protected_native": 722783,
+    "selected_sha256": "d5095570f7424b592df4485db3c627aa89f5da99042ca98f4c9d72381a6b849c"
+  },
+  "06-2023": {
+    "initial": 6583,
+    "patches": 2902,
+    "selected": 6470,
+    "helpers": 39,
+    "protected_blocks": 61550,
+    "protected_native": 864943,
+    "selected_sha256": "b790f169660e9cb09bde71ed5947d5147b21579d8d5677ad1897c0f4544ce1a1"
+  },
+  "06-2024": {
+    "initial": 6010,
+    "patches": 2658,
+    "selected": 5887,
+    "helpers": 38,
+    "protected_blocks": 56260,
+    "protected_native": 790666,
+    "selected_sha256": "4c999dcc06e7f4e3640620f21eef71c6ac086b40f30d466c1a214a69dadb6c90"
+  },
+  "06-2025": {
+    "initial": 5482,
+    "patches": 2382,
+    "selected": 5381,
+    "helpers": 34,
+    "protected_blocks": 51264,
+    "protected_native": 717604,
+    "selected_sha256": "89daafc43abb7b62b8fe1dbf648a1f6d8735d8d2ec24f6bdc82726ec09fdbeb2"
+  },
+  "07-2021": {
+    "initial": 4035,
+    "patches": 1912,
+    "selected": 3964,
+    "helpers": 44,
+    "protected_blocks": 37245,
+    "protected_native": 512142,
+    "selected_sha256": "385e984eb5c7f4a652fdc576e23b78995bddf96237ef256a0431d72133822e7f"
+  },
+  "07-2022": {
+    "initial": 3969,
+    "patches": 1783,
+    "selected": 3896,
+    "helpers": 35,
+    "protected_blocks": 36735,
+    "protected_native": 503120,
+    "selected_sha256": "6379340757a80dcd44b3d16db5ae7201f9b81f25043b4f449a997d2e68dd99e8"
+  },
+  "07-2023": {
+    "initial": 4689,
+    "patches": 2142,
+    "selected": 4621,
+    "helpers": 52,
+    "protected_blocks": 43601,
+    "protected_native": 596933,
+    "selected_sha256": "f036a751c6e8c4a44d8562e3ff0d1c342dd56ff7ed5450bc784d3626c90ed8bb"
+  },
+  "07-2024": {
+    "initial": 5180,
+    "patches": 2158,
+    "selected": 5091,
+    "helpers": 34,
+    "protected_blocks": 48459,
+    "protected_native": 674888,
+    "selected_sha256": "fba2742d14708ebe80287864a537b2d1b38c6d0bfd6251f7e2538ae0abd24d51"
+  },
+  "07-2025": {
+    "initial": 4593,
+    "patches": 2070,
+    "selected": 4515,
+    "helpers": 34,
+    "protected_blocks": 42713,
+    "protected_native": 586776,
+    "selected_sha256": "cc5c403ee8fbde05f83116ecb1f6782ecb02783db5069955522de6098413bf04"
+  },
+  "08-2021": {
+    "initial": 4585,
+    "patches": 1774,
+    "selected": 4519,
+    "helpers": 48,
+    "protected_blocks": 43023,
+    "protected_native": 596816,
+    "selected_sha256": "05c0d704f6d281f520e27c5cc11e39070c2840f1123a9ba5c6dbbca14fa8bfd9"
+  },
+  "08-2022": {
+    "initial": 6122,
+    "patches": 2396,
+    "selected": 6019,
+    "helpers": 42,
+    "protected_blocks": 57615,
+    "protected_native": 805055,
+    "selected_sha256": "f1ee595477a46c069034a8ff230a26d9e7ecefb1dc5634fea378698cf7e2ceb3"
+  },
+  "08-2023": {
+    "initial": 7893,
+    "patches": 3418,
+    "selected": 7752,
+    "helpers": 26,
+    "protected_blocks": 73826,
+    "protected_native": 1032515,
+    "selected_sha256": "15b8bd16307abfbd38a6232f5c594a32208bfae0cef86b67978458bb7c0f9ce0"
+  },
+  "08-2024": {
+    "initial": 7194,
+    "patches": 3116,
+    "selected": 7067,
+    "helpers": 37,
+    "protected_blocks": 67217,
+    "protected_native": 939747,
+    "selected_sha256": "c83610b8a942b8f88be73c57e9d203f381bd87ee09621605749bf6218aef3236"
+  },
+  "08-2025": {
+    "initial": 6118,
+    "patches": 2786,
+    "selected": 5989,
+    "helpers": 36,
+    "protected_blocks": 57030,
+    "protected_native": 797965,
+    "selected_sha256": "e4285001ca18256166659bcd709527a9cfbb578344b179b71e89926e1985935b"
+  },
+  "09-2021": {
+    "initial": 2190,
+    "patches": 911,
+    "selected": 2154,
+    "helpers": 23,
+    "protected_blocks": 20376,
+    "protected_native": 272559,
+    "selected_sha256": "ead4767a8b3c1198552cfbd0af6bfc5b668a9a943aa883f39d4cde0f7a18d181"
+  },
+  "09-2022": {
+    "initial": 1675,
+    "patches": 710,
+    "selected": 1640,
+    "helpers": 10,
+    "protected_blocks": 15420,
+    "protected_native": 202636,
+    "selected_sha256": "747f853e04fe59bc62b5cea495da1d13dc1ef8ca66f661b489106ed04856dc37"
+  },
+  "09-2023": {
+    "initial": 4632,
+    "patches": 2086,
+    "selected": 4551,
+    "helpers": 17,
+    "protected_blocks": 43250,
+    "protected_native": 609520,
+    "selected_sha256": "180c2dea3db258354e4ca8a283ddf3e7794865743fddf49d9dae387216c0639e"
+  },
+  "09-2024": {
+    "initial": 2767,
+    "patches": 1169,
+    "selected": 2716,
+    "helpers": 21,
+    "protected_blocks": 25677,
+    "protected_native": 342408,
+    "selected_sha256": "763c43c53b82a178d45555b7e58edd2f8dda5016b945c8d025ae96aa48385960"
+  },
+  "09-2025": {
+    "initial": 2510,
+    "patches": 1119,
+    "selected": 2466,
+    "helpers": 13,
+    "protected_blocks": 23171,
+    "protected_native": 310472,
+    "selected_sha256": "656613fc7fecb9670ab4a19b388131e20f0295082ddc6666da2855075049e6cc"
+  },
+  "10-2021": {
+    "initial": 11426,
+    "patches": 2606,
+    "selected": 11276,
+    "helpers": 14,
+    "protected_blocks": 109373,
+    "protected_native": 1527915,
+    "selected_sha256": "2e37db31eba6e0ab2750138aa2ccf10d735a1a444ff55c09e30073b2c6ff18a3"
+  },
+  "10-2022": {
+    "initial": 12021,
+    "patches": 2705,
+    "selected": 11852,
+    "helpers": 26,
+    "protected_blocks": 114852,
+    "protected_native": 1595609,
+    "selected_sha256": "9dbe609aef9650eab3fba46f6738245d10f9cf90da195e8377a057d35eebb7bc"
+  },
+  "10-2023": {
+    "initial": 23324,
+    "patches": 2017,
+    "selected": 23188,
+    "helpers": 6,
+    "protected_blocks": 225640,
+    "protected_native": 3303307,
+    "selected_sha256": "45e3bc2554d4820e50b6dae3730f38d45065c35640bcea7dcebd16332a22288d"
+  },
+  "10-2024": {
+    "initial": 16866,
+    "patches": 2275,
+    "selected": 16732,
+    "helpers": 19,
+    "protected_blocks": 163289,
+    "protected_native": 2302962,
+    "selected_sha256": "e92edee484d128d0496a8604588cbd6dc3bf86281623bbe84a47445ceba84660"
+  },
+  "10-2025": {
+    "initial": 19729,
+    "patches": 2310,
+    "selected": 19557,
+    "helpers": 15,
+    "protected_blocks": 187269,
+    "protected_native": 2702686,
+    "selected_sha256": "81867c03c265a58145c25a3b91fa6cbc57501f81812ed8592b5d78e353e99ba6"
+  },
+  "11-2021": {
+    "initial": 8553,
+    "patches": 3041,
+    "selected": 8394,
+    "helpers": 10,
+    "protected_blocks": 79751,
+    "protected_native": 1137597,
+    "selected_sha256": "2da74c0acbcd076dbe1aa6de4b8432594bf0b6719227b7da5ea04a16d6204346"
+  },
+  "11-2022": {
+    "initial": 6525,
+    "patches": 3036,
+    "selected": 6399,
+    "helpers": 12,
+    "protected_blocks": 61288,
+    "protected_native": 871516,
+    "selected_sha256": "76823e7639e0905eeda8d094d2b5aacd75ed41d15d83f54c25a7377eb56f7265"
+  },
+  "11-2023": {
+    "initial": 12579,
+    "patches": 2760,
+    "selected": 12397,
+    "helpers": 14,
+    "protected_blocks": 117832,
+    "protected_native": 1706372,
+    "selected_sha256": "9c1730145591a5ae0fdf5cea261d2faa4222afca48d6638892c874e8e20ce796"
+  },
+  "11-2024": {
+    "initial": 9078,
+    "patches": 2771,
+    "selected": 8930,
+    "helpers": 19,
+    "protected_blocks": 85011,
+    "protected_native": 1226150,
+    "selected_sha256": "1cabbccafea935248f314edf37b50a6006b2946a0665667c196aaaa7d31512c2"
+  },
+  "11-2025": {
+    "initial": 8084,
+    "patches": 2856,
+    "selected": 7952,
+    "helpers": 2,
+    "protected_blocks": 76609,
+    "protected_native": 1101730,
+    "selected_sha256": "ca36dbd9aa1db413376ca565bd9128f90f14e7831065ea8654c3a6f85935af3c"
+  },
+  "12-2021": {
+    "initial": 10596,
+    "patches": 3948,
+    "selected": 10402,
+    "helpers": 22,
+    "protected_blocks": 99965,
+    "protected_native": 1426145,
+    "selected_sha256": "57e824ae1ddbeae921e651009c1b9aea22afd53a4f11e7062ddaf6589b1925b6"
+  },
+  "12-2022": {
+    "initial": 8550,
+    "patches": 4084,
+    "selected": 8393,
+    "helpers": 27,
+    "protected_blocks": 80681,
+    "protected_native": 1154372,
+    "selected_sha256": "26eb43f1ce3d9594db916bbaf1c911737c0cc9c490595db5bac5f9f8ace9eca5"
+  },
+  "12-2023": {
+    "initial": 13205,
+    "patches": 3679,
+    "selected": 12982,
+    "helpers": 19,
+    "protected_blocks": 124531,
+    "protected_native": 1791909,
+    "selected_sha256": "72838eec7f40fdfc2ebdaa89d3f0782ee21a9b2c36a99804a9d774c93fc28e0f"
+  },
+  "12-2024": {
+    "initial": 12940,
+    "patches": 3706,
+    "selected": 12717,
+    "helpers": 30,
+    "protected_blocks": 121760,
+    "protected_native": 1748255,
+    "selected_sha256": "1b4c6b9509739d5e40f82d0e084a001d6c8abf54da80d67b22cd8fe0eb8c22e7"
+  },
+  "12-2025": {
+    "initial": 10939,
+    "patches": 3847,
+    "selected": 10742,
+    "helpers": 13,
+    "protected_blocks": 103697,
+    "protected_native": 1494550,
+    "selected_sha256": "46d1654c1ecbcbaff552b9a417d9de9c9ac2e09f9b345b0dd5b20583871b380c"
+  },
+  "12-2026": {
+    "initial": 9318,
+    "patches": 3776,
+    "selected": 9128,
+    "helpers": 19,
+    "protected_blocks": 88677,
+    "protected_native": 1282816,
+    "selected_sha256": "e93d65a57ad1cb537d07e6c4ed53c3ca3112343862fae1febf1f385b63e2f5f3"
+  }
+}

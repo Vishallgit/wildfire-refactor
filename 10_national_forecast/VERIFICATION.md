@@ -7,8 +7,9 @@ The comparison covers 63 distinct monthly issues. These are the 60 months of 202
 | 10A · National union | 63 | 0 |
 | 10B · National filter | 53 | 10 |
 | [10C · Land and water correction](#step-10c-replay) | 63 | 0 |
+| [10D · Representative 500 m cells](#step-10d-replay) | 63 | 0 |
 
-An exact match means the same global block IDs. Step 10C also checks all eligible cell positions. Representative cell optimisation comes in Step 10D. These comparisons measure agreement with the released implementation. A forecast accuracy evaluation would require observed fires.
+Steps 10A–10C check global block IDs. Step 10C also checks all eligible cell positions. Step 10D checks individual native cell IDs. These comparisons measure agreement with the released implementation. A forecast accuracy evaluation would require observed fires.
 
 ## What the checks used
 
@@ -41,6 +42,53 @@ These are sums across monthly forecasts. The same location can appear in multipl
 | **63 issues** | **1,045,094** | **6,432** | **1,038,662** | **16,398,028** |
 
 Use [Step 10C with `--compare`](README.md#8-apply-the-land-and-water-correction) to repeat the checks for a matching Step 10B run. [Reference values](masks/reference.json) are SHA-256 digests of the ascending input, kept and removed IDs (little-endian signed 64-bit), plus the cell masks in kept ID order (little-endian unsigned 16-bit). They are consulted only after correction. This stage can be verified from saved selections even where [Step 10B inputs are missing](#remaining-gaps). It does not establish that those upstream selections can be rebuilt.
+
+## Step 10D replay
+
+All 63 runs matched every selected native cell ID. The comparison used the retained Step 10C blocks, the published monthly region maps and the packaged land mask. For each issue we reran the selection and compared the resulting IDs directly with the saved array. October uses the corrected V6 selections, December the final R3 geometry and February 2027 the final V2 cell release.
+
+| Across 63 monthly forecasts | Count |
+| --- | ---: |
+| Input alert blocks | 1,038,662 |
+| Selected 500 m locations | 447,139 |
+| Selected gap helpers, included in that total | 1,472 |
+| Protected block centres checked | 4,320,270 |
+| Protected 500 m centres checked | 61,522,641 |
+| Missed protected centres at either resolution | 0 |
+
+The counts sum monthly forecasts. A location selected in two months counts twice. The [independent verifier](verify_coverage.py) uses a separate spatial search and checks borderline distances on WGS84. It also checks that every selection is unique, on eligible land and in the allowed candidate set.
+
+A second pass exercised the Step 10C and 10D commands on all 63 issues. It used the saved Step 10B IDs with placeholder source labels, as in the land replay. With `--compare --full-grid`, every exported CSV and NPZ matched the released cell positions. Full grids had exactly the same positive IDs, zero on all other eligible cells and −1 outside the modelled land. The original releases provided point locations. The full-grid encoding is a new export convention.
+
+An additional local annual run used a small synthetic 2028 example with the 12 real region maps. This exercised the ordinary time limits without a historical reference. It tests the workflow and supplies no evidence about 2028 fire activity.
+
+### Selected 500 m locations
+
+| Month | 2021 | 2022 | 2023 | 2024 | 2025 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| January | 2,874 | 3,690 | 4,182 | 6,718 | 6,138 |
+| February | 2,490 | 3,251 | 3,338 | 2,964 | 2,383 |
+| March | 2,823 | 5,661 | 4,892 | 4,192 | 4,293 |
+| April | 6,820 | 9,222 | 11,750 | 10,945 | 9,074 |
+| May | 9,136 | 10,189 | 10,260 | 8,309 | 6,963 |
+| June | 5,193 | 5,449 | 6,470 | 5,887 | 5,381 |
+| July | 3,964 | 3,896 | 4,621 | 5,091 | 4,515 |
+| August | 4,519 | 6,019 | 7,752 | 7,067 | 5,989 |
+| September | 2,154 | 1,640 | 4,551 | 2,716 | 2,466 |
+| October | 11,276 | 11,852 | 23,188 | 16,732 | 19,557 |
+| November | 8,394 | 6,399 | 12,397 | 8,930 | 7,952 |
+| December | 10,402 | 8,393 | 12,982 | 12,717 | 10,742 |
+| **All months** | 70,045 | 75,661 | 106,383 | 92,268 | 85,453 |
+
+| Later forecast | Alert blocks | Selected cells | Selected gap helpers |
+| --- | ---: | ---: | ---: |
+| December 2026 | 16,982 | 9,128 | 19 |
+| January 2027 | 10,086 | 5,478 | 9 |
+| February 2027 | 2,653 | 2,723 | 7 |
+
+To repeat the check, use [Step 10D with `--compare`](README.md#9-select-500-m-alert-cells) and a completed Step 10C run. A matching date and block ID checksum activate the recorded search budget. Every selection is calculated again. The reference digest is SHA-256 over ascending signed 64-bit little-endian native IDs. The selected locations and training observations are excluded from the repository.
+
+The command reports coverage and ID equality separately. A different solver build or time limit can change which equally suitable locations are selected. The 63 matches establish reproduction from the retained block lists. The [upstream limitations](#remaining-gaps) still apply when starting from raw inputs.
 
 ## Integrated checks
 

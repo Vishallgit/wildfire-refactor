@@ -1,0 +1,21 @@
+{
+  "radius_m": 5000,
+  "strict_months": [
+    9,
+    10,
+    11
+  ],
+  "other_tolerance_m": 1e-06,
+  "prune_months": [
+    11
+  ],
+  "seed": 20261026,
+  "max_patches": 5000,
+  "local_seconds": 180,
+  "initial_seconds": 90,
+  "seconds_per_patch": 1.5,
+  "max_variables": 1500,
+  "max_local_selected": 18,
+  "local_radius_m": 6000,
+  "highs_version": "1.12.0"
+}

@@ -1,8 +1,8 @@
-# Steps 10A, 10B and 10C · National wildfire block forecasts
+# Steps 10A–10D · National block and 500 m wildfire forecasts
 
 Start with a complete [Step 9](../09_regional_policies/README.md) run. The same command handles one month or all 12 months and 383 month–region combinations. After installation it runs locally on CPU. All national rules, October amendments and reference checksums are included. No cloud account, original project scripts or fire observations for the target month are required.
 
-**Step 10A** merges the two regional alert lists by global block ID. **Step 10B** selects national alerts from that union. **[Step 10C](#8-apply-the-land-and-water-correction)** applies the common land mask to each 4 × 4 block and saves eligible cell positions. Run Step 10C separately if you already have the filtered national forecasts.
+**Step 10A** merges the two regional alert lists by global block ID. **Step 10B** selects national alerts from that union. **[Step 10C](#8-apply-the-land-and-water-correction)** applies the common land mask to each 4 × 4 block and saves eligible cell positions. **[Step 10D](#9-select-500-m-alert-cells)** selects representative 500 m locations, verifies coverage and exports fire flags. You can start directly at Step 10D with a completed Step 10C run.
 
 ## 1. Install and verify
 
@@ -186,3 +186,69 @@ The project sampled both datasets at the centres of its EPSG:4326 grid and combi
 
 - Liu, Ning (2024). [Australian Land Fraction and Derived Masks](https://doi.org/10.25919/a9y2-hj91). CSIRO Data Collection. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Geoscience Australia (2011). [1 second SRTM derived water bodies mask](https://data.gov.au/data/dataset/806f5248-9c3e-42e0-9c2d-2d18cf8ff265). [CC BY 3.0 Australia](https://creativecommons.org/licenses/by/3.0/au/).
+
+## 9. Select 500 m alert cells
+
+Step 10D runs locally on CPU. Start from the **completed Step 10C run directory** containing `manifest.json`. Each month is solved nationally. Region borders do not restrict coverage. The command creates a separate output directory and leaves the original block alerts in place.
+
+### Run one month
+
+From the repository root, activate the Step 10 environment. If you installed the earlier block-only version, update the packages first. This installs the HiGHS solver and the WGS84 distance library. The command needs no external GIS files, cloud account or forecast observations. If a preinstalled Python environment raises a `coverage.types.Tracer` error when importing Numba, use the clean environment in section 1. The original test environment also worked with `coverage==7.11.0`.
+
+~~~sh
+python -m pip install -r 10_national_forecast/requirements.txt
+python 10_national_forecast/cell_selection.py --check-assets
+python 10_national_forecast/cell_selection.py --land-dir outputs/land/land_2025_RUN --month October --year 2025 --output-dir outputs/cells --full-grid
+~~~
+
+Replace `outputs/land/land_2025_RUN` with the path printed by Step 10C. The year comes from the manifest. Supplying `--year` also checks that the run matches your intended year. Use the final October version from Step 10C. Historical October runs through 2025 require V6, and later forecasts use V2.
+
+### Run all 12 months
+
+~~~sh
+python 10_national_forecast/cell_selection.py --land-dir outputs/land/land_2025_RUN --month all --output-dir outputs/cells --full-grid --compare
+~~~
+
+- Use `--month all` (the default) when the input run includes all twelve months. If the inputs are in separate runs, issue one command per month with the corresponding path.
+- **Omit `--compare` for a new forecast.** This option requires an exact match with a saved release, including its input block IDs and output cell IDs. Coverage checks always run.
+- Omit `--full-grid` to export only the selected locations, reports and manifest. Each full grid has 61.2 million positions. The first run compiles the numerical routines. The annual command processes months sequentially to limit memory use.
+- Use only runs labelled `COMPLETE` in the final manifest. A failure can leave a `.partial` directory. Check the error and the monthly `verification.json` if present. A failed comparison does not change the Step 10C inputs.
+
+### Understand the files and fire values
+
+Open `outputs/cells/cells_YEAR_TIMESTAMP/` and choose a monthly folder such as `10_october/`.
+
+| File | Contents |
+| --- | --- |
+| `selected_cells.csv` | One row per selected location. Columns are `native_id`, `latitude`, `longitude`, `fire`, `global_block_id` and `gap_helper`. |
+| `selected_cells.npz` | The same six fields as arrays in ascending native ID order. |
+| `full_grid.npz` | Optional signed 8-bit `fire` grid with shape (6800, 9000), plus one-dimensional `latitude` and `longitude` axes. |
+| `verification.json` | Candidate and helper counts, search settings and results, missed centres, and exact release comparison when available. |
+| `summary.json` | Input and output checksums, region count, month, year, version and selection totals. |
+
+**Interpret `fire` as an alert flag.** A value of `1` marks a selected representative location. A value of `0` marks eligible modelled land without a selected point. It does not forecast that a cell will remain unburned. A value of `-1` means excluded or unmodelled, including water. Only the full grid contains zeros and excluded positions. No field estimates the probability of burning at that exact location.
+
+IDs are zero-based. Use `row, col = divmod(native_id, 9000)` and read `fire[row, col]`. Latitude increases northward from −44° and longitude increases eastward from 110°, in increments of 0.005°. The coordinates describe cell centres. The CSV's `global_block_id` is the parent of the selected cell. A `gap_helper` value of 1 means the point sits outside the Step 10C alert blocks.
+
+### How Step 10D selects locations
+
+1. Check the Step 10C manifest, per-month files, sorted IDs, original centres, retained land positions, region map and October version.
+2. Start with every eligible land cell inside the retained blocks. Protect every modelled land cell centre within 5 km of any alert centre. Also protect every block centre within that radius if its block contains at least one eligible cell. These two sets of centres must remain covered.
+3. For any protected centre that **no** starting candidate can reach, admit additional eligible land cells within 5 km of that centre. These are the only permitted extra candidates.
+4. Repeatedly choose the cell covering the largest number of uncovered centres, breaking ties by smaller native ID. Remove redundant points in reverse order and try replacing two selections with one.
+5. Refine overlapping neighbourhoods with HiGHS. Keep outside selections fixed and require every remaining target to stay covered. Accept only changes that lower the count. November has a final pass that removes redundant locations.
+6. Independently check every protected block and cell centre against the selected locations on WGS84. Reject any missed centre or selection outside the permitted land cells.
+
+The radius measures coverage. Selected points may be closer than 5 km to one another. One point may cover several blocks. A block may contain zero, one or several selected cells. For example, December 2026 block `1015122` kept six eligible cells in Step 10C. Step 10D selected none inside it. Selected cell `16246482` at −34.975°, 117.410° is 3.44 km from its centre and covers all six positions.
+
+### Settings and reproducibility
+
+The [shared settings](configs/cell_selection.json) use a strict 5,000 m cutoff in September, October and November. The other months add a numerical tolerance of one millionth of a metre. The solver uses seed 20261026 plus the forecast year to order the neighbourhoods. Each search considers up to 18 nearby selections within 6 km and up to 1,500 candidate variables. Each local solve has a 1.5 second limit.
+
+For new inputs the initial swap pass has a 90 second budget. Local refinement stops after 5,000 searches, 180 seconds or exhaustion of the seed list, whichever comes first. Building the coverage graph and verifying the result take additional time. For an exact historical input match, the initial swaps run to completion and the local search repeats the number of neighbourhoods recorded in the [release metadata](configs/cell_reference.json). This avoids changes caused by host speed at the original annual time limit. The program computes the selected IDs from the input geography. The metadata contains counts and checksums only.
+
+The checks protect discrete centres. They do not establish coverage of every square metre, a globally minimal solution or forecast accuracy. See the [comparison results](VERIFICATION.md#step-10d-replay).
+
+~~~sh
+python -m unittest discover -s 10_national_forecast/tests -v
+~~~
