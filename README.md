@@ -6,6 +6,7 @@
 2. [Validate the inputs](02_data_validation/README.md) for a single month or the whole year. The guide covers installation, commands, date windows, checks and reports.
 3. [Reproduce the final monthly regions](03_spatial_preparation/README.md) as NetCDF maps, region lookup tables and optional 4 × 4 block fragments.
 4. [Prepare historical fire targets](04_target_preparation/README.md) for training or evaluation. This step uses only the burned-area file and the final monthly region definitions.
+5. [Extract the 34 predictors](05_feature_extraction/README.md) into a shared store with regional activity summaries and 24-month spatial batches. Start with `--plan-only` to estimate storage.
 
 The current input workflow uses 24 months of predictors per forecast. The earlier rebuild notes below describe a different prototype. Use the guides above for the current input and region requirements.
 
