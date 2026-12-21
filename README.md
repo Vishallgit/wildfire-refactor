@@ -2,6 +2,10 @@
 
 The 12 monthly models cover 383 month–region combinations. Each forecast uses 24 months of predictors aligned on the common 500 m grid. The input folders contain placeholders. Replace them with your data before running the workflow.
 
+**[Technical user manual (PDF, 55 pages)](docs/Australian_Fire_Forecast_Technical_User_Manual.pdf)**
+
+Follow all 12 steps with the January 2027 worked example. The manual includes setup instructions, commands for training and forecasting, troubleshooting advice and a printable checklist.
+
 ## Run the 12 steps
 
 1. [Prepare the input folders](input_data/README.md) using the shared register of 34 predictors and one separate burned-area target.
