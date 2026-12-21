@@ -1,0 +1,5 @@
+-r ../04_target_preparation/requirements.txt
+numpy==1.26.4
+scipy==1.15.3
+pyproj==3.6.1; python_version < "3.11"
+pyproj==3.7.2; python_version >= "3.11"
