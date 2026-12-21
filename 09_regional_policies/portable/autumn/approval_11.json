@@ -1,0 +1,24 @@
+{
+  "apply_historical_rules": false,
+  "approval_reference": "",
+  "as_of_reviewed": false,
+  "cap_percent": {
+    "1": null,
+    "11": null,
+    "13": null,
+    "14": null,
+    "17": null,
+    "18": null,
+    "19": null,
+    "2": null,
+    "21": null,
+    "23": null,
+    "27": null,
+    "3": null,
+    "7": null,
+    "8": null,
+    "9": null
+  },
+  "month": 11,
+  "year": 2027
+}

@@ -1,0 +1,15 @@
+[
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_dd_jja", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_e0_aug", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "era5_v10_nov_prior", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "era5_u10_older12", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "tmax_nov_prior", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "vp9am_aug_yoy", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "tmax_aug_yoy", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "cape_dmax_jul", "operator": "<=", "quantile": 0.25}, {"feature": "vp3pm_aug", "operator": "<=", "quantile": 0.25}], "wrapper": "EACH_PARENT_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_qtot_aug", "operator": "<=", "quantile": 0.25}, {"feature": "time_since_peak_aug_yoy", "operator": ">=", "quantile": 0.75}], "wrapper": "EACH_PARENT_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "cape_dmax_change", "operator": ">=", "quantile": 0.75}, {"feature": "pulse_magnitude_aug_yoy", "operator": ">=", "quantile": 0.75}], "wrapper": "EACH_PARENT_CAP_30"}, {"conditions": [{"feature": "tmin_nov_prior", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "pulse_magnitude_change", "operator": "<=", "quantile": 0.25}, {"feature": "vp3pm_change", "operator": ">=", "quantile": 0.75}], "wrapper": "EACH_PARENT_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_etot_aug", "operator": ">=", "quantile": 0.75}, {"feature": "pulse_magnitude_change", "operator": "<=", "quantile": 0.25}], "wrapper": "EACH_PARENT_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_dd_aug", "operator": "<=", "quantile": 0.25}, {"feature": "awra_etot_older12", "operator": "<=", "quantile": 0.25}], "wrapper": "EACH_PARENT_CAP_30"}]}
+]

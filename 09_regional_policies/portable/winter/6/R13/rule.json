@@ -1,0 +1,35 @@
+{
+  "region": 13,
+  "DUAL_RULE": {
+    "specs": [
+      {
+        "risk": 0,
+        "risk_weight": 1,
+        "fields": [
+          [
+            7,
+            1,
+            0.4
+          ]
+        ],
+        "tile": 0
+      },
+      {
+        "risk": 3,
+        "risk_weight": 1,
+        "fields": [
+          [
+            21,
+            1,
+            0.4
+          ]
+        ],
+        "tile": 0
+      }
+    ],
+    "shares": [
+      20,
+      80
+    ]
+  }
+}

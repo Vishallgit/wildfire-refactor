@@ -1,0 +1,16 @@
+[
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "time_since_peak_nov_change", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "density", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "density", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_s0_nov_prior", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_ss_nov_prior", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_etot_nov_prior", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "time_since_peak_jul", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_s0_change", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_dd_older12", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_qtot_older12", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_etot_mar_aug", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_dd_nov_prior", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_dd_aug", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_dd_aug_yoy", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]}
+]

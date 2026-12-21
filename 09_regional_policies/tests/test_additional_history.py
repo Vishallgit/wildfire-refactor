@@ -27,6 +27,17 @@ class RecentHistory(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "data-dir"):
             extension.prepare(None, None, 10, 2027)
 
+    def test_historical_unknowns_do_not_override_future_requirements(self):
+        for month in (10, 11):
+            r = SimpleNamespace(month=month)
+            for year in range(2021, 2026):
+                history = required_months(month, year, "train", "target")
+                self.assertIsNone(extension.prepare(None, None, month, year))
+                self.assertEqual(extension.append(None, r, year, None, None, history, [], None), history)
+            history = required_months(month, 2026, "train", "target")
+            with self.assertRaisesRegex(ValueError, "recent observations"):
+                extension.append(None, r, 2026, None, None, history, [], None)
+
     def test_recent_labels_by_fragment(self):
         owner = np.zeros((4, 4), np.uint8)
         owner[0] = [1, 1, 2, 2]

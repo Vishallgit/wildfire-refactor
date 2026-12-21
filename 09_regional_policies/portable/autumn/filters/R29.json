@@ -1,0 +1,18 @@
+[
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "density", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "density", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "pulse_magnitude_aug_yoy", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_qtot_nov_change", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_ss_aug", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "time_since_peak_jja", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_etot_older12", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_sd_jja_yoy", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_dd_recent12", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_etot_recent12", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_e0_jja_yoy", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_ss_jul", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_sd_recent12", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_ss_aug", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_e0_nov_prior", "operator": ">=", "quantile": 0.75}, {"feature": "awra_etot_older12", "operator": "<=", "quantile": 0.25}], "wrapper": "EACH_PARENT_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_dd_aug", "operator": "<=", "quantile": 0.25}, {"feature": "awra_dd_nov_change", "operator": ">=", "quantile": 0.75}], "wrapper": "EACH_PARENT_CAP_30"}]}
+]

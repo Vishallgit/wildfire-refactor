@@ -1,0 +1,22 @@
+{
+  "approval_reference": "",
+  "as_of_reviewed": false,
+  "authorize_region28": false,
+  "auxiliary_model_key": 2025,
+  "cap_percent": {
+    "1": null,
+    "11": null,
+    "12": null,
+    "15": null,
+    "16": null,
+    "19": null,
+    "2": null,
+    "28": null,
+    "3": null,
+    "4": null,
+    "7": null,
+    "9": null
+  },
+  "month": 10,
+  "year": 2027
+}

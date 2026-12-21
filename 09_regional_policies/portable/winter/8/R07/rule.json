@@ -1,0 +1,31 @@
+{
+  "region": 7,
+  "month": "August",
+  "rule": {
+    "filter": "risk_and_coverage",
+    "threshold": 0.5,
+    "cover_percent": 93
+  },
+  "multiplier": 20,
+  "columns": [
+    "frozen_logit",
+    "rank_fraction",
+    "prominence_5",
+    "spread_5",
+    "high_score_density_5",
+    "prominence_10",
+    "spread_10",
+    "high_score_density_10",
+    "prominence_15",
+    "spread_15",
+    "high_score_density_15",
+    "known_all",
+    "recurrence_all",
+    "nearby_recurrence_all",
+    "known_recent",
+    "recurrence_recent",
+    "nearby_recurrence_recent",
+    "years_since_fire"
+  ],
+  "selector": "august_07"
+}

@@ -1,0 +1,1292 @@
+{
+  "1": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "1",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "1",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "1",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "1",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "1",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    }
+  },
+  "2": {
+    "2021": {
+      "multiplier": 20,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "2",
+      "keep_all_below": 50
+    },
+    "2022": {
+      "multiplier": 20,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "2",
+      "keep_all_below": 50
+    },
+    "2023": {
+      "multiplier": 20,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "2",
+      "keep_all_below": 50
+    },
+    "2024": {
+      "multiplier": 20,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "2",
+      "keep_all_below": 50
+    },
+    "2025": {
+      "multiplier": 20,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "2",
+      "keep_all_below": 50
+    }
+  },
+  "3": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "3",
+      "keep_all_below": 50,
+      "cap_percent": 4
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "3",
+      "keep_all_below": 50,
+      "cap_percent": 4
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "3",
+      "keep_all_below": 50,
+      "cap_percent": 4
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "3",
+      "keep_all_below": 50,
+      "cap_percent": 4
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "3",
+      "keep_all_below": 50,
+      "cap_percent": 4
+    }
+  },
+  "4": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "4",
+      "keep_all_below": 50,
+      "cap_percent": 4
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "4",
+      "keep_all_below": 50,
+      "cap_percent": 4
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "4",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "4",
+      "keep_all_below": 50,
+      "cap_percent": 4
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "4",
+      "keep_all_below": 50,
+      "cap_percent": 4
+    }
+  },
+  "5": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "5",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "5",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "5",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "5",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "5",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    }
+  },
+  "6": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "6",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "6",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "6",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "6",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "6",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    }
+  },
+  "7": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "7",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "7",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "7",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "7",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "7",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    }
+  },
+  "8": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "8",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "8",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "8",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "8",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "8",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    }
+  },
+  "9": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "9",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "9",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "9",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "9",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "9",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    }
+  },
+  "10": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "10",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "10",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "10",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "10",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "10",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    }
+  },
+  "11": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "11",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "11",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "11",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "11",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "11",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    }
+  },
+  "12": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "12",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "12",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "12",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "12",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "12",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    }
+  },
+  "13": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "13",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "13",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "13",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "13",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "13",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    }
+  },
+  "14": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "14",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "14",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "14",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "14",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "14",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    }
+  },
+  "15": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "15",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "15",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "15",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "15",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "15",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    }
+  },
+  "16": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "16",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "16",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "16",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "16",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "16",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    }
+  },
+  "17": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "17",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "17",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "17",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "17",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "17",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    }
+  },
+  "18": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "18",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "18",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "18",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "18",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "18",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    }
+  },
+  "19": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "19",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "19",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "19",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "19",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "19",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    }
+  },
+  "20": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "20",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "20",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "20",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "20",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "20",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    }
+  },
+  "21": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "21",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "21",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "21",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "21",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "21",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    }
+  },
+  "22": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "22",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "22",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "22",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "22",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "22",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    }
+  },
+  "23": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "23",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "23",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "23",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "23",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "23",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    }
+  },
+  "24": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "24",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "24",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "24",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "24",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "24",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    }
+  },
+  "25": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "25",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "25",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "25",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "25",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "25",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    }
+  },
+  "26": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "26",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "26",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "26",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "26",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "26",
+      "keep_all_below": 50,
+      "cap_percent": 3
+    }
+  },
+  "27": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "27",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "27",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "27",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "27",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "27",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    }
+  },
+  "28": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "28",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "28",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "28",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "28",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "28",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    }
+  },
+  "29": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "29",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "29",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "29",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "29",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "29",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    }
+  },
+  "30": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "30",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "30",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "30",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "30",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "30",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    }
+  },
+  "31": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "31",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "31",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "31",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "31",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "31",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    }
+  },
+  "32": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "32",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "32",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "32",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "32",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "32",
+      "keep_all_below": 50,
+      "cap_percent": 2
+    }
+  },
+  "33": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "33",
+      "keep_all_below": 50,
+      "cap_percent": 5
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "33",
+      "keep_all_below": 50,
+      "cap_percent": 5
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "33",
+      "keep_all_below": 50,
+      "cap_percent": 5
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "33",
+      "keep_all_below": 50,
+      "cap_percent": 5
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "33",
+      "keep_all_below": 50,
+      "cap_percent": 5
+    }
+  },
+  "34": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "34",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "34",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "34",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "34",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "34",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    }
+  },
+  "35": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "35",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "35",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "35",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "35",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/march.json",
+      "rule_key": "35",
+      "keep_all_below": 50,
+      "cap_percent": 1
+    }
+  }
+}

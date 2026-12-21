@@ -1,41 +1,37 @@
-"""Apply final regional selection rules without calibrating a policy or fitting a model."""
+"""Apply the fixed regional policies to matching activity and spatial forecasts."""
 
 import argparse
-from contextlib import nullcontext
 import csv
-from datetime import datetime, timezone
-import io
-import json
-from pathlib import Path
-import subprocess
 import sys
+from datetime import datetime, timezone
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import BadZipFile
 
 import numpy as np
-
 from compare_release import reference_hashes, verify
-from forecast_inputs import (STEP, ForecastRuns, campaign, frozen, production,
-                             regions, select_months, verify_release)
-from policy_context import prepare, write
+from forecast_inputs import (
+    STEP,
+    ForecastRuns,
+    campaign,
+    frozen,
+    production,
+    regions,
+    select_months,
+)
 from issue_settings import validate
+from policy_context import seasonal, write
 from selection import block_ids, check_file, combine, digest, direct, read
 
 
-def worker(job):
-    """Keep the legacy module names and per-process outcome guards isolated."""
-    cmd = [sys.executable, "-B", str(STEP / "runtime_worker.py")]
-    call = subprocess.run(cmd, input=json.dumps(job, default=str, allow_nan=False).encode(),
-                          stdout=subprocess.PIPE)
-    if call.returncode:
-        raise RuntimeError(f"Released selector failed for month {job['month']} (exit {call.returncode})")
-    with np.load(io.BytesIO(call.stdout), allow_pickle=False) as results:
-        labels = [name[:-2] for name in results.files if name.endswith("_0")]
-        return {label: (results[label + "_0"], results[label + "_1"]) for label in labels}
-
-
 def december(region, value, year, settings, archive, features, fit):
-    from december_policy import archive_directory, load_features, required_features, select
+    from december_policy import (
+        archive_directory,
+        load_features,
+        required_features,
+        select,
+    )
+
     label, ranked = region.label, value.ranking
     pool = ranked.candidates
     if not required_features(label):
@@ -48,12 +44,22 @@ def december(region, value, year, settings, archive, features, fit):
             raise ValueError("December policies require --features-dir and --fit-dir")
         check_file(fit / region.folder / "FIT_RECEIPT.json", value.fit_sha)
         from december_features import build
+
         columns = build(features, fit, label, year, pool, full_ids=ranked.ids)
     stop = settings.get("region24_stop") if label == "24" else None
-    if stop is not None and (settings.get("year") != year or not settings.get("approval_reference")):
+    if stop is not None and (
+        settings.get("year") != year or not settings.get("approval_reference")
+    ):
         raise ValueError("Use a year-specific, approved December region 24 stop")
-    chosen = select(label, year, pool, columns, full_ids=ranked.ids,
-                    logits=ranked.logits, approved_stop=stop)
+    chosen = select(
+        label,
+        year,
+        pool,
+        columns,
+        full_ids=ranked.ids,
+        logits=ranked.logits,
+        approved_stop=stop,
+    )
     return ranked.original, chosen
 
 
@@ -84,8 +90,16 @@ def export(folder, r, year, value, branches, method, refs, settings):
         files.append(name)
         with (folder / name).open("x", encoding="utf-8", newline="") as stream:
             out = csv.writer(stream)
-            header = ["year", "month", "region", "global_block_id", "latitude", "longitude",
-                      "spatial_logit", "spatial_rank"]
+            header = [
+                "year",
+                "month",
+                "region",
+                "global_block_id",
+                "latitude",
+                "longitude",
+                "spatial_logit",
+                "spatial_rank",
+            ]
             if key == "combined":
                 header.extend(["original_model", "regional_policy"])
                 original = np.isin(ids, ranked.original)
@@ -93,22 +107,44 @@ def export(folder, r, year, value, branches, method, refs, settings):
             out.writerow(header)
             for j, (bid, k) in enumerate(zip(ids, indexes)):
                 row, col = divmod(int(bid), 2250)
-                record = [year, r.month, r.label, bid, f"{-44 + (row*4+1.5)*.005:.4f}",
-                          f"{110 + (col*4+1.5)*.005:.4f}", float(ranked.logits[k]), ranks[k]]
+                record = [
+                    year,
+                    r.month,
+                    r.label,
+                    bid,
+                    f"{-44 + (row * 4 + 1.5) * 0.005:.4f}",
+                    f"{110 + (col * 4 + 1.5) * 0.005:.4f}",
+                    float(ranked.logits[k]),
+                    ranks[k],
+                ]
                 if key == "combined":
                     record.extend([int(original[j]), int(selected[j])])
                 out.writerow(record)
     counts = {k: len(v) for k, v in snapshot.items()}
     if branches is not None:
         counts["overlap"] = len(ranked.original) + len(policy) - len(union)
-    report = dict(year=year, month=r.month, region=r.label, region_index=r.index,
-                  map_sha256=r.map_hash, geographic_blocks=len(ranked.ids),
-                  activity_mean=ranked.mean, multiplier=ranked.multiplier, engine=method,
-                  counts=counts, forecast_sha256=value.fingerprint, settings=settings,
-                  reference_match=True if refs is not None else None,
-                  files={name: digest(folder / name) for name in files})
+    report = dict(
+        year=year,
+        month=r.month,
+        region=r.label,
+        region_index=r.index,
+        map_sha256=r.map_hash,
+        geographic_blocks=len(ranked.ids),
+        activity_mean=ranked.mean,
+        multiplier=ranked.multiplier,
+        engine=method,
+        counts=counts,
+        forecast_sha256=value.fingerprint,
+        settings=settings,
+        reference_match=True if refs is not None else None,
+        files={name: digest(folder / name) for name in files},
+    )
     write(folder / "selection_summary.json", report)
-    return dict(label=r.label, counts=counts, summary_sha256=digest(folder / "selection_summary.json"))
+    return dict(
+        label=r.label,
+        counts=counts,
+        summary_sha256=digest(folder / "selection_summary.json"),
+    )
 
 
 def _resolve(path):
@@ -117,115 +153,198 @@ def _resolve(path):
 
 def run_month(args, month, runs, options, work):
     selected = regions(month, args.region)
-    scope = regions(month) if month in (9, 10, 11) and not args.candidates_only else selected
-    year, models = args.year, args.model_outputs
+    joint = month in (9, 10, 11) and not args.candidates_only
+    scope = regions(month) if joint else selected
+    year = args.year
     settings = options.get("settings", {})
-    if not isinstance(settings, dict):
-        raise ValueError("Expected monthly settings as an object")
-    native = _resolve(options.get("run"))
+    if args.check_assets:
+        from policy_package import check_month
+
+        check_month(month, scope)
+        print(f"{month:02}  {len(scope)} policies checked")
+        return {}
+    if not args.candidates_only:
+        from policy_package import check_month
+
+        check_month(month, scope)
     archive = None
     if args.archive:
-        archive = native or campaign(models, month, year)
+        archive = _resolve(options.get("run")) or campaign(
+            args.model_outputs, month, year
+        )
         if not archive.is_dir():
-            raise FileNotFoundError(f"Missing original forecast directory {archive}")
-        if month == 5 and year <= 2025:
-            settings = {"may_mode": "replay", **settings}
-    if args.check_assets:
-        verify_release(models, month, scope)
-        print(f"{month:02}  {len(scope)} policy identities verified", flush=True)
-        return {}
+            raise FileNotFoundError(f"Missing archived forecast inputs {archive}")
+    elif "run" in options:
+        raise ValueError("The run override is only used in archive mode")
 
     def get(r):
         return frozen(archive, year, r, settings) if archive else runs.load(r, settings)
 
-    release = None
-    if not args.candidates_only and month != 12 and (models is not None or month >= 9):
-        verify_release(models, month, scope)
-        release = production(models, month)
-    if month == 12:
-        verify_release(None, month, scope)
+    def master_for(r, value, temp, extra=None):
+        if not args.features_dir or not args.targets_dir:
+            raise ValueError(
+                "This policy needs --targets-dir and --features-dir from Steps 4 and 5"
+            )
+        from build_master import build
 
-    def stage(r, value, temp, extra=None):
-        if archive:
-            return value.fingerprint
-        if release is None:
-            raise ValueError("This selector needs the production policy assets under --model-outputs")
-        return prepare(temp, release, r, year, value, native=native, features=args.features_dir,
-                       fit=args.fit_dir, targets=args.targets_dir, extra=extra, settings=settings)
+        master = temp / r.folder.name
+        build(
+            args.features_dir,
+            args.targets_dir,
+            month,
+            r.label,
+            year,
+            value.ranking.ids,
+            None,
+            master,
+            extra,
+        )
+        return master
 
-    results, joint = {}, None
-    if month in (9, 10, 11) and not args.candidates_only:
-        # Dependencies cross region boundaries. Preserve the released execution order
-        # even if the user requested only one region's exported results.
-        if not archive and year <= 2025:
-            raise ValueError("Use --archive for the immutable September–November historical releases")
+    def regional(r, value):
+        rank = value.ranking
+        chosen = direct(month, r.label, year, rank)
+        if chosen is not None:
+            return (rank.original, chosen), "rank_rule"
+        if month <= 3:
+            import portable_early as module
+        elif month <= 5:
+            import portable_spring as module
+        else:
+            import portable_winter as module
+        if archive and not args.features_dir and month in (4, 5, 6, 7, 8):
+            result = module.archived(
+                month, r.label, year, rank, production(args.model_outputs, month)
+            )
+            return (rank.original, result), "archived_predictors"
+        if month <= 3:
+            result = module.without_master(month, r.label, year, rank)
+            if result is not None:
+                return (rank.original, result), "score_rule"
+        if (
+            (month == 6 and r.index in (8, 12))
+            or (month == 4 and r.index == 13)
+            or (month == 5 and r.index in (5, 15, 16, 22, 24, 29))
+        ):
+            return (
+                rank.original,
+                module.select(month, r.label, year, rank, None, None, settings),
+            ), "score_rule"
+        if archive and not args.features_dir:
+            raise FileNotFoundError(
+                f"{r.folder} needs rebuilt forecast-time predictors. Supply Steps 4–6."
+            )
+        with TemporaryDirectory(dir=args.scratch_dir) as scratch:
+            temp = Path(scratch)
+            master = master_for(r, value, temp)
+            stats = None
+            if month == 1 or (month == 3 and r.index == 1):
+                if archive:
+                    stats = (
+                        r.pair(archive, year) / "C/fits" / str(year) / "preprocessing"
+                    )
+                else:
+                    if not args.fit_dir:
+                        raise ValueError(
+                            "Supply the matching Step 6 spatial fit using --fit-dir"
+                        )
+                    stats = temp / "statistics"
+                    seasonal(args.fit_dir, r, year, value, stats)
+            issue = settings
+            if month == 6 and args.save_june_run:
+                issue = dict(settings, save_context=str(args.save_june_run))
+            result = module.select(month, r.label, year, rank, master, stats, issue)
+        return (rank.original, result), "standalone"
+
+    results = {}
+    if joint:
+        import portable_autumn
+
         with TemporaryDirectory(dir=args.scratch_dir) as tmp:
-            temp = Path(tmp).resolve()
-            pins, identities = {}, {}
+            temp = Path(tmp)
             extra = None
-            if month in (10, 11) and not (archive or native):
-                if args.data_dir is None:
-                    raise ValueError("Supply --data-dir for the additional pre-forecast fire history")
-                from additional_history import prepare as history
-                extra = history(args.data_dir, temp, month, year)
-            for r in scope:
-                value = get(r)
-                pins[r.index] = stage(r, value, temp, extra)
-                identities[r.label] = value.fingerprint
-            joint = worker(dict(root=release, run=archive or temp, month=month, year=year,
-                                pins=pins, settings=settings))
-    refs = None
+            if month in (10, 11) and (not archive or args.features_dir):
+                from additional_history import prepare
+
+                extra = prepare(args.data_dir, temp, month, year)
+            values = {r.index: get(r) for r in scope}
+            if archive and not args.features_dir:
+                branches = portable_autumn.archived(
+                    month,
+                    year,
+                    {i: v.ranking for i, v in values.items()},
+                    production(args.model_outputs, month),
+                )
+            else:
+                context = {}
+                for r in scope:
+                    print(f"Preparing {r.folder}", flush=True)
+                    value = values[r.index]
+                    context[r.index] = dict(
+                        ranking=value.ranking, master=master_for(r, value, temp, extra)
+                    )
+                branches = portable_autumn.select(month, year, context, settings)
     for r in selected:
         print(f"{r.folder}  region {r.label}", flush=True)
-        value = get(r)
-        ranked = value.ranking
+        value = values[r.index] if joint else get(r)
         if args.candidates_only:
-            branches, method = None, "candidates_only"
-        elif joint is not None:
-            if identities[r.label] != value.fingerprint:
-                raise ValueError("Forecast changed during monthly policy selection")
-            branches, method = joint[r.label], "monthly_release"
+            pair, method = None, "candidates_only"
+        elif joint:
+            pair, method = branches[r.label], "standalone_month"
         elif month == 12:
-            branches = december(r, value, year, settings, archive, args.features_dir, args.fit_dir)
+            pair = december(
+                r, value, year, settings, archive, args.features_dir, args.fit_dir
+            )
             method = "compiled_december"
         else:
-            chosen = direct(month, r.label, year, ranked)
-            if chosen is not None:
-                branches, method = (ranked.original, chosen), "released_rank_rule"
-            else:
-                keep = month == 6 and r.index in range(13, 18) and args.save_june_run and not archive
-                context = nullcontext(args.save_june_run) if keep else TemporaryDirectory(dir=args.scratch_dir)
-                with context as tmp:
-                    temp = Path(tmp).resolve()
-                    pin = stage(r, value, temp)
-                    branches = worker(dict(root=release, run=archive or temp, month=month, year=year,
-                                           region=r.index, label=r.label, pin=pin,
-                                           settings=settings))[r.label]
-                method = "regional_release"
-        if args.compare and refs is None:
-            refs = reference_hashes(models, archive, month, year)
-        results[r.folder.as_posix()] = export(work / r.folder, r, year, value,
-                                               branches, method, refs, settings)
+            pair, method = regional(r, value)
+        refs = reference_hashes(month, year) if args.compare else None
+        results[r.folder.as_posix()] = export(
+            work / r.folder, r, year, value, pair, method, refs, settings
+        )
     return results
 
 
 def execute(args):
-    for key in ("output_dir", "model_outputs", "features_dir", "fit_dir", "targets_dir", "data_dir",
-                "scratch_dir", "activity_dir", "spatial_dir", "save_june_run"):
+    for key in (
+        "output_dir",
+        "model_outputs",
+        "features_dir",
+        "fit_dir",
+        "targets_dir",
+        "data_dir",
+        "scratch_dir",
+        "activity_dir",
+        "spatial_dir",
+        "save_june_run",
+    ):
         setattr(args, key, _resolve(getattr(args, key)))
     if not __debug__:
         raise ValueError("Run with Python assertions enabled")
     if args.region is not None and len(args.months) != 1:
         raise ValueError("Choose one month when using --region")
-    if args.compare and (not args.archive or args.candidates_only or args.check_assets):
-        raise ValueError("--compare requires a full --archive selection")
+    if args.compare and (args.candidates_only or args.check_assets):
+        raise ValueError("--compare requires a full selection")
     if args.archive and (args.activity_dir or args.spatial_dir):
         raise ValueError("Choose one forecast source")
-    if args.save_june_run and (args.archive or args.candidates_only or args.check_assets or 6 not in args.months):
+    if args.save_june_run and (
+        args.archive
+        or args.candidates_only
+        or args.check_assets
+        or 6 not in args.months
+    ):
         raise ValueError("--save-june-run is only for new June issues")
-    if (args.archive or args.check_assets) and not args.model_outputs:
+    if args.archive and not args.model_outputs:
         raise ValueError("Supply --model-outputs for the external release tree")
+    if args.model_outputs and not (args.archive or args.check_assets):
+        raise ValueError("Use --model-outputs only for optional archive input")
     config = read(args.config) if args.config else {}
+    if not isinstance(config, dict):
+        raise ValueError("Expected a settings object")
+    if not args.candidates_only:
+        from policy_package import verify_files
+
+        verify_files(args.months)
     if args.check_assets:
         for m in args.months:
             run_month(args, m, None, {}, None)
@@ -242,14 +361,28 @@ def execute(args):
     if any(not isinstance(item, dict) for item in options.values()):
         raise ValueError("Each month needs a settings object")
     for m in args.months:
-        if args.archive and m == 6:
-            continue  # Native rolling history is referenced by the original receipt.
-        validate(m, args.region, args.year, args.model_outputs, options.get(str(m), {}),
-                 args.candidates_only)
-    runs = None if args.archive else ForecastRuns(args.activity_dir, args.spatial_dir, args.year)
-    inputs = [args.activity_dir, args.spatial_dir, args.features_dir, args.fit_dir,
-              args.targets_dir, args.model_outputs, args.data_dir]
-    inputs.extend(_resolve(entry.get("run")) for entry in config.get("months", {}).values())
+        if args.archive and m == 6 and args.year <= 2025:
+            continue
+        validate(
+            m, args.region, args.year, options.get(str(m), {}), args.candidates_only
+        )
+    runs = (
+        None
+        if args.archive
+        else ForecastRuns(args.activity_dir, args.spatial_dir, args.year)
+    )
+    inputs = [
+        args.activity_dir,
+        args.spatial_dir,
+        args.features_dir,
+        args.fit_dir,
+        args.targets_dir,
+        args.model_outputs,
+        args.data_dir,
+    ]
+    inputs.extend(
+        _resolve(entry.get("run")) for entry in config.get("months", {}).values()
+    )
     if any(args.output_dir.is_relative_to(p) for p in inputs if p is not None):
         raise ValueError("Keep policy outputs outside all input directories")
     if args.save_june_run:
@@ -268,10 +401,20 @@ def execute(args):
         results.update(run_month(args, month, runs, options, work))
     if len(args.months) == 12 and len(results) != 383:
         raise ValueError("Incomplete annual selection")
-    write(work / "manifest.json", dict(status="COMPLETE", format="wildfire-regional-v1",
-          stage=kind, year=args.year, regions=results, reference_comparison=args.compare,
-          registry_sha256=digest(STEP / "policies/registry.json"),
-          finished_utc=datetime.now(timezone.utc).isoformat()))
+    write(
+        work / "manifest.json",
+        dict(
+            status="COMPLETE",
+            format="wildfire-regional-v1",
+            stage=kind,
+            year=args.year,
+            package_sha256=digest(STEP / "policies/package.json"),
+            regions=results,
+            reference_comparison=args.compare,
+            registry_sha256=digest(STEP / "policies/registry.json"),
+            finished_utc=datetime.now(timezone.utc).isoformat(),
+        ),
+    )
     work.rename(final)
     return final
 
@@ -279,31 +422,70 @@ def execute(args):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--month", type=select_months, dest="months", required=True)
-    p.add_argument("--year", type=int, help="Target year, omitted only for --check-assets")
+    p.add_argument(
+        "--year", type=int, help="Target year, omitted only for --check-assets"
+    )
     p.add_argument("--region", help="Exact external label. Omit for the full month.")
     for name, help_text in (
-        ("model-outputs", "Trusted mounted model_outputs containing the final monthly releases"),
+        ("model-outputs", "Optional data root for --archive only"),
         ("activity-dir", "Step 7 forecast or combined run"),
         ("spatial-dir", "Step 8 forecast or combined run"),
-        ("features-dir", "Step 5 combined extraction (December also accepts forecast only)"),
+        (
+            "features-dir",
+            "Step 5 combined extraction (December also accepts forecast only)",
+        ),
         ("targets-dir", "Step 4 historical target run for recurrence features"),
-        ("data-dir", "Step 4 input_data root for October and November recurrence history"),
+        (
+            "data-dir",
+            "Step 4 input_data root for October and November recurrence history",
+        ),
         ("fit-dir", "Step 6 spatial or combined fit"),
-        ("config", "Annual JSON with monthly settings and optional campaign directories"),
-        ("save-june-run", "New permanent directory for June 13–17 rolling policy inputs"),
-        ("scratch-dir", "Existing local scratch directory for temporary regional inputs")):
+        (
+            "config",
+            "Annual JSON with monthly settings and optional archive directories",
+        ),
+        ("save-june-run", "New permanent directory for June 13–17 scoring matrices"),
+        (
+            "scratch-dir",
+            "Existing local scratch directory for temporary regional inputs",
+        ),
+    ):
         p.add_argument("--" + name, type=Path, help=help_text)
     p.add_argument("--output-dir", type=Path, default=Path("outputs/regional_policies"))
-    p.add_argument("--archive", action="store_true", help="Run on the original pre-outcome forecast files")
-    p.add_argument("--check-assets", action="store_true", help="Verify policy identities only")
-    p.add_argument("--compare", action="store_true", help="Compare both sets of IDs with published alerts")
-    p.add_argument("--candidates-only", action="store_true", help="Stop after original and expanded lists")
+    p.add_argument(
+        "--archive",
+        action="store_true",
+        help="Run on the original pre-outcome forecast files",
+    )
+    p.add_argument(
+        "--check-assets", action="store_true", help="Verify policy identities only"
+    )
+    p.add_argument(
+        "--compare",
+        action="store_true",
+        help="Compare both sets of IDs with published alerts",
+    )
+    p.add_argument(
+        "--candidates-only",
+        action="store_true",
+        help="Stop after original and expanded lists",
+    )
     try:
         output = execute(p.parse_args(argv))
     except KeyboardInterrupt:
         return 130
-    except (ValueError, KeyError, IndexError, TypeError, OSError, RuntimeError, ImportError,
-            AssertionError, ArithmeticError, BadZipFile) as exc:
+    except (
+        ValueError,
+        KeyError,
+        IndexError,
+        TypeError,
+        OSError,
+        RuntimeError,
+        ImportError,
+        AssertionError,
+        ArithmeticError,
+        BadZipFile,
+    ) as exc:
         print(f"FAIL  {exc}", file=sys.stderr)
         return 1
     if output is not None:

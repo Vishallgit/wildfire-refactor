@@ -1,0 +1,16 @@
+{
+  "region": 11,
+  "month": 7,
+  "rule": {
+    "features": [
+      [
+        "awra_s0__raw_lag09",
+        "low"
+      ]
+    ],
+    "radius": 5,
+    "scale": 40,
+    "weight": 95
+  },
+  "multiplier": 30
+}

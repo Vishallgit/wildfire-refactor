@@ -1,0 +1,60 @@
+{
+  "region": 14,
+  "BENCHMARK_3PCT_RULE": {
+    "specs": [
+      {
+        "risk": 0,
+        "risk_weight": 2.0,
+        "fields": [
+          [
+            29,
+            1,
+            0.25
+          ],
+          [
+            6,
+            -1,
+            2.0
+          ]
+        ],
+        "tile": 8
+      },
+      {
+        "risk": 3,
+        "risk_weight": 0.5,
+        "fields": [
+          [
+            41,
+            1,
+            2.0
+          ],
+          [
+            46,
+            -1,
+            1.0
+          ]
+        ],
+        "tile": 0
+      }
+    ],
+    "shares": [
+      35,
+      65
+    ]
+  },
+  "CORE_RULE": {
+    "near_pref": "neutral",
+    "extra_spec": {
+      "risk": 0,
+      "risk_weight": 1,
+      "fields": [
+        [
+          52,
+          1,
+          2
+        ]
+      ],
+      "tile": 0
+    }
+  }
+}

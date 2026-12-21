@@ -1,34 +1,39 @@
-# Step 9 verification record
+# Prediction comparison record
 
-All 383 regional entries matched the final policy identities and Step 3 label sets on the Lambda model store. Original 1× block IDs matched all **1,755** historical comparisons. The final policy IDs also matched in **1,112** comparisons covering **271 distinct month–region combinations**. A match means the same block IDs, including empty selections. Matching only a count does not qualify.
+The standalone implementation reproduced **1,260 final policy block sets** across **307 distinct month–region combinations**. All 1,755 original 1× model block sets matched. The other 495 final selections lack the historical predictors needed for an independent comparison. They remain unverified.
 
-| Month | Years | Registered regions | Original ID matches | Final ID matches | Regions with at least one final match |
+Each comparison concerns the exact block IDs for one region and one forecast year. Counts alone do not qualify. The package has 1,955 historical settings entries, including the December 2021–2025 rules. The retained December comparison covers 2026 only.
+
+| Month | Years | Regions | Original matches | Final matches | Regions with a final match |
 |---|---|---:|---:|---:|---:|
-| January | 2021–25 | 39 | 195 | 15 | 3 |
-| February | 2021–25 | 38 | 190 | 53 | 17 |
-| March | 2021–25 | 35 | 175 | 34 | 14 |
-| April | 2021–25 | 33 | 165 | 160 | 32 |
+| January | 2021–25 | 39 | 195 | 44 | 15 |
+| February | 2021–25 | 38 | 190 | 51 | 18 |
+| March | 2021–25 | 35 | 175 | 35 | 15 |
+| April | 2021–25 | 33 | 165 | 165 | 33 |
 | May | 2021–25 | 29 | 145 | 145 | 29 |
-| June | 2021–25 | 25 | 125 | 40 | 8 |
-| July | 2021–25 | 26 | 130 | 57 | 14 |
-| August | 2021–25 | 30 | 150 | 128 | 26 |
+| June | 2021–25 | 25 | 125 | 70 | 15 |
+| July | 2021–25 | 26 | 130 | 120 | 24 |
+| August | 2021–25 | 30 | 150 | 150 | 30 |
 | September | 2021–25 | 28 | 140 | 140 | 28 |
 | October | 2021–25 | 28 | 140 | 140 | 28 |
 | November | 2021–25 | 32 | 160 | 160 | 32 |
 | December | 2026 | 40 | 40 | 40 | 40 |
-| **Total** | | **383** | **1,755** | **1,112** | **271** |
+| **Total** | | **383** | **1,755** | **1,260** | **307** |
 
-## Scope of the comparison
+## Evidence
 
-- The ranking checks used archived activity forecasts and raw spatial scores. January came from the recovery archive. The three January rules that rely on ranks alone were also checked against the published policy hashes. The original January campaign needs restoring before using the archive command on that month.
-- February through August used the regional runner and surviving historical inputs. The reviewed February region 14 runs used PyProj. August used the matching LightGBM runtime. Saved IDs served only as references after the policy calculation.
-- September through November matched the ordered release hashes for both branches. The October 2021–2024 checks used the isolated regional selector and independently calculated original rankings. October 2025 used the full monthly adapter.
-- December 2026 reproduced all 40 ordered original and policy lists and regional unions. The filtered lists contained 13,994 entries. The regional unions contained 30,570 entries before resolving overlaps across regions.
+- January–March comparisons used surviving pre-outcome activity distributions, scores and regional IDs. Some policies can resolve entirely from rank, geographic coverage, the issue year and the candidate count. The other 430 cases in these months need removed feature inputs.
+- April and May matched all 310 historical selections using archived regional predictors. The exported numeric parameters for 29 May models matched the original model scores on 1,024 synthetic rows per model.
+- June used original scores, surviving risk signals and prior score matrices where available. June regions 1–7, 9–11 and selected cases in 22–23 still lack the required input arrays. July matched every region except 1 and 2. August matched all 150 decisions, including the separate geographic area rule in region 27.
+- All 440 September–November region-years matched the ordered release references. The comparison included cross-region selection order and the fixed annual parameters.
+- December 2026 matched the original IDs, filtered IDs and combined regional lists for all 40 regions. Those lists contained 13,994 policy entries and 30,570 regional union entries before resolving cross-region overlaps.
 
-The **643 remaining historical comparisons** lack a verified final replay. Missing material includes the original January campaign on disk, static predictor partitions, monthly runtime arrays and fitted seasonal arrays. These gaps affect January–April and June–August. The program reports an error when a required asset is unavailable. It does not reconstruct a filtered list from the reference decisions.
+The checks used the surviving forecast-time inputs, with no search for new policies. An additional isolated check on Windows used the packaged code with a local copy of selected pre-outcome input files. All 14 runs matched the bundled reference hashes. They covered February 14, March 35, June 8, July 3, 11 and 12, August 1, 12 and 27, and December 17. The five years for August 27 count separately. These checks are included in the table.
 
-## Fresh inputs
+## Limits
 
-Synthetic tests cover the Step 7 and Step 8 interface for all regions, creation of native feature stores, additional October–November fire history, seasonal statistics and selection edge cases. The historical comparisons used surviving forecast-time inputs. A fresh end-to-end run for all 383 regions still requires real input data, matching fitted assets and the reviewed decisions for that issue. The evidence here concerns implementation agreement. It does not measure accuracy against subsequent fires.
+The [reference file](policies/reference.json) contains only two SHA-256 hashes per reference case. Each hashes the sorted block IDs encoded as little-endian signed 64-bit integers. The reference lists are never used to select alerts. Step 9 checks the original and policy branches separately. The union is determined by those two sets.
 
-[Return to the commands](README.md)
+A full historical regeneration from the original raw data remains unverified. Some archived tests start from saved intermediate predictor matrices, so they exercise the final filter without independently regenerating its predictors. Tests with synthetic inputs cover additional calculation paths. Matching the saved alerts measures implementation agreement. Forecast accuracy requires a separate comparison with later fire observations.
+
+[Return to the running instructions](README.md)

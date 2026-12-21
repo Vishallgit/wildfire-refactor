@@ -1,0 +1,7 @@
+{
+  "region": 5,
+  "month": "August",
+  "rule": "exclusive_forecast_mass_plus_point",
+  "multiplier": 30,
+  "selector": "august_05"
+}

@@ -1,0 +1,8 @@
+{
+  "region": 9,
+  "DUAL_RULE": {
+    "weight": 0.85,
+    "radius": 3,
+    "share": 40
+  }
+}

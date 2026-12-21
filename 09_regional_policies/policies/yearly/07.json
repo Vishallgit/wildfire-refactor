@@ -1,0 +1,704 @@
+{
+  "1": {
+    "2021": {
+      "multiplier": 3,
+      "cap_percent": 25.0,
+      "rule_file": "portable/winter/7/R01/rule.json"
+    },
+    "2022": {
+      "multiplier": 3,
+      "cap_percent": 25.0,
+      "rule_file": "portable/winter/7/R01/rule.json"
+    },
+    "2023": {
+      "multiplier": 3,
+      "cap_percent": 25.0,
+      "rule_file": "portable/winter/7/R01/rule.json"
+    },
+    "2024": {
+      "multiplier": 3,
+      "cap_percent": 25.0,
+      "rule_file": "portable/winter/7/R01/rule.json"
+    },
+    "2025": {
+      "multiplier": 3,
+      "cap_percent": 25.0,
+      "rule_file": "portable/winter/7/R01/rule.json"
+    }
+  },
+  "2": {
+    "2021": {
+      "multiplier": 20,
+      "cap_percent": 4.0,
+      "rule_file": "portable/winter/7/R02/rule.json"
+    },
+    "2022": {
+      "multiplier": 20,
+      "cap_percent": 4.0,
+      "rule_file": "portable/winter/7/R02/rule.json"
+    },
+    "2023": {
+      "multiplier": 20,
+      "cap_percent": 4.0,
+      "rule_file": "portable/winter/7/R02/rule.json"
+    },
+    "2024": {
+      "multiplier": 20,
+      "cap_percent": 4.0,
+      "rule_file": "portable/winter/7/R02/rule.json"
+    },
+    "2025": {
+      "multiplier": 20,
+      "cap_percent": 4.0,
+      "rule_file": "portable/winter/7/R02/rule.json"
+    }
+  },
+  "3": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 3.0,
+      "rule_file": "portable/winter/7/R03/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 3.0,
+      "rule_file": "portable/winter/7/R03/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 3.0,
+      "rule_file": "portable/winter/7/R03/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 3.0,
+      "rule_file": "portable/winter/7/R03/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 3.0,
+      "rule_file": "portable/winter/7/R03/rule.json"
+    }
+  },
+  "4": {
+    "2021": {
+      "multiplier": 1,
+      "cap_percent": 100.0,
+      "rule_file": "portable/winter/7/R04/rule.json"
+    },
+    "2022": {
+      "multiplier": 1,
+      "cap_percent": 100.0,
+      "rule_file": "portable/winter/7/R04/rule.json"
+    },
+    "2023": {
+      "multiplier": 1,
+      "cap_percent": 100.0,
+      "rule_file": "portable/winter/7/R04/rule.json"
+    },
+    "2024": {
+      "multiplier": 1,
+      "cap_percent": 100.0,
+      "rule_file": "portable/winter/7/R04/rule.json"
+    },
+    "2025": {
+      "multiplier": 1,
+      "cap_percent": 100.0,
+      "rule_file": "portable/winter/7/R04/rule.json"
+    }
+  },
+  "5": {
+    "2021": {
+      "multiplier": 1,
+      "cap_percent": 100.0,
+      "rule_file": "portable/winter/7/R05/rule.json"
+    },
+    "2022": {
+      "multiplier": 1,
+      "cap_percent": 100.0,
+      "rule_file": "portable/winter/7/R05/rule.json"
+    },
+    "2023": {
+      "multiplier": 1,
+      "cap_percent": 100.0,
+      "rule_file": "portable/winter/7/R05/rule.json"
+    },
+    "2024": {
+      "multiplier": 1,
+      "cap_percent": 100.0,
+      "rule_file": "portable/winter/7/R05/rule.json"
+    },
+    "2025": {
+      "multiplier": 1,
+      "cap_percent": 100.0,
+      "rule_file": "portable/winter/7/R05/rule.json"
+    }
+  },
+  "6": {
+    "2021": {
+      "multiplier": 5,
+      "cap_percent": 15.0,
+      "rule_file": "portable/winter/7/R06/rule.json"
+    },
+    "2022": {
+      "multiplier": 5,
+      "cap_percent": 15.0,
+      "rule_file": "portable/winter/7/R06/rule.json"
+    },
+    "2023": {
+      "multiplier": 5,
+      "cap_percent": 15.0,
+      "rule_file": "portable/winter/7/R06/rule.json"
+    },
+    "2024": {
+      "multiplier": 5,
+      "cap_percent": 15.0,
+      "rule_file": "portable/winter/7/R06/rule.json"
+    },
+    "2025": {
+      "multiplier": 5,
+      "cap_percent": 15.0,
+      "rule_file": "portable/winter/7/R06/rule.json"
+    }
+  },
+  "7": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 3.0,
+      "rule_file": "portable/winter/7/R07/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 3.0,
+      "rule_file": "portable/winter/7/R07/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 3.0,
+      "rule_file": "portable/winter/7/R07/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 3.0,
+      "rule_file": "portable/winter/7/R07/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 3.0,
+      "rule_file": "portable/winter/7/R07/rule.json"
+    }
+  },
+  "8": {
+    "2021": {
+      "multiplier": 20,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R08/rule.json"
+    },
+    "2022": {
+      "multiplier": 20,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R08/rule.json"
+    },
+    "2023": {
+      "multiplier": 20,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R08/rule.json"
+    },
+    "2024": {
+      "multiplier": 20,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R08/rule.json"
+    },
+    "2025": {
+      "multiplier": 20,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R08/rule.json"
+    }
+  },
+  "9": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R09/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R09/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R09/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R09/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R09/rule.json"
+    }
+  },
+  "10": {
+    "2021": {
+      "multiplier": 10,
+      "cap_percent": 10.0,
+      "rule_file": "portable/winter/7/R10/rule.json"
+    },
+    "2022": {
+      "multiplier": 10,
+      "cap_percent": 10.0,
+      "rule_file": "portable/winter/7/R10/rule.json"
+    },
+    "2023": {
+      "multiplier": 10,
+      "cap_percent": 10.0,
+      "rule_file": "portable/winter/7/R10/rule.json"
+    },
+    "2024": {
+      "multiplier": 10,
+      "cap_percent": 10.0,
+      "rule_file": "portable/winter/7/R10/rule.json"
+    },
+    "2025": {
+      "multiplier": 10,
+      "cap_percent": 10.0,
+      "rule_file": "portable/winter/7/R10/rule.json"
+    }
+  },
+  "11": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 0.5,
+      "rule_file": "portable/winter/7/R11/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 0.5,
+      "rule_file": "portable/winter/7/R11/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 0.5,
+      "rule_file": "portable/winter/7/R11/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 0.5,
+      "rule_file": "portable/winter/7/R11/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 0.5,
+      "rule_file": "portable/winter/7/R11/rule.json"
+    }
+  },
+  "12": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R12/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R12/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R12/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R12/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R12/rule.json"
+    }
+  },
+  "13": {
+    "2021": {
+      "multiplier": 20,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R13/rule.json"
+    },
+    "2022": {
+      "multiplier": 20,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R13/rule.json"
+    },
+    "2023": {
+      "multiplier": 20,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R13/rule.json"
+    },
+    "2024": {
+      "multiplier": 20,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R13/rule.json"
+    },
+    "2025": {
+      "multiplier": 20,
+      "cap_percent": 15.0,
+      "rule_file": "portable/winter/7/R13/rule.json"
+    }
+  },
+  "14": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R14/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R14/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R14/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R14/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 2.0,
+      "rule_file": "portable/winter/7/R14/rule.json"
+    }
+  },
+  "15": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R15/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R15/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R15/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R15/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R15/rule.json"
+    }
+  },
+  "16": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R16/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R16/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R16/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R16/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R16/rule.json"
+    }
+  },
+  "17": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R17/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R17/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R17/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R17/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R17/rule.json"
+    }
+  },
+  "18": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R18/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R18/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R18/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R18/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R18/rule.json"
+    }
+  },
+  "19": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R19/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R19/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R19/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R19/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R19/rule.json"
+    }
+  },
+  "20": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R20/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R20/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R20/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R20/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R20/rule.json"
+    }
+  },
+  "21": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R21/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R21/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R21/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R21/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R21/rule.json"
+    }
+  },
+  "22": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R22/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R22/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R22/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R22/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R22/rule.json"
+    }
+  },
+  "23": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R23/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R23/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R23/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R23/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R23/rule.json"
+    }
+  },
+  "24": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R24/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R24/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R24/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R24/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R24/rule.json"
+    }
+  },
+  "25": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R25/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R25/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R25/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R25/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R25/rule.json"
+    }
+  },
+  "26": {
+    "2021": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R26/rule.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R26/rule.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R26/rule.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R26/rule.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "cap_percent": 1.0,
+      "rule_file": "portable/winter/7/R26/rule.json"
+    }
+  }
+}

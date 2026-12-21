@@ -1,0 +1,13 @@
+{
+  "region": 12,
+  "month": 7,
+  "parameters": {
+    "exact_trees": 140,
+    "coverage_trees": 150,
+    "weight_power": 1.0,
+    "coverage_scale": 1,
+    "confidence_ceiling": 1.0,
+    "rank_blend": 0.0
+  },
+  "multiplier": 30
+}

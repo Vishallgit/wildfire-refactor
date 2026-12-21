@@ -1,0 +1,7 @@
+{
+  "region": 17,
+  "month": "August",
+  "rule": "marginal_coverage",
+  "multiplier": 30,
+  "selector": "august_17"
+}

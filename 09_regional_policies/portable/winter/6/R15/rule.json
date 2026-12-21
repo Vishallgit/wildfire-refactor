@@ -1,0 +1,42 @@
+{
+  "region": 15,
+  "PORTFOLIO_RULE": {
+    "parts": [
+      {
+        "share": 80,
+        "spec": {
+          "family": "context",
+          "risk": 1,
+          "field": 44,
+          "centre": 0.75,
+          "width": 0.22,
+          "other": 53,
+          "direction": -1
+        }
+      },
+      {
+        "share": 10,
+        "spec": {
+          "family": "joint_rank",
+          "parameters": {
+            "risk": 2,
+            "risk_weight": 0.5,
+            "fields": [
+              [
+                12,
+                1,
+                1.0
+              ],
+              [
+                24,
+                -1,
+                1.0
+              ]
+            ],
+            "tile": 8
+          }
+        }
+      }
+    ]
+  }
+}

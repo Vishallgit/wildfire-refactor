@@ -1,30 +1,17 @@
-# Applying the January–August policies
+# Final selectors for January through August
 
-Run the [Step 9 command](README.md) with the trusted production tree and its original Python environment. Use a separate worker for each region. Several original releases install process-wide checks that restrict access to outcome files. Keep Python assertions enabled.
+The [common runner](README.md) uses the local rules and [annual settings](policies/yearly/). [Regional inputs](MASTER.md) are built from the supplied forecast data. These modules contain the execution logic and fitted parameters.
 
-## Monthly production tree
+| Month | What is applied |
+|---|---|
+| [January](portable/early/january.py) | Regional tree scores, rank and geographic rules, annual counts and the matching seasonal arrays where required. The 29 compressed model files contain numeric parameters. |
+| [February](portable/early/february.py) | Geographic, historical fire and rank filters, including the published deterministic annual count rules. Region 30 can choose from the whole ranking after the small-pool check. |
+| [March](portable/early/) | The published region-specific feature filters, including the seasonal input reader for region 1 and a historical auxiliary model for region 8. |
+| [April and May](portable/spring/README.md) | The ordered regional tests, auxiliary risk scores, area and weather calculations and fixed analogue filters. |
+| [June](portable/winter/june.py) | Region 1 uses a frozen tree. Nine regions combine exact and coverage scores. Regions 8 and 12 use geographic coverage. Regions 13–17 apply the historical risk rules with rolling predictors. Other regions use ranked prefixes or rank-based bands. |
+| [July](portable/winter/july.py) | Rank, interval, spacing and geographic coverage filters with regional fitted risk scores. Region 13 uses 15% in 2025 and 2% otherwise. |
+| [August](portable/winter/august.py) | Ranked candidate rules, area and neighbourhood coverage, with fixed models as required. Region 14 has separate annual decisions. Regions 23, 25, 26 and 30 stop for review if the pool reaches 50. |
 
-The paths below are relative to the model outputs folder. Preserve the original directory layout, selector modules, regional policies and supporting assets.
+The June–August parameters are grouped under [portable/winter](portable/winter/). Compressed LightGBM files contain only the fitted trees required by the selectors. June histogram models are numeric NPZ files loaded with pickle disabled. Geographic graphs are generated from the actual block IDs on the WGS84 grid. Each historical region uses its own candidate budget and threshold even when the application code is shared.
 
-| Month | Directory | Regions |
-| --- | --- | ---: |
-| January | January_Model_Production/20261124_v1 | 39 |
-| February | February_final_model/production_builds/FEBRUARY_MODEL_C_PRODUCTION_V1/20261126_v1 | 38 |
-| March | March_final_model/production_builds/MARCH_MODEL_C_PRODUCTION_V1/20261129_v1 | 35 |
-| April | April_final_model/production_builds/APRIL_MODEL_C_PRODUCTION_V1/20261130_v1 | 33 |
-| May | May_final_model/production_builds/MAY_MODEL_C_PRODUCTION_V1/20261205_v1 | 29 |
-| June | June_final_model/production_builds/JUNE_MODEL_C_PRODUCTION_V1/20261205_v1 | 25 |
-| July | July_final_model/releases/JULY_MODEL_C_PRODUCTION_V1/20261213_v1 | 26 |
-| August | August_final_model/releases/AUGUST_MODEL_C_PRODUCTION_V1/20261213_v1 | 30 |
-
-The worker verifies the release modules, policy index, regional manifest and forecast receipt. For February, if the packaged policies folder is absent, keep the corresponding release referenced by POLICY_INDEX.json. Its manifest must match the same recorded hash.
-
-Use a [rebuilt master](MASTER.md) or a complete native forecast campaign. A native campaign must include the pre-outcome receipt at `pairs/Rnn_yyyy/C_PREDICTIONS_FROZEN.json`, the corresponding forecast arrays, activity forecast and every feature, geography, seasonal or reference asset required by the selected policy. Preserve declared paths when restoring an archive. Missing required assets stop the run.
-
-## Additional settings for a month
-
-- **Geographic distance calculations.** If the common geodesic module has moved, the worker looks for an identical file in the January, March, August or December release. The optional `geodesic` setting can point to a verified copy of geodesic.py. Its contents must match the production checksum.
-- **May.** The default `may_mode` value of `issue` constructs the policy features in temporary storage. Use `replay` only with the corresponding historical 2021–2025 inputs and saved feature assets.
-- **August region 14.** For each year after 2025, supply the reviewed decision under `august_r14`. Include integer year, month 8, region 14, multiplier, keep_percent and a nonempty approval_reference. Allowed multiplier and percentage pairs are 30 and 100, 1 and 10, 1 and 100, or 20 and 20. The adapter refuses a missing or mismatched decision.
-
-The selector returns the ordered original and final policy block IDs. It runs the approved regional rules without fitting policies or evaluating the forecast against its target.
+Some published policies calculate auxiliary statistics from previous observations at issue time. These operations are part of issuing the forecast. They do not search for new policies or use the target month's fire outcomes.

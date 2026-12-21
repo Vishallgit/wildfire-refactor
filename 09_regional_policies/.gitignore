@@ -1,0 +1,3 @@
+!portable/**/*.npz
+!portable/**/*.gz
+!portable/**/*.xz

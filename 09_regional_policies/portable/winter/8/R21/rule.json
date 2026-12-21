@@ -1,0 +1,38 @@
+{
+  "region": 21,
+  "month": "August",
+  "rule": {
+    "filter": "protected_coverage",
+    "threshold": 0.35,
+    "weights": [
+      1,
+      1,
+      5,
+      1,
+      1
+    ],
+    "reserve_percent": 30
+  },
+  "multiplier": 30,
+  "columns": [
+    "frozen_logit",
+    "rank_fraction",
+    "prominence_5",
+    "spread_5",
+    "high_score_density_5",
+    "prominence_10",
+    "spread_10",
+    "high_score_density_10",
+    "prominence_15",
+    "spread_15",
+    "high_score_density_15",
+    "known_all",
+    "recurrence_all",
+    "nearby_recurrence_all",
+    "known_recent",
+    "recurrence_recent",
+    "nearby_recurrence_recent",
+    "years_since_fire"
+  ],
+  "selector": "august_21"
+}

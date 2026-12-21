@@ -1,0 +1,41 @@
+{
+  "region": 4,
+  "month": "August",
+  "rule": {
+    "trees": 75,
+    "coverage_scale": 3
+  },
+  "columns": [
+    "elevation",
+    "slope",
+    "distance_major_roads",
+    "vegetation",
+    "logit",
+    "rank_fraction",
+    "tsf_may",
+    "tsf_march",
+    "tsf_may_jan_change",
+    "kndvi_may",
+    "kndvi_march",
+    "kndvi_may_jan_change",
+    "precipitation_may",
+    "precipitation_march",
+    "precipitation_may_jan_change",
+    "awra_s0_may",
+    "awra_s0_march",
+    "awra_s0_may_jan_change",
+    "awra_sd_may",
+    "awra_sd_march",
+    "awra_sd_may_jan_change",
+    "tmax_may",
+    "tmax_march",
+    "tmax_may_jan_change",
+    "pulse_magnitude_may",
+    "pulse_magnitude_march",
+    "pulse_magnitude_may_jan_change",
+    "frequency",
+    "observed_fraction",
+    "five_year_frequency",
+    "years_since_known_fire"
+  ]
+}

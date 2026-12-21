@@ -15,8 +15,8 @@ from temporal_checks import required_months
 
 def dates(month, year):
     """The nine months after the training archive and up to the predictor cutoff."""
-    if month not in (10, 11) or not 2026 <= year <= 9999:
-        raise ValueError("Recent policy history is only for new October and November issues")
+    if month not in (10, 11) or not 2021 <= year <= 9999:
+        raise ValueError("Recent policy history is only for October and November from 2021")
     # The last nine months of the predictor window end three months before the target.
     return required_months(month, year, "forecast", "monthly")[-9:]
 
@@ -25,6 +25,9 @@ def prepare(data_dir, run, month, year):
     """Read each national plane once. Apply the forecast month's map on every date."""
     recent = dates(month, year)
     if data_dir is None:
+        if year <= 2025:
+            # The historical selectors explicitly mark missing pre-issue labels as unknown.
+            return None
         raise ValueError("New October and November issues need --data-dir for recent burned_area")
     directory = Path(run) / f"recent_{year}_{month:02}"
     with TargetSource(data_dir, recent) as source:
@@ -43,8 +46,12 @@ def prepare(data_dir, run, month, year):
 def append(extra, r, year, geometry, master, history, target_files, record):
     """Attach only the reviewed period after checking the fragment order and boundaries."""
     recent = dates(r.month, year)
-    if extra is None or history != required_months(r.month, year, "train", "target"):
+    if history != required_months(r.month, year, "train", "target"):
         raise ValueError("Missing recent observations or unexpected training calendar")
+    if extra is None:
+        if year <= 2025:
+            return history
+        raise ValueError("New issues need recent observations")
     folder = Path(extra) / f"R{r.index:02}"
     with np.load(folder / "membership.npz", allow_pickle=False) as saved:
         if (saved["region_index"].item() != r.index or saved["region_label"].item() != r.label

@@ -1,20 +1,20 @@
 """Run the public entry point against paired, synthetic Step 7 and Step 8 outputs."""
 
-from contextlib import redirect_stdout, redirect_stderr
 import csv
-from hashlib import sha256
 import io
-from pathlib import Path
 import sys
-from tempfile import TemporaryDirectory
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
 STEP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(STEP))
 from apply_policies import main
-from compare_release import verify, _hash
+from compare_release import _hash, verify
 from forecast_inputs import dates, regions
 from policy_context import write
 from selection import combine, digest, direct, rank, read
@@ -23,14 +23,14 @@ from selection import combine, digest, direct, rank, read
 class RankingTests(unittest.TestCase):
     def setUp(self):
         self.ids = np.arange(120, 0, -1, dtype=np.int64)
-        self.scores = np.full(120, .5, dtype=np.float32)
+        self.scores = np.full(120, 0.5, dtype=np.float32)
 
     def test_order_rounding_and_limits(self):
-        for m, mean, want in ((1, .49, []), (1, 2.5, [1, 2, 3]), (12, .01, [1])):
+        for m, mean, want in ((1, 0.49, []), (1, 2.5, [1, 2, 3]), (12, 0.01, [1])):
             k = rank(m, "1", 2025, mean, self.ids, self.scores)
             self.assertEqual(k.original.tolist(), want)
         for label, want in (("10.0", 108), ("26", 108), ("10.1", 120), ("39", 120)):
-            k = rank(12, label, 2025, 0., self.ids, self.scores)
+            k = rank(12, label, 2025, 0.0, self.ids, self.scores)
             self.assertEqual(len(k.candidates), want)
         with self.assertRaises(ValueError):
             regions(12, "10")
@@ -39,11 +39,11 @@ class RankingTests(unittest.TestCase):
 
     def test_special_budgets_and_duplicate_checks(self):
         for label in ("33", "37"):
-            a = rank(1, label, 2026, 1., self.ids, self.scores)
-            b = rank(1, label, 2026, 20., self.ids, self.scores)
+            a = rank(1, label, 2026, 1.0, self.ids, self.scores)
+            b = rank(1, label, 2026, 20.0, self.ids, self.scores)
             self.assertTrue(10 <= len(a.candidates) <= 30)
             np.testing.assert_array_equal(a.candidates, b.candidates)
-        r = rank(2, "30", 2025, .1, self.ids, self.scores)
+        r = rank(2, "30", 2025, 0.1, self.ids, self.scores)
         chosen = direct(2, "30", 2025, r)
         self.assertGreater(len(chosen), len(r.candidates))
         np.testing.assert_array_equal(combine(r, r.original, chosen, 2, "30"), chosen)
@@ -55,19 +55,31 @@ class RankingTests(unittest.TestCase):
             combine(r, r.original, [500], 2, "30")
         with self.assertRaises(ValueError):
             verify({"30": (_hash(r.original), _hash([1]))}, "30", r.original, chosen)
-        verify({"30": (_hash(r.original), _hash(chosen[::-1]))}, "30", r.original, chosen)
+        verify(
+            {"30": (_hash(r.original), _hash(chosen[::-1]))}, "30", r.original, chosen
+        )
 
     def test_invalid_inputs(self):
-        for mean, ids, scores in ((-1, self.ids, self.scores), (1, self.ids, self.scores[:-1]),
-                (1, self.ids, self.scores * np.nan), (1, self.ids * 0, self.scores)):
+        for mean, ids, scores in (
+            (-1, self.ids, self.scores),
+            (1, self.ids, self.scores[:-1]),
+            (1, self.ids, self.scores * np.nan),
+            (1, self.ids * 0, self.scores),
+        ):
             with self.assertRaises(ValueError):
                 rank(4, "1", 2025, mean, ids, scores)
 
     def test_reviewed_august_decision(self):
-        issue = dict(year=2027, month=8, region=14, approval_reference="test",
-                     multiplier=1, keep_percent=10)
+        issue = dict(
+            year=2027,
+            month=8,
+            region=14,
+            approval_reference="test",
+            multiplier=1,
+            keep_percent=10,
+        )
         with self.assertRaisesRegex(ValueError, "annual settings"):
-            rank(8, "14", 2027, .1, self.ids, self.scores)
+            rank(8, "14", 2027, 0.1, self.ids, self.scores)
         k = rank(8, "14", 2027, 10.4, self.ids, self.scores, {"august_r14": issue})
         self.assertEqual(len(k.candidates), 10)
 
@@ -77,7 +89,9 @@ class RunnerTests(unittest.TestCase):
         self.sandbox = TemporaryDirectory()
         self.addCleanup(self.sandbox.cleanup)
         self.root = Path(self.sandbox.name)
-        self.a, self.s, self.out = (self.root / key for key in ("activity", "spatial", "results"))
+        self.a, self.s, self.out = (
+            self.root / key for key in ("activity", "spatial", "results")
+        )
 
     def make_forecasts(self, scope, outcomes=False):
         ids = np.arange(100, dtype=np.int64)
@@ -85,37 +99,79 @@ class RunnerTests(unittest.TestCase):
         tables = [{}, {}]
         for r in scope:
             dates_in = dates(r.month, 2025)
-            common = dict(year=2025, target_month=202500 + r.month, source_months=dates_in,
-                          input_cutoff=dates_in[-1])
-            a = dict(**common, training_end=202400 + r.month, region_index=r.index,
-                     region_label=r.label, distribution=dict(mean=1.2, N=100))
-            identity = dict(month=r.month, label=r.label, index=r.index, map_sha256=r.map_hash,
-                            forecast_year=2025, fragments=len(ids),
-                            global_block_id_sha256=sha256(ids.tobytes()).hexdigest())
+            common = dict(
+                year=2025,
+                target_month=202500 + r.month,
+                source_months=dates_in,
+                input_cutoff=dates_in[-1],
+            )
+            a = dict(
+                **common,
+                training_end=202400 + r.month,
+                region_index=r.index,
+                region_label=r.label,
+                distribution=dict(
+                    mean=(3.2 if r.month == 6 and r.label == "2" else 1.2), N=100
+                ),
+            )
+            identity = dict(
+                month=r.month,
+                label=r.label,
+                index=r.index,
+                map_sha256=r.map_hash,
+                forecast_year=2025,
+                fragments=len(ids),
+                global_block_id_sha256=sha256(ids.tobytes()).hexdigest(),
+            )
             files = {}
             folder = self.s / r.folder
             folder.mkdir(parents=True)
-            for name, values in (("global_block_id.npy", ids), ("raw_logits.npy", scores)):
+            for name, values in (
+                ("global_block_id.npy", ids),
+                ("raw_logits.npy", scores),
+            ):
                 np.save(folder / name, values, allow_pickle=False)
                 files[name] = digest(folder / name)
-            s = dict(**common, binding=dict(region=identity, fit_receipt_sha256="0"*64),
-                     region=r.label, files=files, all_fragments=100,
-                     policies_applied=False, target_outcomes_accessed=outcomes)
-            for table, path, doc in ((tables[0], self.a / r.folder / "FORECAST.json", a),
-                  (tables[1], folder / "RAW_FORECAST_FROZEN.json", s)):
+            s = dict(
+                **common,
+                binding=dict(region=identity, fit_receipt_sha256="0" * 64),
+                region=r.label,
+                files=files,
+                all_fragments=100,
+                policies_applied=False,
+                target_outcomes_accessed=outcomes,
+            )
+            for table, path, doc in (
+                (tables[0], self.a / r.folder / "FORECAST.json", a),
+                (tables[1], folder / "RAW_FORECAST_FROZEN.json", s),
+            ):
                 write(path, doc)
-                table[r.folder.as_posix()] = dict(label=r.label, forecast_sha256=digest(path))
+                table[r.folder.as_posix()] = dict(
+                    label=r.label, forecast_sha256=digest(path)
+                )
         for folder, table in zip((self.a, self.s), tables):
-            write(folder / "manifest.json", dict(status="COMPLETE", forecast_year=2025, regions=table))
+            write(
+                folder / "manifest.json",
+                dict(status="COMPLETE", forecast_year=2025, regions=table),
+            )
 
     def run_cli(self, *args, success=True):
-        cmd = ["--year", "2025", "--activity-dir", str(self.a), "--spatial-dir", str(self.s),
-               "--output-dir", str(self.out), *args]
+        cmd = [
+            "--year",
+            "2025",
+            "--activity-dir",
+            str(self.a),
+            "--spatial-dir",
+            str(self.s),
+            "--output-dir",
+            str(self.out),
+            *args,
+        ]
         with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as err:
             code = main(cmd)
         self.assertEqual(code, 0 if success else 1, err.getvalue())
         if success:
-            final, = self.out.glob("*/manifest.json")
+            (final,) = self.out.glob("*/manifest.json")
             self.assertFalse(final.parent.name.endswith(".partial"))
             return final.parent
         self.assertFalse(list(self.out.glob("*/manifest.json")))
@@ -133,23 +189,32 @@ class RunnerTests(unittest.TestCase):
     def test_full_direct_rule_and_block_centres(self):
         self.make_forecasts(regions(6, "18"))
         folder = self.run_cli("--month", "June", "--region", "18") / "06_june/R18"
-        self.assertEqual(read(folder / "selection_summary.json")["counts"]["overlap"], 1)
+        self.assertEqual(
+            read(folder / "selection_summary.json")["counts"]["overlap"], 1
+        )
         with (folder / "combined.csv").open(encoding="utf8") as stream:
             first = next(csv.DictReader(stream))
-        self.assertEqual((first["latitude"], first["longitude"]), ("-43.9925", "110.0075"))
-        self.assertEqual((first["original_model"], first["regional_policy"]), ("1", "1"))
+        self.assertEqual(
+            (first["latitude"], first["longitude"]), ("-43.9925", "110.0075")
+        )
+        self.assertEqual(
+            (first["original_model"], first["regional_policy"]), ("1", "1")
+        )
 
     def test_no_observations_or_changed_forecasts(self):
-        r, = regions(4, "2")
+        (r,) = regions(4, "2")
         self.make_forecasts([r], outcomes=True)
         cmd = "--month", "4", "--region", "2"
         self.assertIn("scope", self.run_cli(*cmd, success=False))
         (self.a / r.folder / "FORECAST.json").write_text("{}", encoding="utf8")
         self.assertIn("Unexpected file", self.run_cli(*cmd, success=False))
 
-    def test_feature_rule_requires_release(self):
-        self.make_forecasts(regions(3, "1"))
-        self.assertIn("--model-outputs", self.run_cli("--month", "3", "--region", "1", success=False))
+    def test_feature_rule_requires_predictors(self):
+        self.make_forecasts(regions(6, "2"))
+        self.assertIn(
+            "--features-dir",
+            self.run_cli("--month", "6", "--region", "2", success=False),
+        )
 
 
 if __name__ == "__main__":

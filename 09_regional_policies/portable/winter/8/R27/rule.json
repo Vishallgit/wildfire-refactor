@@ -1,0 +1,7 @@
+{
+  "region": 27,
+  "month": "August",
+  "rule": "new_score_weighted_area_10km",
+  "multiplier": 30,
+  "selector": "august_27"
+}

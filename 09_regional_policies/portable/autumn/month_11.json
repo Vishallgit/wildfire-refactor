@@ -1,0 +1,450 @@
+[
+  {
+    "caps": {
+      "2021": 12,
+      "2022": 5,
+      "2023": 12,
+      "2024": 5,
+      "2025": 2
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 1,
+    "steps": 310
+  },
+  {
+    "caps": {
+      "2021": 98,
+      "2022": 12,
+      "2023": 50,
+      "2024": 40,
+      "2025": 12
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 5,
+    "region": 2,
+    "steps": 284
+  },
+  {
+    "caps": {
+      "2021": 15,
+      "2022": 15,
+      "2023": 25,
+      "2024": 5,
+      "2025": 15
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 5,
+    "region": 3,
+    "steps": 964
+  },
+  {
+    "caps": {
+      "2021": 6,
+      "2022": 6,
+      "2023": 6,
+      "2024": 6,
+      "2025": 6
+    },
+    "future_cap_review": false,
+    "keep_all_under": 0,
+    "multiplier": 10,
+    "region": 4,
+    "steps": 596
+  },
+  {
+    "caps": {
+      "2021": 4,
+      "2022": 4,
+      "2023": 4,
+      "2024": 4,
+      "2025": 4
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 30,
+    "region": 5,
+    "steps": 48
+  },
+  {
+    "caps": {
+      "2021": 2,
+      "2022": 2,
+      "2023": 2,
+      "2024": 2,
+      "2025": 2
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 20,
+    "region": 6,
+    "steps": 15
+  },
+  {
+    "caps": {
+      "2021": 40,
+      "2022": 20,
+      "2023": 40,
+      "2024": 60,
+      "2025": 20
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 3,
+    "region": 7,
+    "steps": 582
+  },
+  {
+    "caps": {
+      "2021": 5,
+      "2022": 5,
+      "2023": 5,
+      "2024": 25,
+      "2025": 10
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 8,
+    "steps": 368
+  },
+  {
+    "caps": {
+      "2021": 3,
+      "2022": 3,
+      "2023": 10,
+      "2024": 3,
+      "2025": 10
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 9,
+    "steps": 508
+  },
+  {
+    "caps": {
+      "2021": 5,
+      "2022": 5,
+      "2023": 5,
+      "2024": 5,
+      "2025": 5
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 10,
+    "steps": 15
+  },
+  {
+    "caps": {
+      "2021": 10,
+      "2022": 10,
+      "2023": 10,
+      "2024": 20,
+      "2025": 10
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 11,
+    "steps": 499
+  },
+  {
+    "caps": {
+      "2021": 10,
+      "2022": 10,
+      "2023": 10,
+      "2024": 10,
+      "2025": 10
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 12,
+    "steps": 13
+  },
+  {
+    "caps": {
+      "2021": 3,
+      "2022": 3,
+      "2023": 25,
+      "2024": 10,
+      "2025": 18
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 13,
+    "steps": 43
+  },
+  {
+    "caps": {
+      "2021": 1,
+      "2022": 1,
+      "2023": 50,
+      "2024": 1,
+      "2025": 10
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 14,
+    "steps": 19
+  },
+  {
+    "caps": {
+      "2021": 2,
+      "2022": 2,
+      "2023": 2,
+      "2024": 2,
+      "2025": 2
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 30,
+    "region": 15,
+    "steps": 15
+  },
+  {
+    "caps": {
+      "2021": 2,
+      "2022": 2,
+      "2023": 2,
+      "2024": 2,
+      "2025": 2
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 30,
+    "region": 16,
+    "steps": 24
+  },
+  {
+    "caps": {
+      "2021": 2,
+      "2022": 2,
+      "2023": 100,
+      "2024": 2,
+      "2025": 10
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 17,
+    "steps": 406
+  },
+  {
+    "caps": {
+      "2021": 2,
+      "2022": 20,
+      "2023": 20,
+      "2024": 2,
+      "2025": 2
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 18,
+    "steps": 52
+  },
+  {
+    "caps": {
+      "2021": 3,
+      "2022": 3,
+      "2023": 3,
+      "2024": 7,
+      "2025": 2
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 20,
+    "region": 19,
+    "steps": 50
+  },
+  {
+    "caps": {
+      "2021": 1,
+      "2022": 1,
+      "2023": 1,
+      "2024": 1,
+      "2025": 1
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 20,
+    "steps": 14
+  },
+  {
+    "caps": {
+      "2021": 2,
+      "2022": 10,
+      "2023": 15,
+      "2024": 3,
+      "2025": 2
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 21,
+    "steps": 60
+  },
+  {
+    "caps": {
+      "2021": 1,
+      "2022": 1,
+      "2023": 1,
+      "2024": 1,
+      "2025": 1
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 22,
+    "steps": 15
+  },
+  {
+    "caps": {
+      "2021": 5,
+      "2022": 2,
+      "2023": 30,
+      "2024": 1,
+      "2025": 10
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 23,
+    "steps": 62
+  },
+  {
+    "caps": {
+      "2021": 1,
+      "2022": 1,
+      "2023": 1,
+      "2024": 1,
+      "2025": 1
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 24,
+    "steps": 14
+  },
+  {
+    "caps": {
+      "2021": 1,
+      "2022": 1,
+      "2023": 1,
+      "2024": 1,
+      "2025": 1
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 25,
+    "steps": 0
+  },
+  {
+    "caps": {
+      "2021": 1,
+      "2022": 1,
+      "2023": 1,
+      "2024": 1,
+      "2025": 1
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 26,
+    "steps": 16
+  },
+  {
+    "caps": {
+      "2021": 1,
+      "2022": 1,
+      "2023": 20,
+      "2024": 25,
+      "2025": 10
+    },
+    "future_cap_review": true,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 27,
+    "steps": 97
+  },
+  {
+    "caps": {
+      "2021": 1,
+      "2022": 1,
+      "2023": 1,
+      "2024": 1,
+      "2025": 1
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 28,
+    "steps": 17
+  },
+  {
+    "caps": {
+      "2021": 1,
+      "2022": 1,
+      "2023": 1,
+      "2024": 1,
+      "2025": 1
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 29,
+    "steps": 16
+  },
+  {
+    "caps": {
+      "2021": 1,
+      "2022": 1,
+      "2023": 1,
+      "2024": 1,
+      "2025": 1
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 20,
+    "region": 30,
+    "steps": 34
+  },
+  {
+    "caps": {
+      "2021": 1,
+      "2022": 1,
+      "2023": 1,
+      "2024": 1,
+      "2025": 1
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 31,
+    "steps": 14
+  },
+  {
+    "caps": {
+      "2021": 1,
+      "2022": 1,
+      "2023": 1,
+      "2024": 1,
+      "2025": 1
+    },
+    "future_cap_review": false,
+    "keep_all_under": 50,
+    "multiplier": 10,
+    "region": 32,
+    "steps": 12
+  }
+]

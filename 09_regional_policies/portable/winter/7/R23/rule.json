@@ -1,0 +1,10 @@
+{
+  "region": 23,
+  "month": 7,
+  "rule": {
+    "keep_all_through": 50,
+    "percent_above_threshold": 1,
+    "rounding": "floor"
+  },
+  "selection": "ranked_prefix"
+}

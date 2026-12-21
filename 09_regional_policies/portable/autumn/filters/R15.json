@@ -1,0 +1,17 @@
+[
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "time_since_peak_jul", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "density", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "tsf_aug_contrast", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_e0_jja", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "time_since_peak_nov_change", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "time_since_peak_nov_prior", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_e0_aug", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_e0_recent12", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_etot_aug", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_s0_mar_aug", "operator": "<=", "quantile": 0.25}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_s0_aug_yoy", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_sd_aug_yoy", "operator": ">=", "quantile": 0.75}], "wrapper": "SINGLE_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "awra_dd_aug_yoy", "operator": "<=", "quantile": 0.25}, {"feature": "awra_sd_aug_yoy", "operator": "<=", "quantile": 0.25}], "wrapper": "EACH_PARENT_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "precipitation_aug", "operator": "<=", "quantile": 0.25}, {"feature": "vp3pm_aug", "operator": "<=", "quantile": 0.25}], "wrapper": "EACH_PARENT_CAP_30"}]},
+  {"combination": "AND", "rules": [{"conditions": [{"feature": "era5_v10_older12", "operator": ">=", "quantile": 0.75}, {"feature": "precipitation_jja", "operator": "<=", "quantile": 0.25}], "wrapper": "EACH_PARENT_CAP_30"}]}
+]

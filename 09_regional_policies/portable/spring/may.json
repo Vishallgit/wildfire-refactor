@@ -1,0 +1,3927 @@
+{
+  "1": {
+    "candidate_activity_multiplier": 2,
+    "steps": [
+      {
+        "kind": "static",
+        "stage": {
+          "order": 1,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_737",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "tsf__lag02",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            },
+            {
+              "id": "condition_950",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "May2004_2020__positive_count",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 2,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_964",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "May2004_2020__fire_rate",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_569",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "tmin__recent3_minus_prior3",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            },
+            {
+              "id": "condition_260",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "kndvi__lag01",
+                  "operator": "<=",
+                  "quantile": 0.5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 3,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_944",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "model_C__full_G_percentile_rank",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_84",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "awra_etot__lag02",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 4,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_768",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "cape_dmax__lag02",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_342",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "era5_msl__recent3_mean",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 5,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_950",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "May2004_2020__positive_count",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_545",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "tmin__lag00",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            },
+            {
+              "id": "condition_741",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "tsf__recent3_mean",
+                  "operator": ">=",
+                  "quantile": 0.5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 6,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_950",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "May2004_2020__positive_count",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_750",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "tsf__feb_yoy",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_656",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "pulse_magnitude__lag01",
+                  "operator": "<=",
+                  "quantile": 0.5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 7,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_833",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "distance_railway__mean",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            },
+            {
+              "id": "condition_372",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "era5_u10__lag02",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_719",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "time_since_peak__feb_yoy",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 8,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_908",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "vegetation__mode",
+                  "operator": "==",
+                  "category_value": 3.0,
+                  "quantile": null
+                }
+              ]
+            },
+            {
+              "id": "condition_287",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "kndvi__feb_yoy",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 9,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_956",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "May2004_2020__positive_count",
+                  "operator": "==",
+                  "category_value": 0,
+                  "quantile": null
+                }
+              ]
+            },
+            {
+              "id": "condition_656",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "pulse_magnitude__lag01",
+                  "operator": "<=",
+                  "quantile": 0.5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 10,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_908",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "vegetation__mode",
+                  "operator": "==",
+                  "category_value": 3.0,
+                  "quantile": null
+                }
+              ]
+            },
+            {
+              "id": "condition_473",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "tmax__lag00",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 11,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_719",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "time_since_peak__feb_yoy",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            },
+            {
+              "id": "condition_937",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "iwashashi__mode",
+                  "operator": "==",
+                  "category_value": 13.0,
+                  "quantile": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 12,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_956",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "May2004_2020__positive_count",
+                  "operator": "==",
+                  "category_value": 0,
+                  "quantile": null
+                }
+              ]
+            },
+            {
+              "id": "condition_713",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "time_since_peak__recent3_minus_prior3",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 2,
+          "exclusive_max": 2,
+          "weak_quantile": 0.7,
+          "local_weak_min": 0,
+          "regional_weak": false,
+          "environment": "kndvi__recent3_mean"
+        },
+        "batch": 64
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 2,
+          "exclusive_max": 0,
+          "weak_quantile": 0.3,
+          "local_weak_min": 0,
+          "regional_weak": false
+        },
+        "batch": 64
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 3,
+          "exclusive_max": 0,
+          "weak_quantile": 0.3,
+          "local_weak_min": 0,
+          "regional_weak": false
+        },
+        "batch": 64
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 0,
+          "exclusive_max": 2,
+          "weak_quantile": 0.7,
+          "local_weak_min": 0,
+          "regional_weak": false,
+          "environment": "tsf__lag00"
+        },
+        "batch": 64
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 16,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_915",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "vegetation__mode",
+                  "operator": "==",
+                  "category_value": 11.0,
+                  "quantile": null
+                }
+              ]
+            },
+            {
+              "id": "condition_575",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "tmin__feb_yoy",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            },
+            {
+              "id": "condition_731",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "tsf__lag01",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 15,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_768",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "cape_dmax__lag02",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_342",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "era5_msl__recent3_mean",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_689",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "time_since_peak__lag00",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 27,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_126",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "awra_qtot__recent3_mean",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_119",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "awra_qtot__lag01",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 19,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_942",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "pyroregion__mode",
+                  "operator": "==",
+                  "category_value": 4.0,
+                  "quantile": null
+                }
+              ]
+            },
+            {
+              "id": "condition_768",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "cape_dmax__lag02",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_848",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "distance_transmission__sd",
+                  "operator": "<=",
+                  "quantile": 0.5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 14,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_956",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "May2004_2020__positive_count",
+                  "operator": "==",
+                  "category_value": 0,
+                  "quantile": null
+                }
+              ]
+            },
+            {
+              "id": "condition_396",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "era5_v10__lag00",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_434",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "precipitation__lag00",
+                  "operator": "<=",
+                  "quantile": 0.5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 21,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_946",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "model_C__full_G_percentile_rank",
+                  "operator": "<=",
+                  "quantile": 0.5
+                }
+              ]
+            },
+            {
+              "id": "condition_575",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "tmin__feb_yoy",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            },
+            {
+              "id": "condition_921",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "vegetation__mode",
+                  "operator": "==",
+                  "category_value": 22.0,
+                  "quantile": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 20,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_956",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "May2004_2020__positive_count",
+                  "operator": "==",
+                  "category_value": 0,
+                  "quantile": null
+                }
+              ]
+            },
+            {
+              "id": "condition_78",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "awra_etot__lag01",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_126",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "awra_qtot__recent3_mean",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 23,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_921",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "vegetation__mode",
+                  "operator": "==",
+                  "category_value": 22.0,
+                  "quantile": null
+                }
+              ]
+            },
+            {
+              "id": "condition_114",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "awra_qtot__lag01",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 8,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_908",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "vegetation__mode",
+                  "operator": "==",
+                  "category_value": 3.0,
+                  "quantile": null
+                }
+              ]
+            },
+            {
+              "id": "condition_287",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "kndvi__feb_yoy",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 18,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_956",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "May2004_2020__positive_count",
+                  "operator": "==",
+                  "category_value": 0,
+                  "quantile": null
+                }
+              ]
+            },
+            {
+              "id": "condition_287",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "kndvi__feb_yoy",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 3,
+          "exclusive_max": 0,
+          "weak_quantile": 0.3,
+          "local_weak_min": 0,
+          "regional_weak": false
+        },
+        "batch": 4
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 25,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_956",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "May2004_2020__positive_count",
+                  "operator": "==",
+                  "category_value": 0,
+                  "quantile": null
+                }
+              ]
+            },
+            {
+              "id": "condition_283",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "kndvi__feb_yoy",
+                  "operator": ">=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_755",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "tsf__feb_yoy",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 15,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_768",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "cape_dmax__lag02",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_342",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "era5_msl__recent3_mean",
+                  "operator": "<=",
+                  "quantile": 0.25
+                }
+              ]
+            },
+            {
+              "id": "condition_689",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "time_since_peak__lag00",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 0,
+          "exclusive_max": 0,
+          "weak_quantile": 0.3,
+          "local_weak_min": 0,
+          "regional_weak": false
+        },
+        "batch": 1
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 0,
+          "exclusive_max": 0,
+          "weak_quantile": 0.3,
+          "local_weak_min": 0,
+          "regional_weak": false
+        },
+        "batch": 1
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 0,
+          "exclusive_max": 2,
+          "weak_quantile": 0.3,
+          "local_weak_min": 0,
+          "regional_weak": false
+        },
+        "batch": 1
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 2,
+          "exclusive_max": 0,
+          "weak_quantile": 0.3,
+          "local_weak_min": 0,
+          "regional_weak": false
+        },
+        "batch": 1
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 2,
+          "exclusive_max": 0,
+          "weak_quantile": 0.3,
+          "local_weak_min": 0,
+          "regional_weak": false
+        },
+        "batch": 1
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 3,
+          "exclusive_max": 0,
+          "weak_quantile": 0.3,
+          "local_weak_min": 0,
+          "regional_weak": false
+        },
+        "batch": 1
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 3,
+          "exclusive_max": 0,
+          "weak_quantile": 0.3,
+          "local_weak_min": 0,
+          "regional_weak": false
+        },
+        "batch": 1
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 3,
+          "exclusive_max": 0,
+          "weak_quantile": 0.3,
+          "local_weak_min": 0,
+          "regional_weak": false
+        },
+        "batch": 1
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 2,
+          "exclusive_max": 2,
+          "weak_quantile": 0.7,
+          "local_weak_min": 0,
+          "regional_weak": false,
+          "environment": "tsf__lag00"
+        },
+        "batch": 1
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 2,
+          "exclusive_max": 2,
+          "weak_quantile": 0.7,
+          "local_weak_min": 0,
+          "regional_weak": false,
+          "environment": "tsf__lag00"
+        },
+        "batch": 1
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 2,
+          "exclusive_max": 2,
+          "weak_quantile": 0.7,
+          "local_weak_min": 0,
+          "regional_weak": false,
+          "environment": "kndvi__recent3_mean"
+        },
+        "batch": 1
+      },
+      {
+        "kind": "dynamic",
+        "rule": {
+          "propensity": 2,
+          "exclusive_max": 2,
+          "weak_quantile": 0.7,
+          "local_weak_min": 0,
+          "regional_weak": false,
+          "environment": "kndvi__recent3_mean"
+        },
+        "batch": 1
+      },
+      {
+        "kind": "static",
+        "stage": {
+          "order": 22,
+          "phase": 1,
+          "combination": "AND",
+          "minimum_remaining": 0,
+          "stop_at_most": null,
+          "rules": [
+            {
+              "id": "condition_956",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "May2004_2020__positive_count",
+                  "operator": "==",
+                  "category_value": 0,
+                  "quantile": null
+                }
+              ]
+            },
+            {
+              "id": "condition_107",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "awra_etot__feb_yoy",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            },
+            {
+              "id": "condition_35",
+              "wrapper": "SINGLE_NO_CAP",
+              "conditions": [
+                {
+                  "feature": "awra_dd__feb_yoy",
+                  "operator": ">=",
+                  "quantile": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "alert_budget": {
+      "default_fraction": [
+        45,
+        100
+      ]
+    }
+  },
+  "2": {
+    "candidate_activity_multiplier": 5,
+    "serial": [
+      {
+        "weights": [
+          0.5,
+          0.5,
+          0
+        ],
+        "protected": "all",
+        "radius": 10,
+        "loss": 0,
+        "gate": [
+          [
+            "forecast",
+            "low",
+            0.35
+          ],
+          [
+            "seasonal",
+            "low",
+            0.45
+          ],
+          [
+            "recurrence",
+            "low",
+            0.65
+          ]
+        ]
+      },
+      {
+        "weights": [
+          0.5,
+          0.5,
+          0
+        ],
+        "protected": "pool",
+        "radius": 10,
+        "loss": 2
+      }
+    ],
+    "alert_budget": {
+      "default_fraction": [
+        9,
+        20
+      ]
+    }
+  },
+  "3": {
+    "candidate_activity_multiplier": 30,
+    "selection_rule": {
+      "features": [
+        [
+          "forecast",
+          0.0,
+          1
+        ],
+        [
+          "recent_fire_gap",
+          0.75,
+          -1
+        ],
+        [
+          "awra_etot",
+          0.25,
+          -1
+        ]
+      ],
+      "power": 1,
+      "weight": "risk",
+      "screen": "none",
+      "mode": "forward",
+      "lambda": 10
+    },
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        50
+      ]
+    }
+  },
+  "4": {
+    "candidate_activity_multiplier": 30,
+    "selection_rule": {
+      "kind": "combination",
+      "branches": [
+        {
+          "features": [
+            [
+              "forecast",
+              0.8,
+              1
+            ],
+            [
+              "awra_sd",
+              0.19999999999999996,
+              -1
+            ]
+          ],
+          "power": 1,
+          "weight": "pool",
+          "screen": "none",
+          "mode": "backward",
+          "lambda": 0.1
+        },
+        {
+          "features": [
+            [
+              "forecast",
+              0.8,
+              1
+            ],
+            [
+              "tmax",
+              0.19999999999999996,
+              1
+            ]
+          ],
+          "power": 4,
+          "weight": "risk",
+          "screen": "none",
+          "mode": "forward",
+          "lambda": 0.1
+        }
+      ],
+      "weights": [
+        3,
+        1
+      ],
+      "order": "risk"
+    },
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        100
+      ]
+    }
+  },
+  "5": {
+    "activity_multiplier": 30
+  },
+  "6": {
+    "candidate_activity_multiplier": 10,
+    "selection_rule": {
+      "kind": "combination",
+      "branches": [
+        {
+          "features": [
+            [
+              "forecast",
+              0,
+              1
+            ],
+            [
+              "local_history",
+              1,
+              1
+            ]
+          ],
+          "power": 1,
+          "weight": "risk",
+          "screen": "history1",
+          "mode": "backward",
+          "lambda": 0
+        },
+        {
+          "features": [
+            [
+              "forecast",
+              0.0,
+              1
+            ],
+            [
+              "local_history",
+              0.5,
+              1
+            ],
+            [
+              "tmax_change",
+              0.5,
+              -1
+            ]
+          ],
+          "power": 1,
+          "weight": "risk",
+          "screen": "history1",
+          "mode": "backward",
+          "lambda": 0
+        },
+        {
+          "features": [
+            [
+              "forecast",
+              0.0,
+              1
+            ],
+            [
+              "local_history",
+              0.75,
+              1
+            ],
+            [
+              "tmax",
+              0.25,
+              -1
+            ]
+          ],
+          "power": 1,
+          "weight": "risk",
+          "screen": "history1",
+          "mode": "backward",
+          "lambda": 0
+        }
+      ],
+      "weights": [
+        1,
+        2,
+        1
+      ],
+      "order": "risk"
+    },
+    "alert_budget": {
+      "default_fraction": [
+        2,
+        25
+      ]
+    }
+  },
+  "7": {
+    "candidate_activity_multiplier": 30,
+    "selection_rule": {
+      "kind": "combination",
+      "branches": [
+        {
+          "features": [
+            [
+              "forecast",
+              0.25,
+              1
+            ],
+            [
+              "tsf",
+              0.25,
+              -1
+            ],
+            [
+              "tmax",
+              0.5,
+              1
+            ]
+          ],
+          "power": 1,
+          "weight": "pool",
+          "screen": "none",
+          "mode": "shared",
+          "lambda": 0.1
+        },
+        {
+          "features": [
+            [
+              "forecast",
+              0.375,
+              1
+            ],
+            [
+              "tsf",
+              0.375,
+              -1
+            ],
+            [
+              "tsf",
+              0.25,
+              -1
+            ]
+          ],
+          "power": 4,
+          "weight": "history",
+          "screen": "support",
+          "mode": "backward",
+          "lambda": 0.1
+        }
+      ],
+      "weights": [
+        1,
+        2
+      ],
+      "order": "risk"
+    },
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        50
+      ]
+    }
+  },
+  "8": {
+    "candidate_activity_multiplier": 10,
+    "selection_rule": {
+      "kind": "combination",
+      "branches": [
+        {
+          "features": [
+            [
+              "forecast",
+              0.0,
+              1
+            ],
+            [
+              "local_history",
+              0.5,
+              1
+            ],
+            [
+              "tmax",
+              0.5,
+              -1
+            ]
+          ],
+          "power": 1,
+          "weight": "risk",
+          "screen": "none",
+          "mode": "shared",
+          "lambda": 1
+        },
+        {
+          "features": [
+            [
+              "forecast",
+              0.375,
+              1
+            ],
+            [
+              "kndvi",
+              0.375,
+              1
+            ],
+            [
+              "local_history",
+              0.25,
+              1
+            ]
+          ],
+          "power": 4,
+          "weight": "risk",
+          "screen": "none",
+          "mode": "forward",
+          "lambda": 10
+        },
+        {
+          "features": [
+            [
+              "forecast",
+              0.5,
+              1
+            ],
+            [
+              "dry_hot",
+              0.5,
+              -1
+            ]
+          ],
+          "power": 4,
+          "weight": "pool",
+          "screen": "support",
+          "mode": "shared",
+          "lambda": 0.1
+        }
+      ],
+      "weights": [
+        2,
+        1,
+        1
+      ],
+      "order": "risk"
+    },
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        25
+      ]
+    }
+  },
+  "9": {
+    "candidate_activity_multiplier": 10,
+    "selection_rule": {
+      "kind": "combination",
+      "branches": [
+        {
+          "features": [
+            [
+              "forecast",
+              0.4,
+              1
+            ],
+            [
+              "kndvi_change",
+              0.09999999999999998,
+              -1
+            ],
+            [
+              "tsf",
+              0.5,
+              -1
+            ]
+          ],
+          "power": 4,
+          "weight": "history",
+          "screen": "none",
+          "mode": "shared",
+          "lambda": 0.1
+        },
+        {
+          "features": [
+            [
+              "forecast",
+              0.4,
+              1
+            ],
+            [
+              "kndvi_change",
+              0.09999999999999998,
+              -1
+            ],
+            [
+              "awra_sd",
+              0.5,
+              -1
+            ]
+          ],
+          "power": 4,
+          "weight": "history",
+          "screen": "support",
+          "mode": "shared",
+          "lambda": 0.1
+        },
+        {
+          "features": [
+            [
+              "forecast",
+              0.8,
+              1
+            ],
+            [
+              "kndvi",
+              0.19999999999999996,
+              -1
+            ]
+          ],
+          "power": 4,
+          "weight": "risk",
+          "screen": "none",
+          "mode": "forward",
+          "lambda": 0
+        }
+      ],
+      "weights": [
+        2,
+        1,
+        1
+      ],
+      "order": "risk"
+    },
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        20
+      ]
+    }
+  },
+  "10": {
+    "candidate_activity_multiplier": 10,
+    "selection_rule": {
+      "kind": "combination",
+      "branches": [
+        {
+          "features": [
+            [
+              "forecast",
+              0,
+              1
+            ],
+            [
+              "kndvi_change",
+              1,
+              1
+            ]
+          ],
+          "power": 4,
+          "weight": "risk",
+          "screen": "none",
+          "mode": "forward",
+          "lambda": 1
+        },
+        {
+          "features": [
+            [
+              "forecast",
+              0,
+              1
+            ],
+            [
+              "dry_vegetated",
+              1,
+              -1
+            ]
+          ],
+          "power": 4,
+          "weight": "risk",
+          "screen": "none",
+          "mode": "forward",
+          "lambda": 0
+        },
+        {
+          "features": [
+            [
+              "forecast",
+              0.5,
+              1
+            ],
+            [
+              "local_history",
+              0.5,
+              1
+            ]
+          ],
+          "power": 1,
+          "weight": "risk",
+          "screen": "none",
+          "mode": "shared",
+          "lambda": 10
+        }
+      ],
+      "weights": [
+        1,
+        1,
+        2
+      ],
+      "order": "risk"
+    },
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        20
+      ]
+    }
+  },
+  "11": {
+    "candidate_activity_multiplier": 10,
+    "alert_budget": {
+      "default_fraction": [
+        4,
+        25
+      ],
+      "year_overrides": {
+        "2024": [
+          1,
+          20
+        ]
+      },
+      "rounding": "floor"
+    },
+    "selection_rule": {
+      "kind": "top",
+      "terms": [
+        [
+          "learned2_rank",
+          0.07049631437715131
+        ],
+        [
+          "tsf",
+          0.9437200018738467
+        ],
+        [
+          "precipitation",
+          0.2843165251706439
+        ],
+        [
+          "local_history",
+          0.5929689371736229
+        ],
+        [
+          "forecast",
+          1.8857054278157772
+        ],
+        [
+          "learned1",
+          0.19641586018438395
+        ],
+        [
+          "history_rate",
+          1.0283102294085065
+        ],
+        [
+          "awra_sd_change",
+          -0.917757923411443
+        ],
+        [
+          "previous_policy",
+          11.084268140105438
+        ],
+        [
+          "nearby_candidate_density",
+          0.1028617962809022
+        ],
+        [
+          "learned2_rank_mean10",
+          1.2943111725357768
+        ],
+        [
+          "forecast_contrast10",
+          -0.19426304387031457
+        ]
+      ],
+      "power": 1
+    },
+    "prior": {
+      "branches": [
+        {
+          "features": [
+            [
+              "forecast",
+              0.6000000000000001,
+              1
+            ],
+            [
+              "tsf",
+              0.14999999999999997,
+              -1
+            ],
+            [
+              "awra_etot",
+              0.25,
+              1
+            ]
+          ],
+          "lambda": 0,
+          "mode": "forward",
+          "power": 1,
+          "screen": "history1",
+          "weight": "risk"
+        },
+        {
+          "features": [
+            [
+              "forecast",
+              0.4,
+              1
+            ],
+            [
+              "tsf",
+              0.09999999999999998,
+              -1
+            ],
+            [
+              "kndvi",
+              0.5,
+              1
+            ]
+          ],
+          "lambda": 0,
+          "mode": "forward",
+          "power": 1,
+          "screen": "history1",
+          "weight": "risk"
+        },
+        {
+          "features": [
+            [
+              "forecast",
+              0.5,
+              1
+            ],
+            [
+              "awra_sd_change",
+              0.5,
+              1
+            ]
+          ],
+          "lambda": 0,
+          "mode": "forward",
+          "power": 4,
+          "screen": "none",
+          "weight": "risk"
+        }
+      ],
+      "kind": "combination",
+      "order": "risk",
+      "weights": [
+        2,
+        1,
+        1
+      ]
+    }
+  },
+  "12": {
+    "candidate_activity_multiplier": 10,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        50
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "core": {
+        "kind": "combination",
+        "branches": [
+          {
+            "features": [
+              [
+                "forecast",
+                0.0,
+                1
+              ],
+              [
+                "kndvi_change",
+                0.5,
+                1
+              ],
+              [
+                "dry_hot",
+                0.5,
+                1
+              ]
+            ],
+            "power": 4,
+            "weight": "risk",
+            "screen": "none",
+            "mode": "forward",
+            "lambda": 0
+          },
+          {
+            "features": [
+              [
+                "forecast",
+                0,
+                1
+              ],
+              [
+                "kndvi_change",
+                1,
+                1
+              ]
+            ],
+            "power": 4,
+            "weight": "risk",
+            "screen": "none",
+            "mode": "forward",
+            "lambda": 0
+          }
+        ],
+        "weights": [
+          3,
+          1
+        ],
+        "order": "rank"
+      },
+      "filter": {
+        "eighths": 6,
+        "terms": [
+          [
+            "tsf",
+            -1
+          ]
+        ]
+      }
+    }
+  },
+  "13": {
+    "candidate_activity_multiplier": 30,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        50
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "core": {
+        "primary_patch": {
+          "seed": [
+            [
+              "contrast_tmax",
+              -2.0
+            ],
+            [
+              "near_kndvi_change",
+              -2.0
+            ],
+            [
+              "near_precipitation_change",
+              2.0
+            ],
+            [
+              "contrast_awra_sd",
+              1.0
+            ]
+          ],
+          "seed_bp": 500,
+          "width": 1.0,
+          "rank": [
+            [
+              "near_kndvi",
+              1
+            ],
+            [
+              "contrast_precipitation_change",
+              2.0
+            ],
+            [
+              "near_awra_etot",
+              0.5
+            ],
+            [
+              "dry_hot",
+              -1.0
+            ]
+          ],
+          "weight": 4.0
+        },
+        "secondary_patch": null,
+        "primary_eighths": 8
+      },
+      "prune": "[[\"precipitation\", -1]]",
+      "reserve_pct": 17,
+      "terms": [
+        [
+          "forecast",
+          -1
+        ]
+      ],
+      "spacing_km": 5
+    }
+  },
+  "14": {
+    "candidate_activity_multiplier": 30,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        50
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "streams": [
+        {
+          "seed": [
+            [
+              "contrast_tsf",
+              -1
+            ],
+            [
+              "near_awra_sd_change",
+              2.0
+            ],
+            [
+              "contrast_awra_etot_change",
+              1.0
+            ],
+            [
+              "contrast_propensity2",
+              1.0
+            ],
+            [
+              "near_local_history",
+              0.25
+            ],
+            [
+              "climatology_awra_sd_change",
+              -2
+            ]
+          ],
+          "seed_bp": 60,
+          "width": 4.0,
+          "rank": [
+            [
+              "near_forecast",
+              -0.5
+            ],
+            [
+              "near_propensity0",
+              -0.5
+            ],
+            [
+              "near_climatology_tmax",
+              -1.0
+            ],
+            [
+              "tmax_change",
+              0.5
+            ],
+            [
+              "contrast_climatology_awra_sd",
+              -1.0
+            ]
+          ],
+          "weight": 4
+        },
+        {
+          "seed": [
+            [
+              "contrast_tsf",
+              -1
+            ],
+            [
+              "near_awra_sd_change",
+              2.0
+            ],
+            [
+              "contrast_awra_etot_change",
+              2.0
+            ],
+            [
+              "contrast_awra_sd_change",
+              -2.0
+            ],
+            [
+              "near_propensity2",
+              -0.5
+            ],
+            [
+              "contrast_analog_water_2.0_1.0",
+              1
+            ]
+          ],
+          "seed_bp": 20,
+          "width": 20.0,
+          "rank": [
+            [
+              "near_propensity1",
+              1
+            ],
+            [
+              "hotspots_0.8",
+              0.5
+            ],
+            [
+              "near_dry_hot",
+              -1.0
+            ],
+            [
+              "awra_sd_change",
+              -0.5
+            ],
+            [
+              "near_dry_vegetated",
+              -0.5
+            ]
+          ],
+          "weight": 3.0
+        }
+      ],
+      "cumulative_sixteenths": [
+        14,
+        16
+      ],
+      "spacing_km": [
+        0,
+        0
+      ]
+    }
+  },
+  "15": {
+    "candidate_activity_multiplier": 30,
+    "density_radius_km": 10,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        100
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "kind": "rank",
+      "priority": "sparse",
+      "weight": 1.0,
+      "spacing_km": 12
+    }
+  },
+  "16": {
+    "activity_multiplier": 30,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        100
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": "Keep the highest-ranked floor(original 30x candidate count / 100) alerts each year."
+  },
+  "17": {
+    "candidate_activity_multiplier": 30,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        5
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "kind": "rank",
+      "priority": "history",
+      "weight": 0.75,
+      "spacing_km": 5
+    }
+  },
+  "18": {
+    "candidate_activity_multiplier": 30,
+    "alert_budget": {
+      "default_fraction": [
+        3,
+        100
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "portfolio": {
+        "allocations": [
+          [
+            {
+              "kind": "extend_prior",
+              "previous": {
+                "portfolio": {
+                  "allocations": [
+                    [
+                      {
+                        "kind": "incumbent",
+                        "rule": {
+                          "streams": [
+                            {
+                              "rank": [
+                                [
+                                  "forecast",
+                                  -1
+                                ],
+                                [
+                                  "near_kndvi",
+                                  0.5
+                                ],
+                                [
+                                  "near_tmax_change",
+                                  0.25
+                                ],
+                                [
+                                  "dry_vegetated",
+                                  -0.5
+                                ]
+                              ]
+                            },
+                            {
+                              "rank": [
+                                [
+                                  "propensity0",
+                                  1
+                                ]
+                              ]
+                            },
+                            {
+                              "seed": [
+                                [
+                                  "near_tsf_change",
+                                  1
+                                ],
+                                [
+                                  "contrast_forecast",
+                                  -1
+                                ],
+                                [
+                                  "kndvi",
+                                  2.0
+                                ],
+                                [
+                                  "near_propensity1",
+                                  0.25
+                                ]
+                              ],
+                              "seed_bp": 300,
+                              "width": 5,
+                              "rank": [
+                                [
+                                  "forecast",
+                                  -1
+                                ],
+                                [
+                                  "near_kndvi",
+                                  0.5
+                                ],
+                                [
+                                  "near_tmax_change",
+                                  0.25
+                                ],
+                                [
+                                  "dry_vegetated",
+                                  -0.5
+                                ]
+                              ],
+                              "weight": 0.5
+                            }
+                          ],
+                          "cumulative_sixteenths": [
+                            11,
+                            12,
+                            16
+                          ],
+                          "spacing_km": [
+                            0,
+                            0,
+                            6
+                          ]
+                        }
+                      },
+                      8
+                    ],
+                    [
+                      {
+                        "kind": "old_stream",
+                        "stream": {
+                          "rank": [
+                            [
+                              "forecast",
+                              -1
+                            ],
+                            [
+                              "near_kndvi",
+                              0.5
+                            ],
+                            [
+                              "near_tmax_change",
+                              0.25
+                            ],
+                            [
+                              "dry_vegetated",
+                              -0.5
+                            ]
+                          ]
+                        }
+                      },
+                      6
+                    ],
+                    [
+                      {
+                        "kind": "rank",
+                        "terms": [
+                          [
+                            "kernel_levels_0_50_3",
+                            1
+                          ]
+                        ]
+                      },
+                      1
+                    ],
+                    [
+                      {
+                        "kind": "coverage",
+                        "terms": [
+                          [
+                            "history",
+                            1
+                          ]
+                        ],
+                        "hazard": 0,
+                        "coverage_weight": 0.95
+                      },
+                      1
+                    ]
+                  ],
+                  "fill": {
+                    "kind": "rank",
+                    "terms": [
+                      [
+                        "anomaly_tmax_change",
+                        1
+                      ],
+                      [
+                        "forecast",
+                        1.5
+                      ]
+                    ]
+                  }
+                },
+                "exchanges": [
+                  {
+                    "drop": {
+                      "protect": "kernel_levels_1_180_48",
+                      "redundancy": 1.0
+                    },
+                    "offer": {
+                      "kind": "rank",
+                      "terms": [
+                        [
+                          "anomaly_kndvi",
+                          1
+                        ],
+                        [
+                          "contrast_forecast",
+                          0.35
+                        ]
+                      ]
+                    },
+                    "sixteenths": 2
+                  },
+                  {
+                    "drop": {
+                      "protect": "propensity0",
+                      "redundancy": 5.0
+                    },
+                    "offer": {
+                      "kind": "rank",
+                      "terms": [
+                        [
+                          "dry_vegetated",
+                          1
+                        ]
+                      ]
+                    },
+                    "sixteenths": 1
+                  },
+                  {
+                    "drop": {
+                      "protect": "forecast",
+                      "redundancy": 0.0
+                    },
+                    "offer": {
+                      "kind": "coverage",
+                      "terms": [
+                        [
+                          "history",
+                          1
+                        ]
+                      ],
+                      "hazard": "history",
+                      "coverage_weight": 0.25
+                    },
+                    "sixteenths": 1
+                  }
+                ]
+              }
+            },
+            10
+          ],
+          [
+            {
+              "kind": "rank",
+              "terms": [
+                [
+                  "near_tsf_change",
+                  1
+                ]
+              ]
+            },
+            4
+          ],
+          [
+            {
+              "kind": "rank",
+              "terms": [
+                [
+                  "hotspots_0.95",
+                  -1
+                ]
+              ]
+            },
+            1
+          ],
+          [
+            {
+              "kind": "rank",
+              "terms": [
+                [
+                  "anomaly_precipitation",
+                  1
+                ],
+                [
+                  "local_history",
+                  1.5
+                ]
+              ]
+            },
+            1
+          ]
+        ],
+        "fill": {
+          "kind": "coverage",
+          "terms": [
+            [
+              "near_tsf_change",
+              1
+            ]
+          ],
+          "hazard": "forecast",
+          "coverage_weight": 0.25
+        }
+      },
+      "exchanges": [
+        {
+          "drop": {
+            "protect": "propensity0",
+            "redundancy": 5.0
+          },
+          "offer": {
+            "kind": "rank",
+            "terms": [
+              [
+                "kernel_vegetation_1_180_16",
+                1
+              ],
+              [
+                "forecast",
+                0.35
+              ]
+            ]
+          },
+          "sixteenths": 1
+        },
+        {
+          "drop": {
+            "protect": "history",
+            "redundancy": 1.0
+          },
+          "offer": {
+            "kind": "rank",
+            "terms": [
+              [
+                "awra_etot",
+                1
+              ]
+            ]
+          },
+          "sixteenths": 1
+        },
+        {
+          "drop": {
+            "protect": "tsf",
+            "redundancy": 5.0
+          },
+          "offer": {
+            "kind": "rank",
+            "terms": [
+              [
+                "awra_sd_change",
+                1
+              ]
+            ]
+          },
+          "sixteenths": 1
+        },
+        {
+          "drop": {
+            "protect": "near_tsf_change",
+            "redundancy": 0.0
+          },
+          "offer": {
+            "kind": "rank",
+            "terms": [
+              [
+                "anomaly_tmax",
+                1
+              ],
+              [
+                "propensity0",
+                1.5
+              ]
+            ]
+          },
+          "sixteenths": 1
+        },
+        {
+          "drop": {
+            "protect": "anomaly_tmax_change",
+            "redundancy": 0.0
+          },
+          "offer": {
+            "kind": "coverage",
+            "terms": [
+              [
+                "propensity1",
+                1
+              ]
+            ],
+            "hazard": "forecast",
+            "coverage_weight": 0.75
+          },
+          "sixteenths": 1
+        },
+        {
+          "drop": {
+            "protect": "local_history",
+            "redundancy": 0.0
+          },
+          "offer": {
+            "kind": "coverage",
+            "terms": [
+              [
+                "kernel_levels_1_180_48",
+                1
+              ]
+            ],
+            "hazard": "forecast",
+            "coverage_weight": 0.95
+          },
+          "sixteenths": 1
+        },
+        {
+          "drop": {
+            "protect": "anomaly_tmax_change",
+            "redundancy": 0.0
+          },
+          "offer": {
+            "kind": "coverage",
+            "terms": [
+              [
+                "kernel_vegetation_0_50_16",
+                1
+              ]
+            ],
+            "hazard": 0,
+            "coverage_weight": 0.95
+          },
+          "sixteenths": 1
+        },
+        {
+          "drop": {
+            "protect": "history",
+            "redundancy": 1.0
+          },
+          "offer": {
+            "kind": "rank",
+            "terms": [
+              [
+                "hotspots_0.99",
+                -1
+              ]
+            ]
+          },
+          "sixteenths": 1
+        }
+      ]
+    }
+  },
+  "19": {
+    "candidate_activity_multiplier": 10,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        10
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "initial": {
+        "seed": {
+          "base": {
+            "streams": [
+              {
+                "rank": [
+                  [
+                    "propensity1",
+                    1
+                  ]
+                ]
+              },
+              {
+                "seed": [
+                  [
+                    "near_propensity2",
+                    1
+                  ],
+                  [
+                    "near_tsf",
+                    0.5
+                  ],
+                  [
+                    "near_awra_sd",
+                    0.25
+                  ],
+                  [
+                    "near_local_history",
+                    0.25
+                  ]
+                ],
+                "seed_bp": 300,
+                "width": 5,
+                "rank": [
+                  [
+                    "local_history",
+                    1
+                  ],
+                  [
+                    "awra_sd_change",
+                    0.5
+                  ],
+                  [
+                    "near_precipitation",
+                    -0.5
+                  ],
+                  [
+                    "contrast_kndvi_change",
+                    -0.5
+                  ]
+                ],
+                "weight": 0.5
+              }
+            ],
+            "cumulative_sixteenths": [
+              4,
+              16
+            ],
+            "spacing_km": [
+              0,
+              0
+            ]
+          },
+          "exchanges": [
+            {
+              "protect": "local_history",
+              "weight": 1,
+              "terms": [
+                [
+                  "recent",
+                  1
+                ]
+              ],
+              "spacing": 0,
+              "units": 2
+            },
+            {
+              "protect": "propensity0",
+              "weight": 1,
+              "terms": [
+                [
+                  "forecast",
+                  0.33
+                ],
+                [
+                  "recent",
+                  1
+                ]
+              ],
+              "spacing": 2.5,
+              "units": 1
+            }
+          ]
+        },
+        "grow": true,
+        "additions": [
+          {
+            "terms": [
+              [
+                "forecast",
+                0.25
+              ],
+              [
+                "near_propensity2",
+                1
+              ]
+            ],
+            "spacing": 10,
+            "sixteenths": 4
+          },
+          {
+            "terms": [
+              [
+                "forecast",
+                0.25
+              ],
+              [
+                "near_propensity2",
+                1
+              ]
+            ],
+            "spacing": 3,
+            "sixteenths": 16
+          }
+        ]
+      },
+      "exchanges": [
+        {
+          "protect": "propensity0",
+          "weight": 1,
+          "terms": [
+            [
+              "near_forecast",
+              1
+            ]
+          ],
+          "spacing": 5,
+          "units": 1
+        }
+      ]
+    }
+  },
+  "20": {
+    "candidate_activity_multiplier": 30,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        100
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "streams": [
+        [
+          "historical_spread",
+          0,
+          0
+        ],
+        [
+          "size",
+          30,
+          0.0
+        ]
+      ],
+      "cumulative_quarters": [
+        1,
+        4
+      ]
+    }
+  },
+  "21": {
+    "candidate_activity_multiplier": 30,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        100
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "base": {
+        "streams": [
+          {
+            "seed": [
+              [
+                "near_tmax",
+                -1
+              ],
+              [
+                "near_tmax_change",
+                2
+              ],
+              [
+                "hotspots_0.8",
+                1.0
+              ],
+              [
+                "awra_sd_change",
+                0.5
+              ]
+            ],
+            "seed_bp": 100,
+            "width": 12,
+            "rank": [
+              [
+                "propensity0",
+                1
+              ]
+            ],
+            "weight": 2
+          },
+          {
+            "seed": [
+              [
+                "kndvi",
+                1
+              ],
+              [
+                "near_tsf",
+                -1
+              ],
+              [
+                "contrast_forecast",
+                0.5
+              ],
+              [
+                "near_recent",
+                0.5
+              ]
+            ],
+            "seed_bp": 300,
+            "width": 5,
+            "rank": [
+              [
+                "near_tmax",
+                -1
+              ],
+              [
+                "near_tsf",
+                -1
+              ],
+              [
+                "near_dry_vegetated",
+                2.0
+              ],
+              [
+                "contrast_kndvi_change",
+                1.0
+              ]
+            ],
+            "weight": 0.5
+          }
+        ],
+        "cumulative_sixteenths": [
+          12,
+          16
+        ],
+        "spacing_km": [
+          0,
+          0
+        ]
+      },
+      "exchanges": [
+        {
+          "protect": "history",
+          "weight": 0,
+          "terms": [
+            [
+              "kndvi",
+              1
+            ]
+          ],
+          "spacing": 0,
+          "units": 6
+        },
+        {
+          "protect": "history",
+          "weight": 0,
+          "terms": [
+            [
+              "history",
+              1
+            ]
+          ],
+          "spacing": 0,
+          "units": 1
+        }
+      ]
+    }
+  },
+  "22": {
+    "activity_multiplier": 30,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        100
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": "Keep the highest-ranked floor(original 30x candidate count / 100) alerts each year."
+  },
+  "23": {
+    "candidate_activity_multiplier": 10,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        10
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "initial": {
+        "initial": {
+          "base": {
+            "streams": [
+              {
+                "seed": [
+                  [
+                    "recent",
+                    1
+                  ],
+                  [
+                    "near_recent",
+                    2
+                  ],
+                  [
+                    "contrast_dry_vegetated",
+                    0.5
+                  ],
+                  [
+                    "contrast_awra_etot_change",
+                    -0.5
+                  ]
+                ],
+                "seed_bp": 300,
+                "width": 5,
+                "rank": [
+                  [
+                    "recent",
+                    1
+                  ],
+                  [
+                    "dry_vegetated",
+                    0.5
+                  ],
+                  [
+                    "tmax_change",
+                    -0.5
+                  ],
+                  [
+                    "near_local_history",
+                    0.5
+                  ]
+                ],
+                "weight": 0.5
+              },
+              {
+                "seed": [
+                  [
+                    "propensity0",
+                    1
+                  ]
+                ],
+                "seed_bp": 300,
+                "width": 5,
+                "rank": [
+                  [
+                    "recent",
+                    1
+                  ],
+                  [
+                    "hotspots_0.95",
+                    2
+                  ],
+                  [
+                    "near_awra_etot_change",
+                    -0.5
+                  ],
+                  [
+                    "contrast_awra_etot_change",
+                    1.0
+                  ]
+                ],
+                "weight": 0.5
+              }
+            ],
+            "cumulative_sixteenths": [
+              15,
+              16
+            ],
+            "spacing_km": [
+              0,
+              0
+            ]
+          },
+          "exchanges": [
+            {
+              "protect": "propensity0",
+              "weight": 0,
+              "terms": [
+                [
+                  "local_history",
+                  1
+                ]
+              ],
+              "spacing": 2.5,
+              "units": 1
+            }
+          ]
+        },
+        "screens": [
+          {
+            "gate": "crowded",
+            "percent": 15,
+            "rank": "tmax_change",
+            "protect": "recent",
+            "exclusive_weight": 0.5,
+            "units": 4
+          },
+          {
+            "gate": "propensity0",
+            "percent": 15,
+            "rank": "crowded",
+            "protect": "history",
+            "exclusive_weight": 2,
+            "units": 2
+          },
+          {
+            "gate": "near_forecast",
+            "percent": 15,
+            "rank": "contrast_propensity0",
+            "protect": "propensity0",
+            "exclusive_weight": 0,
+            "units": 1
+          }
+        ]
+      },
+      "protect": "recent",
+      "weights": "blended",
+      "weighted": false,
+      "reference": "achievable",
+      "percent": 71
+    }
+  },
+  "24": {
+    "activity_multiplier": 30,
+    "selection_rule": "Keep the entire original ranked 30x alert list."
+  },
+  "25": {
+    "candidate_activity_multiplier": 30,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        50
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "initial": {
+        "components": [
+          {
+            "stream": {
+              "terms": [
+                [
+                  "tmax_change",
+                  1
+                ]
+              ],
+              "gate": [
+                "history",
+                50
+              ]
+            },
+            "quota": [
+              "share",
+              6
+            ]
+          },
+          {
+            "stream": {
+              "terms": [
+                [
+                  "near_forecast",
+                  1
+                ],
+                [
+                  "tsf_change",
+                  -2
+                ]
+              ]
+            },
+            "quota": [
+              "share",
+              6
+            ]
+          },
+          {
+            "stream": {
+              "terms": [
+                [
+                  "near_forecast",
+                  1
+                ],
+                [
+                  "climatology_kndvi",
+                  -0.5
+                ],
+                [
+                  "contrast_climatology_precipitation_change",
+                  0.5
+                ]
+              ]
+            },
+            "quota": [
+              "share",
+              6
+            ]
+          },
+          {
+            "stream": {
+              "terms": [
+                [
+                  "near_forecast",
+                  1
+                ],
+                [
+                  "hotspots_0.95",
+                  -2
+                ]
+              ]
+            },
+            "quota": [
+              "count",
+              4
+            ]
+          },
+          {
+            "stream": {
+              "terms": [
+                [
+                  "contrast_climatology_awra_sd",
+                  -1
+                ]
+              ],
+              "gate": [
+                "forecast",
+                50
+              ]
+            },
+            "quota": [
+              "share",
+              12
+            ]
+          },
+          {
+            "stream": {
+              "terms": [
+                [
+                  "contrast_propensity1",
+                  -1
+                ]
+              ],
+              "gate": [
+                "propensity0",
+                50
+              ]
+            },
+            "quota": [
+              "share",
+              20
+            ]
+          }
+        ],
+        "fill": {
+          "terms": [
+            [
+              "forecast",
+              1
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "offer": [
+            "climatology_kndvi_change",
+            1,
+            "near_forecast",
+            12,
+            4
+          ],
+          "quota": [
+            "share",
+            24
+          ],
+          "protect": [
+            "forecast",
+            0
+          ]
+        },
+        {
+          "offer": [
+            "hotspots_0.95",
+            -1,
+            "",
+            100,
+            0
+          ],
+          "quota": [
+            "share",
+            12
+          ],
+          "protect": [
+            "tsf",
+            4
+          ]
+        },
+        {
+          "offer": [
+            "propensity1",
+            -1,
+            "dry_vegetated",
+            35,
+            10
+          ],
+          "quota": [
+            "share",
+            16
+          ],
+          "protect": [
+            "local_history",
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "26": {
+    "candidate_activity_multiplier": 30,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        100
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "initial": {
+        "initial": {
+          "components": [
+            {
+              "stream": {
+                "terms": [
+                  [
+                    "contrast_forecast",
+                    -1
+                  ]
+                ],
+                "gate": [
+                  "propensity0",
+                  5
+                ]
+              },
+              "quota": [
+                "share",
+                2
+              ]
+            },
+            {
+              "stream": {
+                "terms": [
+                  [
+                    "forecast",
+                    1
+                  ],
+                  [
+                    "analog_water_0.5_1.0",
+                    -1.0
+                  ],
+                  [
+                    "near_climatology_tmax_change",
+                    0.5
+                  ]
+                ]
+              },
+              "quota": [
+                "share",
+                2
+              ]
+            },
+            {
+              "stream": {
+                "terms": [
+                  [
+                    "climatology_awra_etot",
+                    1
+                  ]
+                ],
+                "gate": [
+                  "near_forecast",
+                  5
+                ]
+              },
+              "quota": [
+                "share",
+                6
+              ]
+            },
+            {
+              "stream": {
+                "terms": [
+                  [
+                    "near_awra_etot_change",
+                    -1
+                  ]
+                ],
+                "gate": [
+                  "propensity0",
+                  20
+                ]
+              },
+              "quota": [
+                "share",
+                8
+              ]
+            },
+            {
+              "stream": {
+                "terms": [
+                  [
+                    "contrast_forecast",
+                    -1
+                  ]
+                ],
+                "gate": [
+                  "forecast",
+                  20
+                ]
+              },
+              "quota": [
+                "share",
+                10
+              ]
+            },
+            {
+              "stream": {
+                "terms": [
+                  [
+                    "climatology_kndvi",
+                    -1
+                  ]
+                ],
+                "gate": [
+                  "near_forecast",
+                  50
+                ]
+              },
+              "quota": [
+                "share",
+                10
+              ]
+            },
+            {
+              "stream": {
+                "terms": [
+                  [
+                    "recent",
+                    1
+                  ],
+                  [
+                    "contrast_climatology_kndvi",
+                    2
+                  ]
+                ]
+              },
+              "quota": [
+                "share",
+                12
+              ]
+            },
+            {
+              "stream": {
+                "terms": [
+                  [
+                    "contrast_kndvi_change",
+                    -1
+                  ]
+                ],
+                "gate": [
+                  "propensity2",
+                  20
+                ]
+              },
+              "quota": [
+                "share",
+                16
+              ]
+            }
+          ],
+          "fill": {
+            "terms": [
+              [
+                "recent",
+                1
+              ]
+            ]
+          }
+        },
+        "steps": [
+          {
+            "offer": [
+              "near_awra_etot_change",
+              1,
+              "recent",
+              3,
+              4
+            ],
+            "quota": [
+              "share",
+              32
+            ],
+            "protect": [
+              "local_history",
+              0
+            ]
+          },
+          {
+            "offer": [
+              "contrast_nearest_all_8",
+              1,
+              "forecast",
+              12,
+              0
+            ],
+            "quota": [
+              "share",
+              8
+            ],
+            "protect": [
+              "propensity0",
+              4
+            ]
+          },
+          {
+            "offer": [
+              "near_climatology_awra_sd_change",
+              -1,
+              "local_history",
+              3,
+              4
+            ],
+            "quota": [
+              "share",
+              6
+            ],
+            "protect": [
+              "dry_vegetated",
+              0
+            ]
+          },
+          {
+            "offer": [
+              "contrast_propensity1",
+              1,
+              "near_forecast",
+              12,
+              4
+            ],
+            "quota": [
+              "share",
+              4
+            ],
+            "protect": [
+              "propensity0",
+              0
+            ]
+          },
+          {
+            "offer": [
+              "near_tmax_change",
+              1,
+              "near_forecast",
+              12,
+              0
+            ],
+            "quota": [
+              "share",
+              6
+            ],
+            "protect": [
+              "dry_hot",
+              0
+            ]
+          }
+        ]
+      },
+      "protect": "recent",
+      "weights": "uniform",
+      "fixed": 62
+    }
+  },
+  "27": {
+    "candidate_activity_multiplier": 10,
+    "alert_budget": {
+      "default_fraction": [
+        2,
+        25
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "prior": {
+        "initial": {
+          "terms": [
+            [
+              "recent",
+              1
+            ],
+            [
+              "contrast_kndvi",
+              0.5
+            ]
+          ]
+        },
+        "steps": [
+          {
+            "offer": {
+              "terms": [
+                [
+                  "local_rank_forecast",
+                  1
+                ],
+                [
+                  "last_fire",
+                  0.5
+                ],
+                [
+                  "activity_density",
+                  -0.5
+                ]
+              ],
+              "gate": [
+                "local_rank_forecast",
+                40
+              ]
+            },
+            "protect": {
+              "terms": [
+                [
+                  "local_rank_forecast",
+                  1
+                ]
+              ]
+            },
+            "share": 60
+          },
+          {
+            "offer": {
+              "terms": [
+                [
+                  "propensity1",
+                  1
+                ],
+                [
+                  "near_climatology_tsf",
+                  -1
+                ]
+              ],
+              "gate": [
+                "analog_all_0.5_1.0",
+                40
+              ]
+            },
+            "protect": {
+              "terms": [
+                [
+                  "local_rank_forecast",
+                  1
+                ],
+                [
+                  "contrast_analog_all_2.0_1.0",
+                  0.5
+                ]
+              ]
+            },
+            "share": 10
+          },
+          {
+            "offer": {
+              "terms": [
+                [
+                  "recent",
+                  1
+                ],
+                [
+                  "contrast_climatology_kndvi_change",
+                  0.5
+                ]
+              ]
+            },
+            "protect": {
+              "terms": [
+                [
+                  "analog_all_0.5_1.0",
+                  1
+                ]
+              ]
+            },
+            "share": 3
+          },
+          {
+            "offer": {
+              "terms": [
+                [
+                  "local_rank_forecast",
+                  1
+                ],
+                [
+                  "near_dry_vegetated",
+                  0.5
+                ],
+                [
+                  "analog_all_2.0_1.0",
+                  0.5
+                ]
+              ]
+            },
+            "protect": {
+              "terms": [
+                [
+                  "propensity2",
+                  1
+                ]
+              ]
+            },
+            "share": 6
+          }
+        ]
+      },
+      "refinements": [
+        {
+          "offer": {
+            "terms": [
+              [
+                "propensity1",
+                1
+              ],
+              [
+                "propensity2",
+                2
+              ]
+            ]
+          },
+          "protect": [
+            [
+              "propensity1",
+              1
+            ],
+            [
+              "near_climatology_tmax_change",
+              -0.5
+            ]
+          ],
+          "share": 10,
+          "mode": "uniform",
+          "power": 1,
+          "strength": 5
+        },
+        {
+          "offer": {
+            "terms": [
+              [
+                "near_climatology_kndvi_change",
+                -1
+              ]
+            ]
+          },
+          "protect": [
+            [
+              "propensity1",
+              1
+            ],
+            [
+              "near_climatology_tsf",
+              -1
+            ]
+          ],
+          "share": 10,
+          "mode": "uniform",
+          "power": 1,
+          "strength": 5
+        },
+        {
+          "offer": {
+            "terms": [
+              [
+                "propensity1",
+                1
+              ],
+              [
+                "near_propensity0",
+                1
+              ]
+            ]
+          },
+          "protect": [
+            [
+              "recent",
+              1
+            ],
+            [
+              "local_history",
+              1
+            ]
+          ],
+          "share": 10,
+          "mode": "mix",
+          "power": 12,
+          "strength": 3
+        },
+        {
+          "offer": {
+            "terms": [
+              [
+                "propensity1",
+                1
+              ],
+              [
+                "hotspots_0.8",
+                1
+              ]
+            ]
+          },
+          "protect": [
+            [
+              "recent",
+              1
+            ],
+            [
+              "kndvi",
+              1
+            ]
+          ],
+          "share": 2,
+          "mode": "forecast",
+          "power": 8,
+          "strength": 1
+        },
+        {
+          "offer": {
+            "terms": [
+              [
+                "history",
+                1
+              ],
+              [
+                "near_propensity2",
+                1
+              ]
+            ]
+          },
+          "protect": [
+            [
+              "recent",
+              1
+            ],
+            [
+              "local_history",
+              1
+            ]
+          ],
+          "share": 2,
+          "mode": "forecast",
+          "power": 8,
+          "strength": 5
+        },
+        {
+          "offer": {
+            "terms": [
+              [
+                "propensity1",
+                1
+              ],
+              [
+                "hotspots_0.8",
+                2
+              ]
+            ]
+          },
+          "protect": [
+            [
+              "recent",
+              1
+            ]
+          ],
+          "share": 2,
+          "mode": "uniform",
+          "power": 1,
+          "strength": 5
+        }
+      ]
+    }
+  },
+  "28": {
+    "candidate_activity_multiplier": 30,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        100
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "streams": [
+        {
+          "terms": [
+            [
+              "forecast",
+              1
+            ]
+          ],
+          "mass": "dry_fuel",
+          "trade": 0.3
+        }
+      ],
+      "cumulative_quarters": [
+        4
+      ]
+    }
+  },
+  "29": {
+    "candidate_activity_multiplier": 30,
+    "density_radius_km": 10,
+    "alert_budget": {
+      "default_fraction": [
+        1,
+        20
+      ],
+      "rounding": "floor",
+      "year_overrides": {}
+    },
+    "selection_rule": {
+      "kind": "rank",
+      "priority": "sparse",
+      "weight": 0.5,
+      "spacing_km": 0
+    }
+  }
+}

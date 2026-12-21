@@ -1,0 +1,1060 @@
+{
+  "1": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "policies/december/1.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "policies/december/1.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "policies/december/1.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "policies/december/1.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "policies/december/1.json"
+    },
+    "2026": {
+      "multiplier": 30,
+      "rule_file": "policies/december/1.json"
+    }
+  },
+  "2": {
+    "2021": {
+      "multiplier": 10,
+      "rule_file": "policies/december/2.json"
+    },
+    "2022": {
+      "multiplier": 10,
+      "rule_file": "policies/december/2.json"
+    },
+    "2023": {
+      "multiplier": 10,
+      "rule_file": "policies/december/2.json"
+    },
+    "2024": {
+      "multiplier": 10,
+      "rule_file": "policies/december/2.json"
+    },
+    "2025": {
+      "multiplier": 10,
+      "rule_file": "policies/december/2.json"
+    },
+    "2026": {
+      "multiplier": 10,
+      "rule_file": "policies/december/2.json"
+    }
+  },
+  "3": {
+    "2021": {
+      "multiplier": 4,
+      "rule_file": "policies/december/3.json"
+    },
+    "2022": {
+      "multiplier": 4,
+      "rule_file": "policies/december/3.json"
+    },
+    "2023": {
+      "multiplier": 4,
+      "rule_file": "policies/december/3.json"
+    },
+    "2024": {
+      "multiplier": 4,
+      "rule_file": "policies/december/3.json"
+    },
+    "2025": {
+      "multiplier": 4,
+      "rule_file": "policies/december/3.json"
+    },
+    "2026": {
+      "multiplier": 4,
+      "rule_file": "policies/december/3.json"
+    }
+  },
+  "4": {
+    "2021": {
+      "multiplier": 8,
+      "rule_file": "policies/december/4.json"
+    },
+    "2022": {
+      "multiplier": 8,
+      "rule_file": "policies/december/4.json"
+    },
+    "2023": {
+      "multiplier": 8,
+      "rule_file": "policies/december/4.json"
+    },
+    "2024": {
+      "multiplier": 8,
+      "rule_file": "policies/december/4.json"
+    },
+    "2025": {
+      "multiplier": 8,
+      "rule_file": "policies/december/4.json"
+    },
+    "2026": {
+      "multiplier": 8,
+      "rule_file": "policies/december/4.json"
+    }
+  },
+  "5": {
+    "2021": {
+      "multiplier": 15,
+      "rule_file": "policies/december/5.json"
+    },
+    "2022": {
+      "multiplier": 15,
+      "rule_file": "policies/december/5.json"
+    },
+    "2023": {
+      "multiplier": 15,
+      "rule_file": "policies/december/5.json"
+    },
+    "2024": {
+      "multiplier": 15,
+      "rule_file": "policies/december/5.json"
+    },
+    "2025": {
+      "multiplier": 15,
+      "rule_file": "policies/december/5.json"
+    },
+    "2026": {
+      "multiplier": 15,
+      "rule_file": "policies/december/5.json"
+    }
+  },
+  "6": {
+    "2021": {
+      "multiplier": 15,
+      "rule_file": "policies/december/6.json"
+    },
+    "2022": {
+      "multiplier": 15,
+      "rule_file": "policies/december/6.json"
+    },
+    "2023": {
+      "multiplier": 15,
+      "rule_file": "policies/december/6.json"
+    },
+    "2024": {
+      "multiplier": 15,
+      "rule_file": "policies/december/6.json"
+    },
+    "2025": {
+      "multiplier": 15,
+      "rule_file": "policies/december/6.json"
+    },
+    "2026": {
+      "multiplier": 15,
+      "rule_file": "policies/december/6.json"
+    }
+  },
+  "7": {
+    "2021": {
+      "multiplier": 5,
+      "rule_file": "policies/december/7.json"
+    },
+    "2022": {
+      "multiplier": 5,
+      "rule_file": "policies/december/7.json"
+    },
+    "2023": {
+      "multiplier": 5,
+      "rule_file": "policies/december/7.json"
+    },
+    "2024": {
+      "multiplier": 5,
+      "rule_file": "policies/december/7.json"
+    },
+    "2025": {
+      "multiplier": 5,
+      "rule_file": "policies/december/7.json"
+    },
+    "2026": {
+      "multiplier": 5,
+      "rule_file": "policies/december/7.json"
+    }
+  },
+  "8": {
+    "2021": {
+      "multiplier": 12,
+      "rule_file": "policies/december/8.json"
+    },
+    "2022": {
+      "multiplier": 12,
+      "rule_file": "policies/december/8.json"
+    },
+    "2023": {
+      "multiplier": 12,
+      "rule_file": "policies/december/8.json"
+    },
+    "2024": {
+      "multiplier": 12,
+      "rule_file": "policies/december/8.json"
+    },
+    "2025": {
+      "multiplier": 12,
+      "rule_file": "policies/december/8.json"
+    },
+    "2026": {
+      "multiplier": 12,
+      "rule_file": "policies/december/8.json"
+    }
+  },
+  "9": {
+    "2021": {
+      "multiplier": 22,
+      "rule_file": "policies/december/9.json"
+    },
+    "2022": {
+      "multiplier": 22,
+      "rule_file": "policies/december/9.json"
+    },
+    "2023": {
+      "multiplier": 22,
+      "rule_file": "policies/december/9.json"
+    },
+    "2024": {
+      "multiplier": 22,
+      "rule_file": "policies/december/9.json"
+    },
+    "2025": {
+      "multiplier": 22,
+      "rule_file": "policies/december/9.json"
+    },
+    "2026": {
+      "multiplier": 22,
+      "rule_file": "policies/december/9.json"
+    }
+  },
+  "10.0": {
+    "2021": {
+      "geographic_share": 0.9,
+      "rule_file": "policies/december/10.0.json"
+    },
+    "2022": {
+      "geographic_share": 0.9,
+      "rule_file": "policies/december/10.0.json"
+    },
+    "2023": {
+      "geographic_share": 0.9,
+      "rule_file": "policies/december/10.0.json"
+    },
+    "2024": {
+      "geographic_share": 0.9,
+      "rule_file": "policies/december/10.0.json"
+    },
+    "2025": {
+      "geographic_share": 0.9,
+      "rule_file": "policies/december/10.0.json"
+    },
+    "2026": {
+      "geographic_share": 0.9,
+      "rule_file": "policies/december/10.0.json"
+    }
+  },
+  "11": {
+    "2021": {
+      "multiplier": 10,
+      "rule_file": "policies/december/11.json"
+    },
+    "2022": {
+      "multiplier": 10,
+      "rule_file": "policies/december/11.json"
+    },
+    "2023": {
+      "multiplier": 10,
+      "rule_file": "policies/december/11.json"
+    },
+    "2024": {
+      "multiplier": 10,
+      "rule_file": "policies/december/11.json"
+    },
+    "2025": {
+      "multiplier": 10,
+      "rule_file": "policies/december/11.json"
+    },
+    "2026": {
+      "multiplier": 10,
+      "rule_file": "policies/december/11.json"
+    }
+  },
+  "12": {
+    "2021": {
+      "multiplier": 20,
+      "rule_file": "policies/december/12.json"
+    },
+    "2022": {
+      "multiplier": 20,
+      "rule_file": "policies/december/12.json"
+    },
+    "2023": {
+      "multiplier": 20,
+      "rule_file": "policies/december/12.json"
+    },
+    "2024": {
+      "multiplier": 20,
+      "rule_file": "policies/december/12.json"
+    },
+    "2025": {
+      "multiplier": 20,
+      "rule_file": "policies/december/12.json"
+    },
+    "2026": {
+      "multiplier": 20,
+      "rule_file": "policies/december/12.json"
+    }
+  },
+  "13": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "policies/december/13.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "policies/december/13.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "policies/december/13.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "policies/december/13.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "policies/december/13.json"
+    },
+    "2026": {
+      "multiplier": 30,
+      "rule_file": "policies/december/13.json"
+    }
+  },
+  "14": {
+    "2021": {
+      "multiplier": 20,
+      "rule_file": "policies/december/14.json"
+    },
+    "2022": {
+      "multiplier": 20,
+      "rule_file": "policies/december/14.json"
+    },
+    "2023": {
+      "multiplier": 20,
+      "rule_file": "policies/december/14.json"
+    },
+    "2024": {
+      "multiplier": 20,
+      "rule_file": "policies/december/14.json"
+    },
+    "2025": {
+      "multiplier": 20,
+      "rule_file": "policies/december/14.json"
+    },
+    "2026": {
+      "multiplier": 20,
+      "rule_file": "policies/december/14.json"
+    }
+  },
+  "15": {
+    "2021": {
+      "multiplier": 20,
+      "rule_file": "policies/december/15.json"
+    },
+    "2022": {
+      "multiplier": 20,
+      "rule_file": "policies/december/15.json"
+    },
+    "2023": {
+      "multiplier": 20,
+      "rule_file": "policies/december/15.json"
+    },
+    "2024": {
+      "multiplier": 20,
+      "rule_file": "policies/december/15.json"
+    },
+    "2025": {
+      "multiplier": 20,
+      "rule_file": "policies/december/15.json"
+    },
+    "2026": {
+      "multiplier": 20,
+      "rule_file": "policies/december/15.json"
+    }
+  },
+  "16": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "policies/december/16.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "policies/december/16.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "policies/december/16.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "policies/december/16.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "policies/december/16.json"
+    },
+    "2026": {
+      "multiplier": 30,
+      "rule_file": "policies/december/16.json"
+    }
+  },
+  "17": {
+    "2021": {
+      "multiplier": 1,
+      "rule_file": "policies/december/17.json"
+    },
+    "2022": {
+      "multiplier": 1,
+      "rule_file": "policies/december/17.json"
+    },
+    "2023": {
+      "multiplier": 1,
+      "rule_file": "policies/december/17.json"
+    },
+    "2024": {
+      "multiplier": 1,
+      "rule_file": "policies/december/17.json"
+    },
+    "2025": {
+      "multiplier": 1,
+      "rule_file": "policies/december/17.json"
+    },
+    "2026": {
+      "multiplier": 1,
+      "rule_file": "policies/december/17.json"
+    }
+  },
+  "18": {
+    "2021": {
+      "multiplier": 20,
+      "rule_file": "policies/december/18.json"
+    },
+    "2022": {
+      "multiplier": 20,
+      "rule_file": "policies/december/18.json"
+    },
+    "2023": {
+      "multiplier": 20,
+      "rule_file": "policies/december/18.json"
+    },
+    "2024": {
+      "multiplier": 20,
+      "rule_file": "policies/december/18.json"
+    },
+    "2025": {
+      "multiplier": 20,
+      "rule_file": "policies/december/18.json"
+    },
+    "2026": {
+      "multiplier": 20,
+      "rule_file": "policies/december/18.json"
+    }
+  },
+  "19": {
+    "2021": {
+      "multiplier": 10,
+      "rule_file": "policies/december/19.json"
+    },
+    "2022": {
+      "multiplier": 10,
+      "rule_file": "policies/december/19.json"
+    },
+    "2023": {
+      "multiplier": 10,
+      "rule_file": "policies/december/19.json"
+    },
+    "2024": {
+      "multiplier": 10,
+      "rule_file": "policies/december/19.json"
+    },
+    "2025": {
+      "multiplier": 10,
+      "rule_file": "policies/december/19.json"
+    },
+    "2026": {
+      "multiplier": 10,
+      "rule_file": "policies/december/19.json"
+    }
+  },
+  "20": {
+    "2021": {
+      "multiplier": 10,
+      "rule_file": "policies/december/20.json"
+    },
+    "2022": {
+      "multiplier": 10,
+      "rule_file": "policies/december/20.json"
+    },
+    "2023": {
+      "multiplier": 10,
+      "rule_file": "policies/december/20.json"
+    },
+    "2024": {
+      "multiplier": 10,
+      "rule_file": "policies/december/20.json"
+    },
+    "2025": {
+      "multiplier": 10,
+      "rule_file": "policies/december/20.json"
+    },
+    "2026": {
+      "multiplier": 10,
+      "rule_file": "policies/december/20.json"
+    }
+  },
+  "21": {
+    "2021": {
+      "multiplier": 20,
+      "rule_file": "policies/december/21.json"
+    },
+    "2022": {
+      "multiplier": 20,
+      "rule_file": "policies/december/21.json"
+    },
+    "2023": {
+      "multiplier": 20,
+      "rule_file": "policies/december/21.json"
+    },
+    "2024": {
+      "multiplier": 20,
+      "rule_file": "policies/december/21.json"
+    },
+    "2025": {
+      "multiplier": 20,
+      "rule_file": "policies/december/21.json"
+    },
+    "2026": {
+      "multiplier": 20,
+      "rule_file": "policies/december/21.json"
+    }
+  },
+  "22": {
+    "2021": {
+      "multiplier": 10,
+      "rule_file": "policies/december/22.json"
+    },
+    "2022": {
+      "multiplier": 10,
+      "rule_file": "policies/december/22.json"
+    },
+    "2023": {
+      "multiplier": 10,
+      "rule_file": "policies/december/22.json"
+    },
+    "2024": {
+      "multiplier": 10,
+      "rule_file": "policies/december/22.json"
+    },
+    "2025": {
+      "multiplier": 10,
+      "rule_file": "policies/december/22.json"
+    },
+    "2026": {
+      "multiplier": 10,
+      "rule_file": "policies/december/22.json"
+    }
+  },
+  "23": {
+    "2021": {
+      "multiplier": 10,
+      "rule_file": "policies/december/23.json"
+    },
+    "2022": {
+      "multiplier": 10,
+      "rule_file": "policies/december/23.json"
+    },
+    "2023": {
+      "multiplier": 10,
+      "rule_file": "policies/december/23.json"
+    },
+    "2024": {
+      "multiplier": 10,
+      "rule_file": "policies/december/23.json"
+    },
+    "2025": {
+      "multiplier": 10,
+      "rule_file": "policies/december/23.json"
+    },
+    "2026": {
+      "multiplier": 10,
+      "rule_file": "policies/december/23.json"
+    }
+  },
+  "24": {
+    "2021": {
+      "multiplier": 5,
+      "rule_file": "policies/december/24.json",
+      "stop_at_most": 599
+    },
+    "2022": {
+      "multiplier": 5,
+      "rule_file": "policies/december/24.json",
+      "stop_at_most": 599
+    },
+    "2023": {
+      "multiplier": 5,
+      "rule_file": "policies/december/24.json",
+      "stop_at_most": 1000
+    },
+    "2024": {
+      "multiplier": 5,
+      "rule_file": "policies/december/24.json",
+      "stop_at_most": 599
+    },
+    "2025": {
+      "multiplier": 5,
+      "rule_file": "policies/december/24.json",
+      "stop_at_most": 599
+    },
+    "2026": {
+      "multiplier": 5,
+      "rule_file": "policies/december/24.json",
+      "stop_at_most": 1000
+    }
+  },
+  "25": {
+    "2021": {
+      "multiplier": 20,
+      "rule_file": "policies/december/25.json"
+    },
+    "2022": {
+      "multiplier": 20,
+      "rule_file": "policies/december/25.json"
+    },
+    "2023": {
+      "multiplier": 20,
+      "rule_file": "policies/december/25.json"
+    },
+    "2024": {
+      "multiplier": 20,
+      "rule_file": "policies/december/25.json"
+    },
+    "2025": {
+      "multiplier": 20,
+      "rule_file": "policies/december/25.json"
+    },
+    "2026": {
+      "multiplier": 20,
+      "rule_file": "policies/december/25.json"
+    }
+  },
+  "26": {
+    "2021": {
+      "geographic_share": 0.9,
+      "rule_file": "policies/december/26.json"
+    },
+    "2022": {
+      "geographic_share": 0.9,
+      "rule_file": "policies/december/26.json"
+    },
+    "2023": {
+      "geographic_share": 0.9,
+      "rule_file": "policies/december/26.json"
+    },
+    "2024": {
+      "geographic_share": 0.9,
+      "rule_file": "policies/december/26.json"
+    },
+    "2025": {
+      "geographic_share": 0.9,
+      "rule_file": "policies/december/26.json"
+    },
+    "2026": {
+      "geographic_share": 0.9,
+      "rule_file": "policies/december/26.json"
+    }
+  },
+  "27": {
+    "2021": {
+      "multiplier": 10,
+      "rule_file": "policies/december/27.json"
+    },
+    "2022": {
+      "multiplier": 10,
+      "rule_file": "policies/december/27.json"
+    },
+    "2023": {
+      "multiplier": 10,
+      "rule_file": "policies/december/27.json"
+    },
+    "2024": {
+      "multiplier": 10,
+      "rule_file": "policies/december/27.json"
+    },
+    "2025": {
+      "multiplier": 10,
+      "rule_file": "policies/december/27.json"
+    },
+    "2026": {
+      "multiplier": 10,
+      "rule_file": "policies/december/27.json"
+    }
+  },
+  "28": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "policies/december/28.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "policies/december/28.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "policies/december/28.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "policies/december/28.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "policies/december/28.json"
+    },
+    "2026": {
+      "multiplier": 30,
+      "rule_file": "policies/december/28.json"
+    }
+  },
+  "29": {
+    "2021": {
+      "multiplier": 60,
+      "rule_file": "policies/december/29.json"
+    },
+    "2022": {
+      "multiplier": 60,
+      "rule_file": "policies/december/29.json"
+    },
+    "2023": {
+      "multiplier": 60,
+      "rule_file": "policies/december/29.json"
+    },
+    "2024": {
+      "multiplier": 60,
+      "rule_file": "policies/december/29.json"
+    },
+    "2025": {
+      "multiplier": 60,
+      "rule_file": "policies/december/29.json"
+    },
+    "2026": {
+      "multiplier": 60,
+      "rule_file": "policies/december/29.json"
+    }
+  },
+  "30": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "policies/december/30.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "policies/december/30.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "policies/december/30.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "policies/december/30.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "policies/december/30.json"
+    },
+    "2026": {
+      "multiplier": 30,
+      "rule_file": "policies/december/30.json"
+    }
+  },
+  "31": {
+    "2021": {
+      "multiplier": 40,
+      "rule_file": "policies/december/31.json"
+    },
+    "2022": {
+      "multiplier": 40,
+      "rule_file": "policies/december/31.json"
+    },
+    "2023": {
+      "multiplier": 40,
+      "rule_file": "policies/december/31.json"
+    },
+    "2024": {
+      "multiplier": 40,
+      "rule_file": "policies/december/31.json"
+    },
+    "2025": {
+      "multiplier": 40,
+      "rule_file": "policies/december/31.json"
+    },
+    "2026": {
+      "multiplier": 40,
+      "rule_file": "policies/december/31.json"
+    }
+  },
+  "32": {
+    "2021": {
+      "multiplier": 3,
+      "rule_file": "policies/december/32.json"
+    },
+    "2022": {
+      "multiplier": 3,
+      "rule_file": "policies/december/32.json"
+    },
+    "2023": {
+      "multiplier": 3,
+      "rule_file": "policies/december/32.json"
+    },
+    "2024": {
+      "multiplier": 3,
+      "rule_file": "policies/december/32.json"
+    },
+    "2025": {
+      "multiplier": 3,
+      "rule_file": "policies/december/32.json"
+    },
+    "2026": {
+      "multiplier": 3,
+      "rule_file": "policies/december/32.json"
+    }
+  },
+  "33": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "policies/december/33.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "policies/december/33.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "policies/december/33.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "policies/december/33.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "policies/december/33.json"
+    },
+    "2026": {
+      "multiplier": 30,
+      "rule_file": "policies/december/33.json"
+    }
+  },
+  "34": {
+    "2021": {
+      "multiplier": 20,
+      "rule_file": "policies/december/34.json"
+    },
+    "2022": {
+      "multiplier": 20,
+      "rule_file": "policies/december/34.json"
+    },
+    "2023": {
+      "multiplier": 20,
+      "rule_file": "policies/december/34.json"
+    },
+    "2024": {
+      "multiplier": 20,
+      "rule_file": "policies/december/34.json"
+    },
+    "2025": {
+      "multiplier": 20,
+      "rule_file": "policies/december/34.json"
+    },
+    "2026": {
+      "multiplier": 20,
+      "rule_file": "policies/december/34.json"
+    }
+  },
+  "35": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "policies/december/35.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "policies/december/35.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "policies/december/35.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "policies/december/35.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "policies/december/35.json"
+    },
+    "2026": {
+      "multiplier": 30,
+      "rule_file": "policies/december/35.json"
+    }
+  },
+  "36": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "policies/december/36.json"
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "policies/december/36.json"
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "policies/december/36.json"
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "policies/december/36.json"
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "policies/december/36.json"
+    },
+    "2026": {
+      "multiplier": 30,
+      "rule_file": "policies/december/36.json"
+    }
+  },
+  "37": {
+    "2021": {
+      "multiplier": 10,
+      "rule_file": "policies/december/37.json"
+    },
+    "2022": {
+      "multiplier": 10,
+      "rule_file": "policies/december/37.json"
+    },
+    "2023": {
+      "multiplier": 10,
+      "rule_file": "policies/december/37.json"
+    },
+    "2024": {
+      "multiplier": 10,
+      "rule_file": "policies/december/37.json"
+    },
+    "2025": {
+      "multiplier": 10,
+      "rule_file": "policies/december/37.json"
+    },
+    "2026": {
+      "multiplier": 10,
+      "rule_file": "policies/december/37.json"
+    }
+  },
+  "38": {
+    "2021": {
+      "multiplier": 15,
+      "rule_file": "policies/december/38.json"
+    },
+    "2022": {
+      "multiplier": 15,
+      "rule_file": "policies/december/38.json"
+    },
+    "2023": {
+      "multiplier": 15,
+      "rule_file": "policies/december/38.json"
+    },
+    "2024": {
+      "multiplier": 15,
+      "rule_file": "policies/december/38.json"
+    },
+    "2025": {
+      "multiplier": 15,
+      "rule_file": "policies/december/38.json"
+    },
+    "2026": {
+      "multiplier": 15,
+      "rule_file": "policies/december/38.json"
+    }
+  },
+  "39": {
+    "2021": {
+      "activity_floor": 50,
+      "multiplier": 20,
+      "rule_file": "policies/december/39.json"
+    },
+    "2022": {
+      "activity_floor": 50,
+      "multiplier": 20,
+      "rule_file": "policies/december/39.json"
+    },
+    "2023": {
+      "activity_floor": 50,
+      "multiplier": 20,
+      "rule_file": "policies/december/39.json"
+    },
+    "2024": {
+      "activity_floor": 50,
+      "multiplier": 20,
+      "rule_file": "policies/december/39.json"
+    },
+    "2025": {
+      "activity_floor": 50,
+      "multiplier": 20,
+      "rule_file": "policies/december/39.json"
+    },
+    "2026": {
+      "activity_floor": 50,
+      "multiplier": 20,
+      "rule_file": "policies/december/39.json"
+    }
+  },
+  "10.1": {
+    "2021": {
+      "activity_floor": 50,
+      "multiplier": 40,
+      "rule_file": "policies/december/10.1.json"
+    },
+    "2022": {
+      "activity_floor": 50,
+      "multiplier": 40,
+      "rule_file": "policies/december/10.1.json"
+    },
+    "2023": {
+      "activity_floor": 50,
+      "multiplier": 40,
+      "rule_file": "policies/december/10.1.json"
+    },
+    "2024": {
+      "activity_floor": 50,
+      "multiplier": 40,
+      "rule_file": "policies/december/10.1.json"
+    },
+    "2025": {
+      "activity_floor": 50,
+      "multiplier": 40,
+      "rule_file": "policies/december/10.1.json"
+    },
+    "2026": {
+      "activity_floor": 50,
+      "multiplier": 40,
+      "rule_file": "policies/december/10.1.json"
+    }
+  }
+}

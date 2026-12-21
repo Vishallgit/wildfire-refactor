@@ -1,0 +1,1481 @@
+{
+  "1": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "1",
+      "max_alerts": 22,
+      "cap_percent": 3,
+      "scaled_cap": "22 * candidates // 1488"
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "1",
+      "max_alerts": 22,
+      "cap_percent": 3,
+      "scaled_cap": "22 * candidates // 1488"
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "1",
+      "max_alerts": 22,
+      "cap_percent": 3,
+      "scaled_cap": "22 * candidates // 1488"
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "1",
+      "max_alerts": 22,
+      "cap_percent": 3,
+      "scaled_cap": "22 * candidates // 1488"
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "1",
+      "max_alerts": 22,
+      "cap_percent": 3,
+      "scaled_cap": "22 * candidates // 1488"
+    }
+  },
+  "2": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "2",
+      "cap_numerator": 7,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "2",
+      "cap_numerator": 7,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "2",
+      "cap_numerator": 7,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "2",
+      "cap_numerator": 7,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "2",
+      "cap_numerator": 7,
+      "cap_denominator": 100
+    }
+  },
+  "3": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "3",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "3",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "3",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "3",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "3",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    }
+  },
+  "4": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "4",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "4",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "4",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "4",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "4",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    }
+  },
+  "5": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "5",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "5",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "5",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "5",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "5",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    }
+  },
+  "5.1": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "5.1",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "5.1",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "5.1",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "5.1",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "5.1",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    }
+  },
+  "6": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "6",
+      "cap_numerator": 2,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "6",
+      "cap_numerator": 2,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "6",
+      "cap_numerator": 2,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "6",
+      "cap_numerator": 2,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "6",
+      "cap_numerator": 2,
+      "cap_denominator": 100
+    }
+  },
+  "7": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "7",
+      "cap_numerator": 2,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "7",
+      "cap_numerator": 2,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "7",
+      "cap_numerator": 2,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "7",
+      "cap_numerator": 2,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "7",
+      "cap_numerator": 2,
+      "cap_denominator": 100
+    }
+  },
+  "8": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "8",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "8",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "8",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "8",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "8",
+      "cap_numerator": 5,
+      "cap_denominator": 100
+    }
+  },
+  "9": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "9",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "9",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "9",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "9",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "9",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    }
+  },
+  "10": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "10",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "10",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "10",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "10",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "10",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    }
+  },
+  "10.1": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "10.1",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "10.1",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "10.1",
+      "cap_numerator": 1,
+      "cap_denominator": 100,
+      "keep_all_candidates": true
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "10.1",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "10.1",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    }
+  },
+  "11": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "11",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "11",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "11",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "11",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "11",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    }
+  },
+  "12": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "12",
+      "keep_all_below": 100,
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "12",
+      "keep_all_below": 100,
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "12",
+      "keep_all_below": 100,
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "12",
+      "keep_all_below": 100,
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "12",
+      "keep_all_below": 100,
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    }
+  },
+  "13": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "13",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "13",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "13",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "13",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "13",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    }
+  },
+  "14": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "14",
+      "cap_numerator": 6,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "14",
+      "cap_numerator": 6,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "14",
+      "cap_numerator": 6,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "14",
+      "cap_numerator": 6,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "14",
+      "cap_numerator": 6,
+      "cap_denominator": 100
+    }
+  },
+  "15": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "15",
+      "cap_numerator": 8,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "15",
+      "cap_numerator": 8,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "15",
+      "cap_numerator": 8,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "15",
+      "cap_numerator": 8,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "15",
+      "cap_numerator": 8,
+      "cap_denominator": 100
+    }
+  },
+  "17": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "17",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "17",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "17",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "17",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "17",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    }
+  },
+  "18": {
+    "2021": {
+      "multiplier": 10,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "18",
+      "keep_all_candidates": true
+    },
+    "2022": {
+      "multiplier": 10,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "18",
+      "keep_all_candidates": true
+    },
+    "2023": {
+      "multiplier": 10,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "18",
+      "keep_all_candidates": true
+    },
+    "2024": {
+      "multiplier": 10,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "18",
+      "keep_all_candidates": true
+    },
+    "2025": {
+      "multiplier": 10,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "18",
+      "keep_all_candidates": true
+    }
+  },
+  "19": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "19",
+      "cap_numerator": 104,
+      "cap_denominator": 10000
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "19",
+      "cap_numerator": 104,
+      "cap_denominator": 10000
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "19",
+      "cap_numerator": 104,
+      "cap_denominator": 10000
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "19",
+      "cap_numerator": 104,
+      "cap_denominator": 10000
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "19",
+      "cap_numerator": 104,
+      "cap_denominator": 10000
+    }
+  },
+  "20": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "20",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "20",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "20",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "20",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "20",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    }
+  },
+  "21": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "21",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "21",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "21",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "21",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "21",
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    }
+  },
+  "23": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "23",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "23",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "23",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "23",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "23",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    }
+  },
+  "24": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "24",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "24",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "24",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "24",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "24",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    }
+  },
+  "25": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "25",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "25",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "25",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "25",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "25",
+      "cap_numerator": 4,
+      "cap_denominator": 100
+    }
+  },
+  "26": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "26",
+      "cap_numerator": 1,
+      "cap_denominator": 200
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "26",
+      "cap_numerator": 1,
+      "cap_denominator": 200
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "26",
+      "cap_numerator": 1,
+      "cap_denominator": 200
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "26",
+      "cap_numerator": 1,
+      "cap_denominator": 200
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "26",
+      "cap_numerator": 1,
+      "cap_denominator": 200
+    }
+  },
+  "27": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "27",
+      "cap_numerator": 8,
+      "cap_denominator": 100,
+      "published_exact_weight": 0.5
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "27",
+      "cap_numerator": 8,
+      "cap_denominator": 100,
+      "published_exact_weight": 0.35
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "27",
+      "cap_numerator": 8,
+      "cap_denominator": 100,
+      "published_exact_weight": 0.5
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "27",
+      "cap_numerator": 8,
+      "cap_denominator": 100,
+      "published_exact_weight": 0.65
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "27",
+      "cap_numerator": 8,
+      "cap_denominator": 100,
+      "published_exact_weight": 0.5
+    }
+  },
+  "28": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "28",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "28",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "28",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "28",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "28",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    }
+  },
+  "29": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "29",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "29",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "29",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "29",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "29",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    }
+  },
+  "30": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "30",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "30",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "30",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "30",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "30",
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    }
+  },
+  "30.1": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "30.1",
+      "keep_all_below": 30,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "30.1",
+      "keep_all_below": 30,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "30.1",
+      "keep_all_below": 30,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "30.1",
+      "keep_all_below": 30,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "30.1",
+      "keep_all_below": 30,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    }
+  },
+  "31": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "31",
+      "keep_all_below": 30,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "31",
+      "keep_all_below": 30,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "31",
+      "keep_all_below": 30,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "31",
+      "keep_all_below": 30,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "31",
+      "keep_all_below": 30,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    }
+  },
+  "32": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "32",
+      "keep_all_below": 50,
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "32",
+      "keep_all_below": 50,
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "32",
+      "keep_all_below": 50,
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "32",
+      "keep_all_below": 50,
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "32",
+      "keep_all_below": 50,
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    }
+  },
+  "33": {
+    "2021": {
+      "rule_file": "portable/early/january.json",
+      "rule_key": "33",
+      "annual_count": 23
+    },
+    "2022": {
+      "rule_file": "portable/early/january.json",
+      "rule_key": "33",
+      "annual_count": 29
+    },
+    "2023": {
+      "rule_file": "portable/early/january.json",
+      "rule_key": "33",
+      "annual_count": 17
+    },
+    "2024": {
+      "rule_file": "portable/early/january.json",
+      "rule_key": "33",
+      "annual_count": 12
+    },
+    "2025": {
+      "rule_file": "portable/early/january.json",
+      "rule_key": "33",
+      "annual_count": 30
+    }
+  },
+  "34": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "34",
+      "keep_all_below": 50,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "34",
+      "keep_all_below": 50,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "34",
+      "keep_all_below": 50,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "34",
+      "keep_all_below": 50,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "34",
+      "keep_all_below": 50,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    }
+  },
+  "35": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "35",
+      "keep_all_below": 50,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "35",
+      "keep_all_below": 50,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "35",
+      "keep_all_below": 50,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "35",
+      "keep_all_below": 50,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "35",
+      "keep_all_below": 50,
+      "cap_numerator": 1,
+      "cap_denominator": 100
+    }
+  },
+  "36": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "36",
+      "keep_all_below": 50,
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "36",
+      "keep_all_below": 50,
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "36",
+      "keep_all_below": 50,
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "36",
+      "keep_all_below": 50,
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "36",
+      "keep_all_below": 50,
+      "cap_numerator": 3,
+      "cap_denominator": 100
+    }
+  },
+  "37": {
+    "2021": {
+      "rule_file": "portable/early/january.json",
+      "rule_key": "37",
+      "annual_count": 17
+    },
+    "2022": {
+      "rule_file": "portable/early/january.json",
+      "rule_key": "37",
+      "annual_count": 24
+    },
+    "2023": {
+      "rule_file": "portable/early/january.json",
+      "rule_key": "37",
+      "annual_count": 11
+    },
+    "2024": {
+      "rule_file": "portable/early/january.json",
+      "rule_key": "37",
+      "annual_count": 11
+    },
+    "2025": {
+      "rule_file": "portable/early/january.json",
+      "rule_key": "37",
+      "annual_count": 15
+    }
+  },
+  "38": {
+    "2021": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "38",
+      "keep_all_below": 50,
+      "max_alerts": 3,
+      "method": "spacing",
+      "min_odds": null,
+      "radius_km": 35
+    },
+    "2022": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "38",
+      "keep_all_below": 50,
+      "max_alerts": 3,
+      "method": "spacing",
+      "min_odds": null,
+      "radius_km": 35
+    },
+    "2023": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "38",
+      "keep_all_below": 50,
+      "max_alerts": 3,
+      "method": "spacing",
+      "min_odds": null,
+      "radius_km": 35
+    },
+    "2024": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "38",
+      "keep_all_below": 50,
+      "max_alerts": 3,
+      "method": "spacing",
+      "min_odds": null,
+      "radius_km": 35
+    },
+    "2025": {
+      "multiplier": 30,
+      "rule_file": "portable/early/january.json",
+      "rule_key": "38",
+      "keep_all_below": 50,
+      "max_alerts": 3,
+      "method": "spacing",
+      "min_odds": null,
+      "radius_km": 35
+    }
+  }
+}

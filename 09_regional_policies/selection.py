@@ -42,7 +42,7 @@ def check_file(path, expected):
 def registry():
     data = read(Path(__file__).resolve().parent / "policies" / "registry.json")
     canonical = json.dumps(data, separators=(",", ":"), sort_keys=True, allow_nan=False)
-    if sha256(canonical.encode()).hexdigest() != "4ba608f508df62e9911fb4b9541dc595daceb6b38c4f1d5774c30f15afe0354a":
+    if sha256(canonical.encode()).hexdigest() != "ae103fd897085e4a338a672b741cc311e1b18b440a4d5b0b0a4250b54ea8de4b":
         raise ValueError("Regional registry differs from the verified monthly releases")
     return data
 
