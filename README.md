@@ -9,6 +9,7 @@
 5. [Extract the 34 predictors](05_feature_extraction/README.md) into a shared store with regional activity summaries and 24-month spatial batches. Start with `--plan-only` to estimate storage.
 6. [Fit and apply seasonal normalisation](06_feature_preprocessing/README.md) for the regional activity and spatial models. Use the historical Step 5 windows to fit, then transform forecast or training batches with the saved statistics.
 7. [Train and run the activity models](07_activity_model/README.md) for one region, one month or all 383 regional fits. The guide covers the Transformer, seasonal baseline, checkpoints and prediction intervals.
+8. [Train and run the spatial models](08_spatial_model/README.md) to score every regional block fragment using 24 months of cell histories and nearby blocks. Steps 7 and 8 train independently from Steps 4–6.
 
 **December now has 40 model regions.** Use `10.0` (outer) and `10.1` (middle) as separate labels. If you have outputs from the former combined December region `10`, follow the [December update instructions](03_spatial_preparation/README.md#december-region-10) before running the models. January through November are unchanged.
 

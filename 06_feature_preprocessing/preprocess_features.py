@@ -99,10 +99,14 @@ class FrozenFit:
         self.workflow = meta["workflow"]
         self.regions = meta["regions"]
 
-    def verify(self, r, *, activity_only=False):
-        """Step 7 needs only the two activity files, even in a combined fit."""
+    def verify(self, r, *, activity_only=False, spatial_only=False):
+        """Verify one workflow independently when consuming a combined fit."""
+        if activity_only and spatial_only:
+            raise ValueError("Select one workflow or verify the whole fit")
         if activity_only and self.workflow == "spatial":
             raise ValueError("An activity or combined Step 6 fit is required")
+        if spatial_only and self.workflow == "activity":
+            raise ValueError("A spatial or combined Step 6 fit is required")
         folder = self.root / r.folder
         path = folder / "FIT_RECEIPT.json"
         if self.regions.get(r.folder.as_posix()) is None:
@@ -111,7 +115,12 @@ class FrozenFit:
             raise ValueError(f"Changed fit receipt for {r.folder}")
         receipt = read_json(path)
         dates = source_dates(windows(r.month, r.identity["forecast_year"], "train"))
-        if (receipt["format"] != FORMAT or receipt["region"] != r.identity
+        identity = receipt["region"].copy()
+        if spatial_only and self.workflow == "both" and "initial_sha256" not in r.identity:
+            # A spatial-only Step 5 selection has no activity support, even
+            # when Step 6 fitted both models using the same regional geometry.
+            identity.pop("initial_sha256")
+        if (receipt["format"] != FORMAT or identity != r.identity
                 or receipt["source_months"] != dates or receipt["workflow"] != self.workflow):
             raise ValueError(f"Incompatible map, membership, support or training dates in {r.folder}")
         required = set()
@@ -122,7 +131,12 @@ class FrozenFit:
                              "numeric_scale.npy", "seasonal.nc", "regional_statistics.npy"))
         if set(receipt["files"]) != required:
             raise ValueError(f"Incomplete fit for {r.folder}")
-        for name in ({"PREPROCESSING_RECEIPT.json", "preprocessing.npz"} if activity_only else required):
+        activity_files = {"PREPROCESSING_RECEIPT.json", "preprocessing.npz"}
+        if activity_only:
+            required = activity_files
+        elif spatial_only:
+            required -= activity_files
+        for name in required:
             if digest(folder / name) != receipt["files"][name]:
                 raise ValueError(f"Changed fitted file {r.folder / name}")
         return receipt

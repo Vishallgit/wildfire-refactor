@@ -94,13 +94,17 @@ class _SpatialTransform:
         b = self.source.batch(start, stop)
         if b["months"].tolist() != self.dates:
             raise ValueError("Spatial input dates disagree with the selected window")
+        return self.transform_batch(b, self.ds["seasonal_mean"][start:stop],
+                                    self.ds["seasonal_scale"][start:stop])
+
+    def transform_batch(self, b, seasonal_mean, seasonal_scale):
+        """Normalise selected cells, from a contiguous Step 6 read or a Step 8 tile."""
         calendar = b["months"].astype(np.int64) % 100 - 1
         member = b["member_mask"]
         valid = b["monthly_valid"] & member[:, None, :, None]
         x = np.where(valid, b["monthly"], np.float32(0))
-        # Gather repeated calendar months in NumPy after a contiguous, bounded disk read.
-        means = self.ds["seasonal_mean"][start:stop][:, calendar]
-        scales = self.ds["seasonal_scale"][start:stop][:, calendar]
+        means = seasonal_mean[:, calendar]
+        scales = seasonal_scale[:, calendar]
         if not np.isfinite(means).all() or not np.isfinite(scales).all() or np.any(scales <= 0):
             raise ValueError("Invalid seasonal statistics")
         with np.errstate(over="raise", invalid="raise", divide="raise"):
