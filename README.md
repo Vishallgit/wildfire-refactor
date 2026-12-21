@@ -4,8 +4,9 @@
 
 1. [Prepare the input folders](input_data/README.md) using the shared register of 34 predictors and one separate burned-area target.
 2. [Validate the inputs](02_data_validation/README.md) for a single month or the whole year. The guide covers installation, commands, date windows, checks and reports.
+3. [Reproduce the final monthly regions](03_spatial_preparation/README.md) as NetCDF maps, region lookup tables and optional 4 × 4 block fragments.
 
-The current input workflow uses 24 months of predictors per forecast. The earlier rebuild notes below describe a different prototype. Use the two guides above for the current input requirements.
+The current input workflow uses 24 months of predictors per forecast. The earlier rebuild notes below describe a different prototype. Use the guides above for the current input and region requirements.
 
 ---
 
