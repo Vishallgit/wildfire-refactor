@@ -42,9 +42,28 @@ The region maps can be reproduced without predictors, fire observations, model w
 | September | 28 | 27,825,869 | 1,757,037 |
 | October | 28 | 27,825,869 | 1,757,476 |
 | November | 32 | 27,825,869 | 1,758,394 |
-| December | 39 | 27,546,095 | 1,742,431 |
+| December | 40 | 27,546,095 | 1,742,688 |
 
 **December excludes Tasmania.** The other eleven months include 279,774 additional Tasmanian cells. Keep unassigned cells separate from fire or no-fire predictions. A region number is specific to its month, even when two months have the same total number of regions.
+
+## December region 10
+
+The December production model uses two separate areas within the former region 10. The outer area keeps index 10. The middle area uses the new index 40 so that regions 11 through 39 keep their existing numbers. Use the exact string label when selecting a model.
+
+| Model label | Area | Internal index | Block file | Assigned cells | Block fragments |
+| --- | --- | ---: | --- | ---: | ---: |
+| `10.0` | Outer | 10 | `R10.npz` | 339,561 | 21,761 |
+| `10.1` | Middle | 40 | `R40.npz` | 330,518 | 20,956 |
+
+The two areas cover all 670,079 original cells exactly once. They share 257 national blocks along the boundary. Each area has its own membership mask and fragment ID in those blocks. This raises the number of regional fragments by 257 while the number of distinct blocks stays the same. Both production fragment IDs retain the parent code `R10`, with `R10_SPLIT_OUTER` or `R10_SPLIT_MIDDLE` as the prefix.
+
+To regenerate December's map and all 40 regional block files, run
+
+~~~sh
+python 03_spatial_preparation/prepare_spatial.py --month December --blocks
+~~~
+
+For a previous combined-region run, rebuild December in order using [Step 4 targets](../04_target_preparation/README.md), [Step 5 predictors](../05_feature_extraction/README.md#december-region-10) and [Step 6 normalisation](../06_feature_preprocessing/README.md#december-regions-100-and-101). Choose the same forecast year throughout. Each step reads the current definitions directly. The separate map export is optional. Existing January–November outputs remain compatible.
 
 ## Use the outputs
 
@@ -68,7 +87,7 @@ A block straddling two regions appears once in each regional file with different
 
 Every export compares the complete cell assignment grid and regional counts with the saved reference, then reopens the NetCDF and checks the stored coordinates and values. With `--blocks` the command also checks the exact native-cell slot order, membership masks, fragment counts, regional areas and saved block arrays.
 
-To check all 382 monthly region entries in memory without writing output files, run
+To check all 383 monthly region entries in memory without writing output files, run
 
 ~~~sh
 python 03_spatial_preparation/prepare_spatial.py --month all --verify-only

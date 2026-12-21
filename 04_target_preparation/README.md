@@ -32,6 +32,16 @@ python 04_target_preparation/prepare_targets.py --data-dir "/data/wildfire" --ye
 
 Remove `--region 1` to process every region for the chosen model month. A region argument is the exact **model label** from Step 3. For example, January `--region 5.1` selects internal index 6 and writes `R06/`.
 
+**December region 10 has two separate training areas.** Use the exact string `--region 10.0` for the outer area (`R10/`) or `--region 10.1` for the middle area (`R40/`). The old December label `10` is invalid. The two areas can share a national block ID. Each area uses only its own cells to compute fire labels, initial coverage and activity counts.
+
+To replace a run based on the former combined region, regenerate all 40 December regions together with the updated Step 3 definitions. This keeps both new areas in a single run for Steps 5 and 6.
+
+~~~sh
+python 04_target_preparation/prepare_targets.py --data-dir "/data/wildfire" --mode train --year 2026 --month December --output-dir "/data/targets"
+~~~
+
+Use the new completed directory printed by this command as `--targets-dir` for December in Step 5. An old `R10/` folder uses the combined population. Renaming it or copying its coverage mask would produce incorrect counts.
+
 **Prepare a full training year** with all 12 month-specific maps.
 
 ~~~sh
@@ -60,7 +70,7 @@ python 04_target_preparation/prepare_targets.py --data-dir "/data/wildfire" --mo
 | `--mode both` | Historical targets and evaluation targets in separate folders. Also calculates evaluation activity on the coverage established from history. |
 | `--output-dir` | Parent of a new timestamped run. Defaults to `outputs/targets/` and must be outside the input directory. |
 
-A full run can create many small files. For example, training all 12 models for 2025 writes 241 historical layers for each of 382 month–region combinations, or 92,062 monthly files, plus membership and summary files. Plan storage and file capacity accordingly. No GPU is needed.
+A full run can create many small files. For example, preparing all 12 months for 2025 writes 241 historical layers for each of 383 month–region combinations, or 92,303 monthly files, plus membership and summary files. Plan storage and file capacity accordingly. No GPU is needed.
 
 ## 3. Understand the dates and geography
 

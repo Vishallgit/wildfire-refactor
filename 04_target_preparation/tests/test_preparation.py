@@ -45,6 +45,48 @@ class Dates(unittest.TestCase):
                 self.assertEqual(error.exception.code, 2)
 
 
+class DecemberSplit(unittest.TestCase):
+    def test_shared_block_has_separate_labels_and_initial_coverage(self):
+        # One cell per region, with both parts of former region 10 in block zero.
+        owner = np.zeros((4, 12), np.uint8)
+        owner.flat[:40] = np.arange(1, 41)
+        owner.flat[[0, 1, 9, 39]] = [10, 40, 1, 2]
+        labels = [str(i) for i in range(1, 41)]
+        labels[9], labels[39] = "10.0", "10.1"
+        coords = coordinates(owner.shape)
+        geom = [a for _, a in regions(owner, coords[0], "test")]
+        info = dict(labels=labels, prefix="test", map_sha256="test",
+                    fragments=[1] * 40, cells=[1] * 40,
+                    area_km2=[a["effective_area_km2"].sum() for a in geom],
+                    slots_sha256=[array_hash(a["native_cell_ids"]) for a in geom],
+                    mask_sha256=[array_hash(a["member_mask"]) for a in geom])
+        with TemporaryDirectory() as tmp, patch.object(prep, "load_map", return_value=(owner, info)), \
+                patch.object(prep, "coordinates", return_value=coords):
+            root = Path(tmp)
+            with self.assertRaisesRegex(ValueError, "Unknown model label"):
+                prep.stores_for_month(12, root, "10")
+            dates = prep.schedule(12, 2026, "train")[0][:61]
+            for label, index in (("10.0", 10), ("10.1", 40)):
+                stores, record = prep.stores_for_month(12, root, label)
+                self.assertEqual(record["regions"], [dict(index=index, label=label, fragments=1)])
+                store, = stores
+                plane = np.zeros_like(owner, dtype=np.int8)
+                plane[0, 0] = 1  # Only the outer area burned.
+                for date in dates:
+                    if date == dates[-1]:
+                        plane[0, 1] = -1  # Only the middle area loses coverage.
+                    store.add(date, plane)
+                store.finish(dates)
+                folder = root / f"R{index:02d}"
+                with np.load(folder / "membership.npz") as saved:
+                    self.assertEqual(saved["region_label"].item(), label)
+                    self.assertEqual(saved["global_block_id"].tolist(), [0])
+                with np.load(folder / "HISTORICAL_TARGET_STORE/monthly/200412.npz") as saved:
+                    self.assertEqual(saved["strict_label"].tolist(), [1 if index == 10 else 0])
+                mask = np.load(folder / "ACTIVITY_DATA/S_initial_block_mask.npy")
+                self.assertEqual(mask.tolist(), [index == 10])
+
+
 class Workflow(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()

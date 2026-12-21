@@ -21,7 +21,8 @@ CATEGORIES = ["vegetation", "iwashashi", "pyroregion"]
 SUPPORTS = ["full_region", "S_initial"]
 
 
-def write_summaries(root, *, skip=(), duplicate=False, supports=SUPPORTS):
+def write_summaries(root, *, skip=(), duplicate=False, supports=SUPPORTS,
+                    month=1, labels=("5.1",)):
     (root / "manifest.json").write_text(json.dumps(dict(dates=DATES)), encoding="utf-8")
     folder = root / "activity"
     folder.mkdir(exist_ok=True)
@@ -32,26 +33,29 @@ def write_summaries(root, *, skip=(), duplicate=False, supports=SUPPORTS):
                          "circular_resultant_length"])
         for k, support in enumerate(supports):
             for field in STATIC:
-                writer.writerow([1, "5.1", "", support, field, -2, 3, 1, "OBSERVED", 90, 0.4])
+                for label in labels:
+                    writer.writerow([month, label, "", support, field, -2, 3, 1, "OBSERVED", 90, 0.4])
             for t, date in enumerate(DATES):
                 for j, field in enumerate(FIELDS):
                     if (date, j, k) == skip:
                         continue
                     # A calendar-month gap and a column with no observations in the fit.
                     missing = (j == 1 and date in (200104, 200204)) or (j == 2 and date < 200301)
-                    mean = 1000 * k + date % 100 + t // 12
-                    data = (None, None, 0, "UNAVAILABLE") if missing else (mean, 2, 1, "OBSERVED")
-                    row = [1, "5.1", date, support, field, *data, "", ""]
-                    writer.writerow(row)
-                    if duplicate and (t, j, k) == (0, 0, 0):
+                    for i, label in enumerate(labels):
+                        mean = 100 * i + 1000 * k + date % 100 + t // 12
+                        data = (None, None, 0, "UNAVAILABLE") if missing else (mean, 2, 1, "OBSERVED")
+                        row = [month, label, date, support, field, *data, "", ""]
                         writer.writerow(row)
+                        if duplicate and (t, j, k) == (0, 0, 0):
+                            writer.writerow(row)
     with (folder / "categories.jsonl").open("w", encoding="utf-8") as stream:
         for field in CATEGORIES:
             for support in supports:
-                record = dict(model_month=1, region_label="5.1", month=None, field=field,
-                              support=support, codes=[0, 2], counts=[1, 3], valid_native_count=4,
-                              area_km2=[0.5, 0.5])
-                stream.write(json.dumps(record) + "\n")
+                for label in labels:
+                    record = dict(model_month=month, region_label=label, month=None, field=field,
+                                  support=support, codes=[0, 2], counts=[1, 3], valid_native_count=4,
+                                  area_km2=[0.5, 0.5])
+                    stream.write(json.dumps(record) + "\n")
 
 
 class ActivityTests(unittest.TestCase):
@@ -65,6 +69,22 @@ class ActivityTests(unittest.TestCase):
     def index(self, **kwargs):
         write_summaries(self.root, **kwargs)
         return ActivityIndex(self.root, {(1, "5.1")}, FIELDS, STATIC, CATEGORIES)
+
+    def test_december_subregions_use_independent_fits(self):
+        labels = ("10.0", "10.1")
+        write_summaries(self.root, month=12, labels=labels)
+        with ActivityIndex(self.root, {(12, s) for s in labels}, FIELDS, STATIC, CATEGORIES) as activity:
+            for label, expected in (("10.0", 7), ("10.1", 107)):
+                folder = self.fit / label
+                folder.mkdir()
+                activity.fit(12, label, DATES[:24], folder)
+                with np.load(folder / "preprocessing.npz", allow_pickle=False) as fit:
+                    self.assertEqual(fit["absolute_mean"][0], expected)
+                    self.assertEqual(fit["absolute_mean"][66], 1000 + expected)
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                activity.transform(12, "10.1", DATES[-24:], self.fit / "10.0")
+            with self.assertRaisesRegex(ValueError, "Unknown activity region"):
+                activity.fit(12, "10", DATES[:24], self.fit)
 
     def test_frozen_means_population_scales_and_order(self):
         with self.index() as activity:

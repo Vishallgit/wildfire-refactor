@@ -105,6 +105,15 @@ class SupportValidation(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.load(**change)
 
+    def test_reject_combined_december_support_before_opening_membership(self):
+        dates = required_months(12, 2027, "train", "target")
+        self.model.update(model_month=12, history=dates, initial_support_months=dates[:61],
+                          evaluation=[202712], regions=[dict(self.region, index=10, label="10")])
+        self.write()
+        for index, label in [(10, "10.0"), (40, "10.1")]:
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, "Regenerate December"):
+                self.load(month=12, index=index, label=label, map_sha256="b" * 64)
+
     def test_membership_must_match_every_field(self):
         bad = dict(region_label="2", region_index=1, global_block_id=np.array([2, 1, 0]),
                    fragment_id=self.arrays["fragment_id"][::-1],

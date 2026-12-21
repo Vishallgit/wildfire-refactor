@@ -10,7 +10,8 @@ import numpy as np
 from netCDF4 import Dataset
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from definitions import GRID, MONTHS, expand_spans, load_map, select_months, verify_region
+from definitions import (GRID, MONTHS, array_hash, expand_spans, load_map, select_months,
+                         verify_december_model, verify_region)
 from geometry import coordinates, regions
 from prepare_spatial import write_grid
 
@@ -37,9 +38,9 @@ class DefinitionsTests(unittest.TestCase):
                 expand_spans(np.array(rows), (2, 4), 2)
 
     def test_twelve_final_maps(self):
-        counts = (39, 38, 35, 33, 29, 25, 26, 30, 28, 28, 32, 39)
+        counts = (39, 38, 35, 33, 29, 25, 26, 30, 28, 28, 32, 40)
         totals = (1760112, 1760078, 1759221, 1758893, 1757846, 1757096,
-                  1757613, 1757823, 1757037, 1757476, 1758394, 1742431)
+                  1757613, 1757823, 1757037, 1757476, 1758394, 1742688)
         lat, _ = coordinates()
         hashes = set()
         for i, count in enumerate(counts, 1):
@@ -54,6 +55,42 @@ class DefinitionsTests(unittest.TestCase):
                 if i == 1:
                     self.assertEqual(list(info["labels"][[5, 11, 30]]), ["5.1", "10.1", "30.1"])
         self.assertEqual(len(hashes), 12)
+
+    def test_december_production_split(self):
+        from hashlib import sha256
+        owner, info = load_map(12)
+        labels = [str(i) for i in range(1, 40)] + ["10.1"]
+        labels[9] = "10.0"
+        self.assertEqual(info["labels"].tolist(), labels)
+        verify_december_model(dict(month=12, map_sha256=str(info["map_sha256"]),
+                                   regions=[dict(index=i, label=labels[i-1]) for i in (10, 40)]))
+        # Recombining the two areas must recover every cell of the original map.
+        parent = owner.copy()
+        parent[parent == 40] = 10
+        self.assertEqual(sha256(parent).hexdigest(),
+                         "fe94ca52a4fe95f78417103fd2e8f9b5ea787ecde356b86b251e520cbff83dc5")
+        parts = {}
+        for i, a in regions(owner, coordinates()[0], str(info["prefix"])):
+            if i in (10, 40):
+                verify_region(i, a, info)
+                parts[i] = a
+        # Independent fingerprints from the production geometry and forecast records.
+        for i, n, cells, slots, names in [
+            (10, 21761, 339561, "6d6576cd4dafcc6fede758a5de3fd6bf1019049b2298b2fbf9b9114aaec51151",
+             "98444a7a0a883ceab32009797e06cd53529d5a743fa696c10fbd447a7435b981"),
+            (40, 20956, 330518, "e4daf58f06a103a4873a1d0c16b1655d215ede0f70a37dcedab6a38092583365",
+             "4bbc7fa9f86c44294faeae050442ba801f0547f01b45538877617957ed683411")
+        ]:
+            self.assertEqual(len(parts[i]["global_block_id"]), n)
+            self.assertEqual(int(parts[i]["member_mask"].sum()), cells)
+            self.assertEqual(array_hash(parts[i]["native_cell_ids"]), slots)
+            self.assertEqual(array_hash(parts[i]["fragment_id"]), names)
+        shared, a, b = np.intersect1d(parts[10]["global_block_id"], parts[40]["global_block_id"],
+                                     return_indices=True)
+        self.assertEqual(len(shared), 257)
+        self.assertFalse(np.any(parts[10]["member_mask"][a] & parts[40]["member_mask"][b]))
+        self.assertTrue(parts[10]["shared_global_block"][a].all())
+        self.assertTrue(parts[40]["shared_global_block"][b].all())
 
     def test_wrong_slot_or_mask_is_detected(self):
         owner, info = load_map(1)

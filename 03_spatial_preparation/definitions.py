@@ -9,7 +9,7 @@ import numpy as np
 
 MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august",
           "september", "october", "november", "december")
-REGION_COUNTS = (39, 38, 35, 33, 29, 25, 26, 30, 28, 28, 32, 39)
+REGION_COUNTS = (39, 38, 35, 33, 29, 25, 26, 30, 28, 28, 32, 40)
 GRID = (6800, 9000)
 DEFINITIONS = Path(__file__).resolve().parent / "regions"
 
@@ -28,6 +28,28 @@ def month_name(month):
     if not 1 <= month <= 12:
         raise ValueError("Month must be between 1 and 12")
     return f"{month:02d}_{MONTHS[month-1]}"
+
+
+def verify_december_model(model):
+    """Reject a stored December selection from the previous, combined region 10."""
+    if model["month"] != 12:
+        return
+    with np.load(DEFINITIONS / "12_december.npz", allow_pickle=False) as reference:
+        labels = reference["labels"].tolist()
+        checksum = str(reference["map_sha256"])
+    if (len(labels) != 40 or labels[9] != "10.0" or labels[39] != "10.1"
+            or model.get("map_sha256") != checksum):
+        raise ValueError("December map mismatch. Regenerate December using regions 10.0 and 10.1")
+    records = model.get("regions")
+    if not isinstance(records, list) or not records:
+        raise ValueError("Missing December region records")
+    seen = set()
+    for record in records:
+        index = record.get("index") if isinstance(record, dict) else None
+        if (type(index) is not int or not 1 <= index <= len(labels) or index in seen
+                or record.get("label") != labels[index - 1]):
+            raise ValueError("December region index and label must match the split map")
+        seen.add(index)
 
 
 def expand_spans(spans, shape, count):

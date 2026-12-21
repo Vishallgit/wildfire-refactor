@@ -13,7 +13,7 @@ for folder in ("02_data_validation", "03_spatial_preparation"):
     if str(ROOT / folder) not in sys.path:
         sys.path.insert(0, str(ROOT / folder))
 
-from definitions import month_name
+from definitions import month_name, verify_december_model
 from file_checks import fields
 from temporal_windows import windows
 
@@ -87,6 +87,7 @@ class SpatialFeatures:
             raise ValueError("Step 5 field order differs from the Step 2 register")
 
         model = _select(manifest.get("models"), "month", month)
+        verify_december_model(model)
         plans = model.get("windows")
         target = str(100 * target_year + month)
         if (not isinstance(plans, dict) or plans.get(target) != expected

@@ -14,6 +14,8 @@ import numpy as np
 STEP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(STEP))
 from spatial_features import SpatialFeatures, _spans
+from definitions import DEFINITIONS
+from temporal_windows import windows
 
 
 def january(year):
@@ -110,6 +112,43 @@ class SpatialFeatureTests(unittest.TestCase):
                 np.testing.assert_array_equal(partial[key], result[key][1:2])
         with self.assertRaises(ValueError):
             source.batch(0, 1)
+
+    def test_december_split_shares_block_storage_but_separates_cells(self):
+        dates = windows(12, 2027, "forecast")[202712]
+        self.manifest["dates"] = dates
+        with np.load(DEFINITIONS / "12_december.npz", allow_pickle=False) as archive:
+            current_map = str(archive["map_sha256"])
+        self.model.update(month=12, windows={"202712": dates}, map_sha256=current_map, regions=[])
+        folder = self.root / "layout" / "12_december"
+        folder.mkdir(parents=True)
+        for index, label, mask in [(10, "10.0", 1), (40, "10.1", 4)]:
+            self.layout = folder / f"R{index:02d}.npz"
+            self.write_layout(bits=(mask,) * 3)
+            self.model["regions"].append(dict(index=index, label=label, fragments=3,
+                                              layout_sha256=sha256(self.layout.read_bytes()).hexdigest()))
+        self.write_manifest()
+        self.write_fields()
+        with SpatialFeatures(self.root, 12, "10.0", 2027) as outer:
+            a = outer.batch(0, 3)
+        with SpatialFeatures(self.root, 12, "10.1", 2027) as middle:
+            b = middle.batch(0, 3)
+        np.testing.assert_array_equal(a["global_block_id"], b["global_block_id"])
+        self.assertFalse(np.any(a["member_mask"] & b["member_mask"]))
+        self.assertEqual(a["monthly"][0, 0, 0, 0], 0)
+        self.assertEqual(b["monthly"][0, 0, 2, 0], 2)
+        self.assertFalse(a["monthly_valid"][:, :, 2].any())
+        self.assertFalse(b["monthly_valid"][:, :, 0].any())
+        with self.assertRaises(ValueError):
+            SpatialFeatures(self.root, 12, "10", 2027)
+        # A stale map, a combined label or swapped labels must fail even with valid layout hashes.
+        for sha, labels in [("0" * 64, ("10.0", "10.1")), (current_map, ("10", "10.1")),
+                            (current_map, ("10.1", "10.0"))]:
+            self.model["map_sha256"] = sha
+            for row, label in zip(self.model["regions"], labels):
+                row["label"] = label
+            self.write_manifest()
+            with self.subTest(labels=labels, sha=sha), self.assertRaises(ValueError):
+                SpatialFeatures(self.root, 12, labels[0], 2027)
 
     def test_first_training_window_ignores_unrelated_dates(self):
         self.write_fields()

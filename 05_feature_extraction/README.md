@@ -62,6 +62,23 @@ python 05_feature_extraction/extract_features.py --year 2027 --month Jan --regio
 
 Use a forecast year of 2021 or later and a month name, abbreviation, number or `all`. Omit `--region` for all regions in the selected month. A label is meaningful only within one month. Keep `--output-dir` outside the source and Step 4 directories.
 
+### December region 10
+
+The December model uses two separate areas. Keep the labels as strings, including the trailing zero in `"10.0"`.
+
+| Area | Command option | Layout under `layout/12_december/` |
+| --- | --- | --- |
+| Outer | `--region 10.0` | `R10.npz` |
+| Middle | `--region 10.1` | `R40.npz` |
+
+For both areas in a single shared store, run December without a region filter. The following example prepares all 40 regions. Where a block straddles the two areas, each model reads only its own cells. Each area has its own activity summaries and fixed observation coverage.
+
+~~~sh
+python 05_feature_extraction/extract_features.py --year 2026 --month December --mode both --data-dir "/data/wildfire" --targets-dir "/data/targets/train_2026_RUN" --output-dir "/data/features"
+~~~
+
+If your December run used the former combined label `10`, regenerate December targets with the current [Step 4](../04_target_preparation/README.md), then repeat Step 5 and [fit Step 6](../06_feature_preprocessing/README.md) for December. Earlier December runs carry a different map signature. Renaming the old files cannot separate the two areas. The other eleven months keep their previous definitions.
+
 **Storage matters.** Choose `--month all` or `--mode both` when the necessary sources are available together. For all 12 forecasts in 2027, the overlapping windows need only 35 distinct predictor months, from November 2024 through September 2027. The shared national layout uses approximately 91.5 GB of values and validity masks before compression. A training run spanning many years is larger. These estimates exclude summaries, indexes and file overhead. Each invocation creates an independent run. Existing runs are never overwritten or automatically combined.
 
 ## 4. Inspect the outputs

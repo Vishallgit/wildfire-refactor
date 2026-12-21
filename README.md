@@ -9,6 +9,8 @@
 5. [Extract the 34 predictors](05_feature_extraction/README.md) into a shared store with regional activity summaries and 24-month spatial batches. Start with `--plan-only` to estimate storage.
 6. [Fit and apply seasonal normalisation](06_feature_preprocessing/README.md) for the regional activity and spatial models. Use the historical Step 5 windows to fit, then transform forecast or training batches with the saved statistics.
 
+**December now has 40 model regions.** Use `10.0` (outer) and `10.1` (middle) as separate labels. If you have outputs from the former combined December region `10`, follow the [December update instructions](03_spatial_preparation/README.md#december-region-10) before running the models. January through November are unchanged.
+
 The current input workflow uses 24 months of predictors per forecast. The earlier rebuild notes below describe a different prototype. Use the guides above for the current input and region requirements.
 
 ---

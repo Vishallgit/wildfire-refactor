@@ -11,7 +11,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "05_feature_extraction"))
 from spatial_features import SpatialFeatures, _select, _unique
-from definitions import month_name, select_months
+from definitions import month_name, select_months, verify_december_model
 from file_checks import fields
 from temporal_windows import source_dates, windows
 
@@ -106,6 +106,10 @@ class FeatureRun:
         result = []
         for month in months:
             model = _select(self.manifest["models"], "month", month)
+            # Activity-only fits read summaries and never open the spatial reader.
+            # Check selections here so older multi-month stores still serve January–November.
+            if month == 12:
+                verify_december_model(model)
             records = model["regions"]
             if not records:
                 raise ValueError("No regions in the selected month")

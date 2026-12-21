@@ -144,6 +144,9 @@ class SupportRun:
             raise ValueError(f"Step 4 run does not include model month {month!r}")
         model = self.models[month]
         if not isinstance(map_sha256, str) or model["map_sha256"] != map_sha256:
+            if month == 12:
+                raise ValueError("Step 4 December map SHA-256 differs from Step 3. Regenerate December "
+                                 "targets with separate regions 10.0 and 10.1")
             raise ValueError("Step 4 map SHA-256 differs from Step 3")
         if type(index) is not int or (month, index) not in self._regions:
             raise ValueError(f"Step 4 region index {index!r} is absent for month {month}")

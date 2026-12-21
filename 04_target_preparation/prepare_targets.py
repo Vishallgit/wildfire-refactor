@@ -120,7 +120,8 @@ def main(argv=None):
     parser.add_argument("--year", type=int, required=True, help="Forecast year, 2021 or later")
     parser.add_argument("--mode", choices=("train", "evaluate", "both"), default="train",
                         help="Historical training data, held-out observations, or separate stores for both")
-    parser.add_argument("--region", help="Optional exact model label for one month, for example 5.1")
+    parser.add_argument("--region", help="Exact Step 3 label for one month. For December region 10, "
+                                         "use 10.0 (outer) or 10.1 (middle). Omit for all regions.")
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/targets"))
     args = parser.parse_args(argv)
     if not 2021 <= args.year <= 9999:

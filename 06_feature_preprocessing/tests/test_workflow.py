@@ -137,6 +137,16 @@ class Preparation(unittest.TestCase):
         r, = run.select([1], "1", "spatial")
         self.assertNotIn("initial_sha256", r.identity)
 
+    def test_old_december_layout_rejected_even_for_activity_only(self):
+        run = FeatureRun(self.source)
+        run.manifest["models"].append(dict(month=12, map_sha256="0" * 64,
+                                           regions=[dict(index=10, label="10", fragments=42460)]))
+        january, = run.select([1], "1", "activity")
+        self.assertEqual(january.month, 1)
+        for workflow in ("activity", "spatial", "both"):
+            with self.subTest(workflow=workflow), self.assertRaises(ValueError):
+                run.select([12], None, workflow)
+
     def test_activity_fit_can_run_without_spatial_arrays(self):
         with redirect_stdout(io.StringIO()):
             result = app.fit(self.source, self.root / "fits", [1], workflow="activity")

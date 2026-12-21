@@ -115,4 +115,12 @@ def regions(owner, latitude, prefix):
     for index in range(1, count + 1):
         group, bit = divmod(index - 1, 64)
         blocks = np.flatnonzero(words[group] & np.uint64(1 << bit)).astype(np.int64, copy=False)
-        yield index, _fragments(index, blocks, labels, shared, areas, prefix)
+        arrays = _fragments(index, blocks, labels, shared, areas, prefix)
+        # Both December subregions retain R10 in their production fragment IDs.
+        # The distinct prefixes identify each side of a shared physical block.
+        if count == 40 and prefix.startswith("December_final_model:") and index in (10, 40):
+            part = "OUTER" if index == 10 else "MIDDLE"
+            stem = f"R10_SPLIT_{part}:R10:"
+            arrays["fragment_id"] = np.fromiter(
+                (f"{stem}{b}" for b in blocks), dtype=f"U{len(stem) + 7}", count=blocks.size)
+        yield index, arrays

@@ -50,7 +50,20 @@ python 06_feature_preprocessing/preprocess_features.py fit --features-dir "/data
 python 06_feature_preprocessing/preprocess_features.py fit --features-dir "/data/features/train_2027_RUN" --month all --output-dir "/data/preprocessing"
 ~~~
 
-For the 382 monthly regions in the supplied maps, the four seasonal layers together contain approximately **891 GB before compression per forecast year**. The estimate excludes the original Step 5 store, activity summaries, file overhead and any exported batches. Actual storage depends on compression. For a smaller run, choose one month or region. The program processes one regional predictor at a time. Both commands accept `--batch-size` in regional block fragments, with 1,024 as the default. Reduce this value to limit batch memory.
+For the 383 monthly regions in the supplied maps, the four seasonal layers together contain approximately **891 GB before compression per forecast year**. The estimate excludes the original Step 5 store, activity summaries, file overhead and any exported batches. Actual storage depends on compression. For a smaller run, choose one month or region. The program processes one regional predictor at a time. Both commands accept `--batch-size` in regional block fragments, with 1,024 as the default. Reduce this value to limit batch memory.
+
+### December regions 10.0 and 10.1
+
+December has 40 regions. The outer area `10.0` uses `12_december/R10/` and the middle area `10.1` uses `12_december/R40/`. Keep the decimal part in both CLI arguments and Python string labels. Each area has its own activity summaries, observation coverage, spatial statistics and category dictionaries.
+
+If your earlier run used the combined December region `10`, regenerate December with the current [Step 3 definitions](../03_spatial_preparation/README.md), [Step 4 coverage](../04_target_preparation/README.md) and [Step 5 features](../05_feature_extraction/README.md). Then refit December. The old December map and its fitted statistics are incompatible with the split. January through November can still use their existing runs.
+
+For a Step 5 store containing all 40 December regions, one command produces independent fits for each. To fit or transform just one, append `--region 10.0` or `--region 10.1` to the respective command.
+
+~~~sh
+python 06_feature_preprocessing/preprocess_features.py fit --features-dir "/data/features/both_2026_DEC" --month December --output-dir "/data/preprocessing"
+python 06_feature_preprocessing/preprocess_features.py transform --features-dir "/data/features/both_2026_DEC" --fit-dir "/data/preprocessing/fit_2026_DEC" --month December --region 10.1 --output-dir "/data/preprocessing"
+~~~
 
 ## 3. Transform a forecast or a training example
 
