@@ -1,0 +1,48 @@
+{
+  "month": 12,
+  "id": "december_australia_block_filter_v1",
+  "selected_configuration": "coverage_forecast",
+  "cohort_filter": {
+    "risk": "rate",
+    "support": "continuity10",
+    "removed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      15,
+      45,
+      46,
+      47,
+      50,
+      51,
+      55
+    ]
+  },
+  "residual_filters": [
+    {
+      "branch": "model",
+      "risk": "raw",
+      "removed_permille": 26
+    },
+    {
+      "branch": "model",
+      "risk": "activity_mass",
+      "removed_permille": 20
+    }
+  ],
+  "geographic_thinning": {
+    "starting_group": "mip2025",
+    "score": "mass",
+    "eligible_branches": "all",
+    "allowed_newly_uncovered_grid_locations_per_removal": 6,
+    "geographic_radius_m": 5000,
+    "removal_threshold_strictly_below": 0.3243981276806994
+  }
+}

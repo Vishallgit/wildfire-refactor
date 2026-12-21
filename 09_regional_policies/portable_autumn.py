@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from portable.autumn.common import ROOT, need
+from portable.autumn.region3_v2 import CAPS as OCTOBER_R03_CAPS
 from selection import block_ids, read
 
 
@@ -20,11 +21,13 @@ def plans(month):
     return rows
 
 
-def yearly(month, label, year):
+def yearly(month, label, year, *, october_v2=False):
     r = int(label)
     rows = plans(month)
     if str(r) != label or not 1 <= r <= len(rows) or year not in range(2021, 2026):
         raise ValueError("Unknown historical year or region")
+    if month == 10 and r == 3 and october_v2:
+        return dict(cap_percent=OCTOBER_R03_CAPS[year])
     return dict(cap_percent=rows[r - 1]["caps"][str(year)])
 
 
@@ -43,7 +46,8 @@ def _caps(month, year, docs, settings):
     if month in (10, 11) and settings.get("as_of_reviewed") is not True:
         raise ValueError("Review source vintages for the issue date")
     if month == 10 and (
-        settings.get("authorize_region28") is not True or settings.get("auxiliary_model_key") != 2025
+        settings.get("authorize_region28") is not True
+        or settings.get("auxiliary_model_key") != 2025
     ):
         raise ValueError("October needs authorization for region 28 and the 2025 auxiliary models")
     if month == 11 and settings.get("apply_historical_rules") is not True:
@@ -63,12 +67,12 @@ def _caps(month, year, docs, settings):
     return caps
 
 
-def archived(month, year, rankings, release):
+def archived(month, year, rankings, release, *, october_v2=False, october_matrices=None):
     """Optional parity check from archived forecast features. Never read alert lists."""
     if year not in range(2021, 2026):
         raise ValueError("Archived predictors are available only for 2021 to 2025")
     context = {r: {"ranking": a} for r, a in rankings.items()}
-    return _select(month, year, context, {}, Path(release))
+    return _select(month, year, context, {}, Path(release), october_v2, october_matrices)
 
 
 def _matrix(month, year, r, a, release):
@@ -104,12 +108,12 @@ def _matrix(month, year, r, a, release):
     return d
 
 
-def select(month, year, context, settings):
+def select(month, year, context, settings, *, october_v2=False, october_matrices=None):
     """Use current forecasts in the approved regional order, retaining ranked IDs."""
-    return _select(month, year, context, settings, None)
+    return _select(month, year, context, settings, None, october_v2, october_matrices)
 
 
-def _select(month, year, context, settings, release):
+def _select(month, year, context, settings, release, october_v2=False, october_matrices=None):
     if not __debug__:
         raise ValueError("Run with Python assertions enabled")
     rows = plans(month)
@@ -128,9 +132,15 @@ def _select(month, year, context, settings, release):
         )
 
     chosen, nearby_features = {}, {}
+    # For the retrospective R03 substitution, keep V1 neighbours downstream.
+    # A prospective issue instead propagates each new decision in region order.
+    history = month == 10 and october_v2 and year in OCTOBER_R03_CAPS
+    prior = {}
     for row in rows:
         r = row["region"]
         pct = caps.get(str(r), row["caps"][str(min(year, 2025))])
+        if history and r == 3:
+            pct = OCTOBER_R03_CAPS[year]
         if Decimal(str(pct)) * 100 % 1:
             raise ValueError("Supply an annual percentage with at most two decimal places")
         master = None if release else Path(context[r]["master"])
@@ -146,7 +156,11 @@ def _select(month, year, context, settings, release):
             )
         else:
             other = np.concatenate(
-                [chosen[i] if i < r else b.original for i, b in rankings.items() if i != r]
+                [
+                    prior.get(i, chosen[i]) if i < r else b.original
+                    for i, b in rankings.items()
+                    if i != r
+                ]
             )
             if month == 9:
                 from portable.autumn.september import choose
@@ -157,7 +171,18 @@ def _select(month, year, context, settings, release):
             else:
                 from portable.autumn.october import choose
 
-                selected = choose(row, year, a, master, pct, np.unique(other), matrix=matrix)
+                selected = choose(
+                    row,
+                    year,
+                    a,
+                    master,
+                    pct,
+                    np.unique(other),
+                    matrix=matrix,
+                    october_v2=october_v2,
+                    october_matrices=october_matrices,
+                    historical_context=prior if history else None,
+                )
         selected = block_ids(selected)
         need(np.isin(selected, a.candidates).all(), f"Out-of-pool decision for region {r}")
         chosen[r] = selected

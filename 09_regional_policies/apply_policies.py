@@ -268,12 +268,16 @@ def run_month(args, month, runs, options, work):
 
                 extra = prepare(args.data_dir, temp, month, year)
             values = {r.index: get(r) for r in scope}
+            revised = month == 10 and args.october_version == "v2"
+            matrices = {} if revised and year <= 2025 and args.region is None else None
+            revision = dict(october_v2=revised, october_matrices=matrices)
             if archive and not args.features_dir:
                 branches = portable_autumn.archived(
                     month,
                     year,
                     {i: v.ranking for i, v in values.items()},
                     production(args.model_outputs, month),
+                    **revision,
                 )
             else:
                 context = {}
@@ -283,7 +287,17 @@ def run_month(args, month, runs, options, work):
                     context[r.index] = dict(
                         ranking=value.ranking, master=master_for(r, value, temp, extra)
                     )
-                branches = portable_autumn.select(month, year, context, settings)
+                branches = portable_autumn.select(
+                    month, year, context, settings, **revision
+                )
+            if matrices is not None:
+                for index in (3, 4):
+                    columns = matrices[index]
+                    if set(columns) != {"ids", "X", "names"} or any(
+                        np.asarray(a).dtype.hasobject for a in columns.values()
+                    ):
+                        raise ValueError("Invalid October correction inputs")
+                    np.savez_compressed(work / f"october_R{index:02}.npz", **columns)
     for r in selected:
         print(f"{r.folder}  region {r.label}", flush=True)
         value = values[r.index] if joint else get(r)
@@ -298,7 +312,11 @@ def run_month(args, month, runs, options, work):
             method = "compiled_december"
         else:
             pair, method = regional(r, value)
-        refs = reference_hashes(month, year) if args.compare else None
+        refs = (
+            reference_hashes(month, year, october_v2=args.october_version == "v2")
+            if args.compare
+            else None
+        )
         results[r.folder.as_posix()] = export(
             work / r.folder, r, year, value, pair, method, refs, settings
         )
@@ -321,6 +339,10 @@ def execute(args):
         setattr(args, key, _resolve(getattr(args, key)))
     if not __debug__:
         raise ValueError("Run with Python assertions enabled")
+    if args.october_version == "v1" and (
+        10 not in args.months or (args.year is not None and args.year > 2025)
+    ):
+        raise ValueError("October V1 is available for historical replay only")
     if args.region is not None and len(args.months) != 1:
         raise ValueError("Choose one month when using --region")
     if args.compare and (args.candidates_only or args.check_assets):
@@ -408,6 +430,10 @@ def execute(args):
             format="wildfire-regional-v1",
             stage=kind,
             year=args.year,
+            october_version=args.october_version if 10 in args.months else None,
+            october_inputs={
+                p.name: digest(p) for p in sorted(work.glob("october_R*.npz"))
+            },
             package_sha256=digest(STEP / "policies/package.json"),
             regions=results,
             reference_comparison=args.compare,
@@ -426,6 +452,12 @@ def main(argv=None):
         "--year", type=int, help="Target year, omitted only for --check-assets"
     )
     p.add_argument("--region", help="Exact external label. Omit for the full month.")
+    p.add_argument(
+        "--october-version",
+        choices=("v1", "v2"),
+        default="v2",
+        help="Use the revised production Region 3, or v1 for older October replays",
+    )
     for name, help_text in (
         ("model-outputs", "Optional data root for --archive only"),
         ("activity-dir", "Step 7 forecast or combined run"),

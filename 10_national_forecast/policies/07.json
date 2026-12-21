@@ -1,0 +1,59 @@
+{
+  "month": 7,
+  "features": [
+    "log_model_intensity",
+    "log_activity_rate",
+    "raw_logit",
+    "april_dryness",
+    "slope",
+    "policy_neighbours",
+    "union_neighbours",
+    "agreement"
+  ],
+  "split": "tile5",
+  "original_only": {
+    "budget_reference": "own",
+    "keep_bp": 548,
+    "ranking": "intensity_density",
+    "weights": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1
+    ]
+  },
+  "policy_a": {
+    "budget_reference": "own",
+    "keep_bp": 7941,
+    "ranking": "terrain_context",
+    "weights": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      2,
+      -1,
+      1
+    ]
+  },
+  "policy_b": {
+    "budget_reference": "union",
+    "keep_bp": 3386,
+    "ranking": "activity_context",
+    "weights": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      3,
+      -1,
+      1
+    ]
+  }
+}

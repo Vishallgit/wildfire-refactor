@@ -1,0 +1,65 @@
+# Step 10 · Comparison with released forecasts
+
+The comparison covers 63 distinct monthly issues. These are the 60 months of 2021–2025, December 2026, January 2027 and February 2027. Each issue counts once. October uses the revised union and final historical V6 block selection. Earlier October versions are checked separately.
+
+| Stage | Exact set matches | Partially verified |
+| --- | ---: | ---: |
+| 10A · National union | 63 | 0 |
+| 10B · National filter | 53 | 10 |
+
+An exact match means the same global block IDs. The checks exclude the subsequent land mask and representative cell optimisation. They measure agreement with the released implementation. A forecast accuracy evaluation would require observed fires.
+
+## What the checks used
+
+- **Step 10A.** The merger reconstructed the national lists from saved regional branches or from each block’s original and policy source memberships. Reconstructing branches from provenance checks deduplication and membership handling. It does not independently regenerate the upstream forecasts. The December check used all 240 frozen regional decisions across six issues.
+- **February, March, May, August and September 2021–2025.** The new code recalculated national inputs from the frozen regional score arrays, activity estimates and alert memberships. Every filtered block ID matched in all 25 issues.
+- **April, June and November 2021–2025.** The saved eight-column national ranking matrices supplied the original weather and slope ranks. The national selection matched all 15 releases. Recalculating the non-weather columns from the surviving model forecasts also agreed.
+- **October 2021–2025.** Step 9's revised Region 3 outputs and the original neighbour context matched the saved orders for all five years. The V2 national selector matched the five frozen input panels. The 11 applicable historical adjustment stages reproduced the archived IDs, including all five final V6 outputs. We also checked V1 separately. The [October guide](october/README.md) lists the intermediate counts.
+- **December 2021–2026.** The filter used regional score arrays and alert lists and matched all six issues through grouping, reductions and geographic thinning. A clean checkout also ran the Step 9 and Step 10 commands together on the archived December 2026 inputs. See [December results](december/README.md).
+- **January 2027.** The saved national scoring matrix reproduced all 10,181 filtered IDs. The 18,632 input IDs were also matched to the regional source memberships.
+- **February 2027.** The initial branch folder had 37 regions. The approved Region 30 top-90 exception completed the 38th. The resulting union matched all 7,365 IDs and the original provenance. A separate filter replay from final memberships and model forecasts matched all 2,666 national alerts. This comparison does not establish that all 38 policies can be regenerated from the deleted raw inputs.
+
+## Integrated checks
+
+The packaged Step 9 and Step 10 commands also ran together for all five historical Octobers. Step 9 used the original regional forecast inputs and the portable rules, including Region 3 V2. Step 10 used the resulting 28 regional outputs, the saved V2 ranking matrix and the Region 3 and 4 predictors from Step 9. Every run matched the regional references, union, V2 and V6 IDs. The ranking matrix replaces the missing Step 5 weather and terrain inputs for this test.
+
+In the clean local export, 70 tests passed across Steps 9 and 10. Two optional archive tests were skipped locally. The archived December 2026 comparison ran separately on the original forecast data.
+
+## Remaining gaps
+
+**January 2021–2025.** Both policy groups matched exactly in all five years. Rebuilding the original-only ranking needs the missing October rainfall ranks for those issues. No complete historical national scoring matrix was found.
+
+**July 2021–2025.** The original-only and B groups matched exactly for the revised production union in all five years. Group A needs the April dryness and slope ranks for that same union. The earlier release used a different Region 2 selection, so its ranks are unsuitable. Its separate five-case replay succeeded but does not count toward the revised results.
+
+For these ten issues the published totals below serve as reference values. A full run with the matching forecasts and Step 5 inputs can use `--compare` to test the missing cases. No unverified case is counted as a complete match.
+
+## Reference block counts
+
+The left number is the size of the unique national union. The right number is the number of alerts after national filtering, before land and water correction.
+
+| Month | 2021 | 2022 | 2023 | 2024 | 2025 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| January | 12,339 → 4,318 | 13,145 → 6,463 | 14,999 → 7,283 | 25,111 → 12,322 | 19,666 → 11,261 |
+| February | 7,715 → 2,407 | 10,143 → 3,465 | 10,000 → 3,408 | 9,819 → 3,065 | 7,046 → 2,423 |
+| March | 13,396 → 4,972 | 25,962 → 11,920 | 25,315 → 9,332 | 21,651 → 7,831 | 19,192 → 7,609 |
+| April | 17,110 → 12,161 | 31,312 → 22,881 | 40,812 → 28,612 | 35,829 → 26,149 | 27,050 → 19,845 |
+| May | 33,330 → 24,593 | 41,528 → 30,953 | 42,157 → 32,015 | 35,134 → 25,764 | 31,613 → 23,538 |
+| June | 25,812 → 14,759 | 23,121 → 13,968 | 30,561 → 17,790 | 26,696 → 15,226 | 24,487 → 15,005 |
+| July | 20,449 → 9,276 | 18,091 → 8,016 | 21,036 → 9,676 | 27,220 → 12,251 | 19,407 → 9,166 |
+| August | 18,225 → 11,535 | 24,735 → 15,107 | 38,520 → 18,928 | 27,348 → 16,450 | 23,396 → 13,675 |
+| September | 23,290 → 4,184 | 18,062 → 2,764 | 47,629 → 14,606 | 47,649 → 4,809 | 17,223 → 4,084 |
+| October | 37,476 → 23,852 | 39,159 → 22,403 | 111,606 → 82,700 | 73,417 → 38,602 | 73,241 → 55,768 |
+| November | 42,976 → 20,132 | 42,463 → 15,781 | 56,483 → 33,323 | 56,947 → 24,745 | 53,161 → 21,255 |
+| December | 26,916 → 18,245 | 26,413 → 14,466 | 39,469 → 24,411 | 44,886 → 23,960 | 33,226 → 19,578 |
+
+| Later issue | Union | Filtered |
+| --- | ---: | ---: |
+| December 2026 | 30,547 | 17,161 |
+| January 2027 | 18,632 | 10,181 |
+| February 2027 | 7,365 | 2,666 |
+
+## Repeating the checks
+
+Follow the [run guide](README.md) and add `--compare`. The two values in each [reference record](policies/reference.json) are SHA-256 digests of the union and filtered IDs, respectively. IDs are sorted, unique, signed 64-bit integers in little-endian order. October keys also identify V1, V2 or V6. The selector never reads the reference list to decide which blocks to keep.
+
+The local tests cover all 383 regional handoffs, monthly ranking groups, map and year mismatches, missing regions, tampering, empty groups, spatial ties, October version routing and December coverage. A separate comparison with the original ranking routines on 180 synthetic inputs matched after preserving the monthly floating-point summation order. Synthetic tests do not substitute for the missing historical inputs.

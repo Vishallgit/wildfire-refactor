@@ -40,6 +40,10 @@ Use the external region label exactly as it appears in the table's files. Decemb
 
 ## 3. Point to your own forecasts
 
+**October handoff to [Step 10](../10_national_forecast/README.md).** The default Region 3 V2 rule uses the revised moisture and heat score and the saved 20%, 15%, 100%, 15% and 100% limits for 2021–2025. The other 27 historical selections retain their earlier neighbourhood context. Later forecasts use the current decisions in regional order. For a complete historical October, Step 9 saves the numeric predictors for Regions 3 and 4 in `october_R03.npz` and `october_R04.npz`, with checksums in the manifest. Keep these files locally for Step 10’s historical adjustments. For an original historical comparison, pass `--october-version v1` at both steps. See the [version guide](../10_national_forecast/october/README.md).
+
+**February 2027 only.** The approved Region 1 issue accepted all 58 survivors from its 332 candidates after the original removal guard ran with its target of 57. Region 30 retained the top 90 of 503 candidates by score, breaking ties by smaller block ID. Other years retain their existing rules.
+
 Replace these paths with the completed run directories containing the corresponding manifests. The example uses 2025, which has recorded settings in every month.
 
 ~~~sh
@@ -120,7 +124,7 @@ The command prints a new directory under `--output-dir`. Only use a run with `st
 
 CSV coordinates are full 4 × 4 block centres. A block spanning two regional boundaries may occur in both regions. Preserve those records for national consolidation. A candidates-only run omits the final two lists.
 
-**Compare a known forecast.** Add `--compare` to a full selection for January–November 2021–2025 or December 2026. The runner computes the original and final policy selections first, then checks both sets of IDs against the [saved reference hashes](policies/reference.json). A mismatch stops the run. Use the matching input vintage and model scores. A new training run or revised data may give different results.
+**Compare a known forecast.** Add `--compare` to a full selection for January–November 2021–2025, December 2026 or February 2027. The runner computes the original and final policy selections first, then checks both sets of IDs against the [saved reference hashes](policies/reference.json) or the [original October Region 3 record](policies/october_v1.json). A mismatch stops the run. Use the matching input vintage and model scores. A new training run or revised data may give different results.
 
 **Optional archive replay.** Users with a local copy of the original pre-outcome data can replay a saved issue without rebuilding Steps 4–8. This separate input reader recognises the [original folder layout](policies/archive_layout.json). The code and fitted filters still come from this checkout. Some historical predictors were deleted, so availability differs by region.
 
@@ -135,3 +139,5 @@ Run the local tests from the repository root.
 python -m unittest discover -s 09_regional_policies/tests -v
 (cd 09_regional_policies && python -m unittest portable.early.test_early portable.spring.test_spring)
 ~~~
+
+Next, use the completed run directory with [Steps 10A and 10B](../10_national_forecast/README.md).

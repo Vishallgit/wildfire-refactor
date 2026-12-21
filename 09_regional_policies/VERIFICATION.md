@@ -1,5 +1,11 @@
 # Prediction comparison record
 
+## Update for the national handoff
+
+The historical comparison below describes the original regional release. The revised October Region 3 V2 matched the released ordered IDs for 2021–2025. The V1 neighbourhood context used by the remaining regions also matched. The other 27 regions keep their historical decisions. The February 2027 exception records and all 38 pairs of regional reference hashes are now included. Its national merge was checked from the 37 existing branch files and the approved Region 30 selection. Full regional regeneration for February 2027 remains unverified. See the [national comparison record](../10_national_forecast/VERIFICATION.md).
+
+## Original regional release
+
 The standalone implementation reproduced **1,260 final policy block sets** across **307 distinct month–region combinations**. All 1,755 original 1× model block sets matched. The other 495 final selections lack the historical predictors needed for an independent comparison. They remain unverified.
 
 Each comparison concerns the exact block IDs for one region and one forecast year. Counts alone do not qualify. The package has 1,955 historical settings entries, including the December 2021–2025 rules. The retained December comparison covers 2026 only.

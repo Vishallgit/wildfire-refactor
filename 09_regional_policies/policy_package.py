@@ -35,7 +35,10 @@ def resolved(month, label, year):
             import portable_winter as engine
         else:
             import portable_autumn as engine
-        result = engine.yearly(month, label, year)
+        if month == 10 and label == "3":
+            result = engine.yearly(month, label, year, october_v2=True)
+        else:
+            result = engine.yearly(month, label, year)
         if month in (4, 5):
             name = "april" if month == 4 else "may"
             result.update(rule_file=f"portable/spring/{name}.json", rule_key=label)
@@ -45,6 +48,8 @@ def resolved(month, label, year):
             result.update(
                 rule_file=f"portable/autumn/month_{month:02}.json", rule_key=label
             )
+            if month == 10 and label == "3":
+                result.update(rule_file="portable/autumn/region3_v2.py", version="v2")
     if result.get("multiplier") is None:
         result.pop("multiplier", None)
     if "multiplier" in result and result["multiplier"] != base.get("multiplier"):

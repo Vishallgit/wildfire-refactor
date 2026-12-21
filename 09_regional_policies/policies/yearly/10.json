@@ -67,32 +67,37 @@
     "2021": {
       "multiplier": 3,
       "cap_percent": 20,
-      "rule_file": "portable/autumn/month_10.json",
-      "rule_key": "3"
+      "rule_file": "portable/autumn/region3_v2.py",
+      "rule_key": "3",
+      "version": "v2"
     },
     "2022": {
       "multiplier": 3,
       "cap_percent": 15,
-      "rule_file": "portable/autumn/month_10.json",
-      "rule_key": "3"
+      "rule_file": "portable/autumn/region3_v2.py",
+      "rule_key": "3",
+      "version": "v2"
     },
     "2023": {
       "multiplier": 3,
-      "cap_percent": 98,
-      "rule_file": "portable/autumn/month_10.json",
-      "rule_key": "3"
+      "cap_percent": 100,
+      "rule_file": "portable/autumn/region3_v2.py",
+      "rule_key": "3",
+      "version": "v2"
     },
     "2024": {
       "multiplier": 3,
       "cap_percent": 15,
-      "rule_file": "portable/autumn/month_10.json",
-      "rule_key": "3"
+      "rule_file": "portable/autumn/region3_v2.py",
+      "rule_key": "3",
+      "version": "v2"
     },
     "2025": {
       "multiplier": 3,
-      "cap_percent": 98,
-      "rule_file": "portable/autumn/month_10.json",
-      "rule_key": "3"
+      "cap_percent": 100,
+      "rule_file": "portable/autumn/region3_v2.py",
+      "rule_key": "3",
+      "version": "v2"
     }
   },
   "4": {

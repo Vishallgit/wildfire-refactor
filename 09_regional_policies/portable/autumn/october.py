@@ -23,16 +23,28 @@ def sparse_graph(ids, pool):
     )
 
 
-def choose(doc, year, ranking, master, pct, other, *, matrix=None):
+def choose(
+    doc,
+    year,
+    ranking,
+    master,
+    pct,
+    other,
+    *,
+    matrix=None,
+    october_v2=False,
+    october_matrices=None,
+    historical_context=None,
+):
     r, rule = doc["region"], doc["rule"]
     ids, score = ranking.ids, ranking.logits
     n = len(ranking.candidates)
     p = ranking.order[:n]
     k = n if n < 50 else n * pct // 100
-    if n < 50 or k == n:
-        return ids[p]
-    if not k:
-        return ids[:0]
+    capture = r in (3, 4) and october_matrices is not None
+    baseline = r == 3 and october_v2 and historical_context is not None and n >= 50
+    if not capture and not baseline and k in (0, n):
+        return ids[p[:k]]
     if r == 5:
         g = None
     elif r in (6, 18) or r >= 21:
@@ -42,6 +54,14 @@ def choose(doc, year, ranking, master, pct, other, *, matrix=None):
     d = features.october(r, year, ranking, master, g) if matrix is None else dict(matrix)
     np.testing.assert_array_equal(d["pool"], p)
     np.testing.assert_array_equal(d["ids"], ids)
+    if capture:
+        october_matrices[r] = dict(
+            ids=np.asarray(ids, dtype=np.int64),
+            names=np.asarray(d["names"], dtype=str),
+            X=np.asarray(d["X"], dtype=np.float32),
+        )
+    if not baseline and k in (0, n):
+        return ids[p[:k]]
     dist = ref.nearest_within_15km(ids, other)
     d.update(
         y=min(year, 2025),
@@ -60,7 +80,9 @@ def choose(doc, year, ranking, master, pct, other, *, matrix=None):
         rr = np.repeat(np.arange(len(ids)), np.diff(g.indptr))
         cc = g.indices
         weights = (score[cc] < score[rr]) + 0.5 * (score[cc] == score[rr])
-        local = np.bincount(rr, weights=weights, minlength=len(ids)) / np.maximum(1, np.diff(g.indptr))
+        local = np.bincount(rr, weights=weights, minlength=len(ids)) / np.maximum(
+            1, np.diff(g.indptr)
+        )
         d.update(
             local_rank10=local,
             names=d["names"] + ["local_rank10"],
@@ -85,6 +107,10 @@ def choose(doc, year, ranking, master, pct, other, *, matrix=None):
         result = oct_filters.region6(ids, score, p, d["fixed"], d["g"], recipe)
         need(len(result) <= k, "October region 6 requires review")
         return result
+    elif r == 3 and october_v2:
+        from . import region3_v2
+
+        ix = region3_v2.apply(d, recipe, doc["caps"][str(min(year, 2025))], historical_context)
     elif r in (3, 4, 7):
         from . import oct_blend
 

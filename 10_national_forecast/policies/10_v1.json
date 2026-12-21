@@ -1,0 +1,43 @@
+{
+  "month": 10,
+  "features": [
+    "log_model_intensity",
+    "log_activity_rate",
+    "raw_logit",
+    "july_dryness",
+    "slope",
+    "policy_neighbours",
+    "union_neighbours",
+    "agreement"
+  ],
+  "original_only": {
+    "budget_reference": "own",
+    "keep_bp": 2205,
+    "ranking": "weighted_percentiles",
+    "weights": [
+      -4,
+      14,
+      1,
+      -8,
+      -1,
+      12,
+      -4,
+      4
+    ]
+  },
+  "policy": {
+    "budget_reference": "union",
+    "keep_bp": 7099,
+    "ranking": "weighted_percentiles",
+    "weights": [
+      11,
+      20,
+      -8,
+      -8,
+      -1,
+      12,
+      -5,
+      0
+    ]
+  }
+}

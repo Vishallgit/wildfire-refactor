@@ -1,0 +1,56 @@
+{
+  "settings": {
+    "2021": {
+      "multiplier": 3,
+      "cap_percent": 20,
+      "rule_file": "portable/autumn/month_10.json",
+      "rule_key": "3"
+    },
+    "2022": {
+      "multiplier": 3,
+      "cap_percent": 15,
+      "rule_file": "portable/autumn/month_10.json",
+      "rule_key": "3"
+    },
+    "2023": {
+      "multiplier": 3,
+      "cap_percent": 98,
+      "rule_file": "portable/autumn/month_10.json",
+      "rule_key": "3"
+    },
+    "2024": {
+      "multiplier": 3,
+      "cap_percent": 15,
+      "rule_file": "portable/autumn/month_10.json",
+      "rule_key": "3"
+    },
+    "2025": {
+      "multiplier": 3,
+      "cap_percent": 98,
+      "rule_file": "portable/autumn/month_10.json",
+      "rule_key": "3"
+    }
+  },
+  "references": {
+    "2021": [
+      "1cabf3f0526d4df0ef0e5561a82fa889a5e356751d6a84cacf2dfd4c0c339a05",
+      "d56864aa159bf9ab60a416a194931a854bd66bb78617a0835b7c0f65a4373dab"
+    ],
+    "2022": [
+      "4487fc4d45ee5760fb3fd0f2080f1c856f6837a9b7e0b679c89f541d035fbe06",
+      "7bff84ad8c6ffd39cba634797bbff283940cfeb24af5be6bef794b75c6313e2c"
+    ],
+    "2023": [
+      "048921a83558fb35b4e6407b5e1964167f7bc3b6e4b80bf6902bdd8916321416",
+      "9cf00ee389f5cd7801ceb3fed57cc88eeea5df0b73a6daf8ea585b8ca9c13c5b"
+    ],
+    "2024": [
+      "9191ea6848301d3255a89b30576405415b5812134c616fc8bea7d1e15cb594d1",
+      "8563e8ea3a1c247fa62952c91370324a34c8d657f8cb5df1d759ddaf0ebb4d01"
+    ],
+    "2025": [
+      "4c7a7bf380e624ef54f07ea71e6dc9bad06fad26747cce82d6f2187325333cfb",
+      "e63c764008ec208ff5632c26d9a2e92f97c1cbdd68741c9b7b5a77a5273c2252"
+    ]
+  }
+}

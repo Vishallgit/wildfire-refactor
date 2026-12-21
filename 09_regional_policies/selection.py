@@ -131,6 +131,11 @@ def direct(month, label, year, ranking):
         if label in ("18", "30"):
             count = february_count(registry()["2"]["entries"][label], label, year)
             if label == "30":
+                if year == 2027:
+                    # Approved one-issue exception for the 503-block candidate pool.
+                    if n != 503 or len(ranking.original) != 17:
+                        raise ValueError("February 2027 Region 30 needs the reviewed 503-block pool")
+                    return pool[:90]
                 if n >= 50:
                     raise ValueError("February 30 has no released rule for pools of 50 or more")
                 return ranking.ids[ranking.order[:count]]

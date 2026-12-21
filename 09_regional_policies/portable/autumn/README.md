@@ -11,6 +11,8 @@ These 88 regional policies run on local Step 9 inputs. Follow the [Step 9 guide]
 
 ## Annual decisions
 
+The Step 9 command uses [October Region 3 V2](region3_v2.py) by default. The base `month_10.json` includes the V1 record needed to reproduce the neighbourhood context for later regions in 2021–2025. When calling the Python interface directly, pass `october_v2=True` for revised October results. See [October versions](../../../10_national_forecast/october/README.md) for the national-stage adjustments.
+
 For 2021–2025, pass an empty monthly settings object. To issue a later forecast copy the relevant `approval_MM.json`, set its year, and supply all reviewed fields in the month's settings. Empty fields have no default. The templates contain 9, 12 and 15 regional decisions respectively. October requires explicit approval for region 28. November requires confirmation that the historical rules remain appropriate.
 
 The released small-pool rules differ by region. November region 4 applies its sequence even below 50 candidates. September regions 17 and 25 and November region 25 have no approved removal policy for pools of 50 or more. If a frozen rule cannot satisfy its required cap, selection stops for review.

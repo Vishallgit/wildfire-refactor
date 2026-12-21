@@ -1,0 +1,59 @@
+{
+  "month": 3,
+  "features": [
+    "log_model_intensity",
+    "log_activity_rate",
+    "raw_logit",
+    "december_dryness",
+    "slope",
+    "policy_neighbours",
+    "union_neighbours",
+    "agreement"
+  ],
+  "split": "tile5",
+  "original_only": {
+    "budget_reference": "policy",
+    "keep_bp": 0,
+    "ranking": "sparse_cover",
+    "weights": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      1
+    ]
+  },
+  "policy_a": {
+    "budget_reference": "union",
+    "keep_bp": 939,
+    "ranking": "activity",
+    "weights": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "policy_b": {
+    "budget_reference": "own",
+    "keep_bp": 8073,
+    "ranking": "agreement_density",
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2
+    ]
+  }
+}
