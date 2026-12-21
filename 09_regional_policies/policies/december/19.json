@@ -1,0 +1,12 @@
+{
+  "label": "19",
+  "geographic_blocks": 26962,
+  "budget": {"activity_floor": null, "kind": "ACTIVITY", "multiplier": 10},
+  "terminal_score_cap": null,
+  "required_features": [
+    "kndvi__runtime_anomaly_lag21"
+  ],
+  "stages": [
+    {"combination": "AND", "minimum_fraction_of_initial": 0.45, "minimum_remaining": 1, "stop_fraction_of_initial": 0.55, "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "kndvi__runtime_anomaly_lag21", "operator": ">=", "quantile": 0.5}]}]}
+  ]
+}

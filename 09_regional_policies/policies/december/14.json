@@ -1,0 +1,32 @@
+{
+  "label": "14",
+  "geographic_blocks": 15719,
+  "budget": {"activity_floor": null, "kind": "ACTIVITY", "multiplier": 20},
+  "terminal_score_cap": null,
+  "required_features": [
+    "awra_e0__raw_lag01",
+    "awra_qtot__runtime_anomaly_lag05",
+    "awra_sd__latest12_mean",
+    "cape_dmax__runtime_anomaly_lag09",
+    "distance_railway__mean",
+    "era5_v10__raw_lag03",
+    "era5_v10__runtime_anomaly_lag08",
+    "tmean__runtime_anomaly_lag18",
+    "tsf__latest12_mean",
+    "tsf__raw_lag12",
+    "tsf__runtime_absolute_lag19",
+    "vp3pm__runtime_anomaly_lag07"
+  ],
+  "stages": [
+    {"combination": "AND", "minimum_remaining": 1, "stop_at_most": 499, "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "tsf__raw_lag12", "operator": ">=", "quantile": 0.75}]}]},
+    {"combination": "AND", "minimum_remaining": 1, "stop_at_most": 499, "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "tsf__runtime_absolute_lag19", "operator": ">=", "quantile": 0.75}]}]},
+    {"combination": "AND", "minimum_remaining": 1, "stop_at_most": 499, "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "awra_sd__latest12_mean", "operator": "<=", "quantile": 0.25}]}]},
+    {"combination": "AND", "minimum_remaining": 1, "stop_at_most": 499, "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "awra_qtot__runtime_anomaly_lag05", "operator": "<=", "quantile": 0.25}]}]},
+    {"combination": "AND", "minimum_remaining": 1, "stop_at_most": 499, "rules": [{"wrapper": "SINGLE_CAP_30", "conditions": [{"feature": "tsf__latest12_mean", "operator": "<=", "quantile": 0.25}]}]},
+    {"combination": "AND", "minimum_remaining": 1, "stop_at_most": 499, "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "era5_v10__runtime_anomaly_lag08", "operator": ">=", "quantile": 0.75}]}]},
+    {"combination": "AND", "minimum_remaining": 1, "stop_at_most": 499, "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "era5_v10__raw_lag03", "operator": "<=", "quantile": 0.25}]}]},
+    {"combination": "AND", "minimum_remaining": 1, "stop_at_most": 499, "rules": [{"wrapper": "EACH_PARENT_CAP_30", "conditions": [{"feature": "distance_railway__mean", "operator": ">=", "quantile": 0.75}, {"feature": "tmean__runtime_anomaly_lag18", "operator": ">=", "quantile": 0.75}]}]},
+    {"combination": "AND", "minimum_remaining": 1, "stop_at_most": 499, "rules": [{"wrapper": "EACH_PARENT_CAP_30", "conditions": [{"feature": "cape_dmax__runtime_anomaly_lag09", "operator": ">=", "quantile": 0.75}, {"feature": "vp3pm__runtime_anomaly_lag07", "operator": ">=", "quantile": 0.75}]}]},
+    {"combination": "AND", "minimum_remaining": 1, "stop_at_most": 499, "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "awra_e0__raw_lag01", "operator": "<=", "quantile": 0.25}]}]}
+  ]
+}

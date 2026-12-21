@@ -1,0 +1,2026 @@
+{
+  "1": {
+    "edition": "January_Model_Production/20261124_v1",
+    "runtime": {
+      "policies/index.json": "081bb311713cbae9e98d40acabf9288b693d881102fc59b707fcdd0bf6799618",
+      "regional.py": "4e9ba3563ed786db0fed1de882247eefed570a0f7c699ed6aef116f331fd5129"
+    },
+    "entries": {
+      "1": {
+        "file": "policies/regions/1/POLICY.json",
+        "sha256": "1d56197028e4663303c1ba3145054951eb60050dfa9965cf1a5169dc5207fcbb",
+        "multiplier": 30
+      },
+      "2": {
+        "file": "policies/regions/2/POLICY.json",
+        "sha256": "f53e57887131467bbfa39f730a05e443a73af51a8fa651b80ab0889cab6f7a29",
+        "multiplier": 30
+      },
+      "3": {
+        "file": "policies/regions/3/POLICY.json",
+        "sha256": "56e9847f7c20d3f15fc59cdf650492aa6f3d46e2fc986c577794717ab209cf6d",
+        "multiplier": 30
+      },
+      "4": {
+        "file": "policies/regions/4/POLICY.json",
+        "sha256": "01e8431f95b3c8ed5aa6bea5a5b346af2a32746512bc84d4837402b7a463bdae",
+        "multiplier": 30
+      },
+      "5": {
+        "file": "policies/regions/5/POLICY.json",
+        "sha256": "082415184c6eeeaa1d4b7943836c950fb9a2553efad8f087db1f9e30c416c8cf",
+        "multiplier": 30
+      },
+      "6": {
+        "file": "policies/regions/6/POLICY.json",
+        "sha256": "9e76285b8b29ef5736410e05fdc4d74b5806272375898f3a0e1df204d91478ab",
+        "multiplier": 30
+      },
+      "7": {
+        "file": "policies/regions/7/POLICY.json",
+        "sha256": "e1c3fd41d26da057bacc40ef926fdd1705d170902bf604ff5682c64b817a2907",
+        "multiplier": 30
+      },
+      "8": {
+        "file": "policies/regions/8/POLICY.json",
+        "sha256": "8017ce871cb0262d4d456b94a9c3175a6a21fda2b04bb3812e8c1c4802b10692",
+        "multiplier": 30
+      },
+      "9": {
+        "file": "policies/regions/9/POLICY.json",
+        "sha256": "40c77b3651a851e5cc7bb00d128c0067a868952a88fd6485c909127fda9777f3",
+        "multiplier": 30
+      },
+      "10": {
+        "file": "policies/regions/10/POLICY.json",
+        "sha256": "79dcc90e9f95d49d52869992593ad454aa26d78ff0ae8c7d858c531206919f95",
+        "multiplier": 30
+      },
+      "11": {
+        "file": "policies/regions/11/POLICY.json",
+        "sha256": "663dcfa1b8762675bde39ea3ce99cacf3cce5a88432a3d73951bf77404bdb194",
+        "multiplier": 30
+      },
+      "12": {
+        "file": "policies/regions/12/POLICY.json",
+        "sha256": "e523d5283ba99b10934aa41131bacb221e0389fb0d61548e7d2f56e677548166",
+        "multiplier": 30
+      },
+      "13": {
+        "file": "policies/regions/13/POLICY.json",
+        "sha256": "3fbb5f963726a507743decca1179972f60d1a189f74a8b897ac29561ebe407e7",
+        "multiplier": 30
+      },
+      "14": {
+        "file": "policies/regions/14/POLICY.json",
+        "sha256": "031d851b85175ba06ab4b03cdd61ba9d98f29e8ccd9abc8834977b540cf956ef",
+        "multiplier": 30
+      },
+      "15": {
+        "file": "policies/regions/15/POLICY.json",
+        "sha256": "a6d2381ded68fd60a2de1b14ae32ab8c4e2d759eb4869344098802ec21d6a108",
+        "multiplier": 30
+      },
+      "17": {
+        "file": "policies/regions/17/POLICY.json",
+        "sha256": "f73e42950b2e0b9771f3badb93642a855923ec0e16e73dcd434a1cc016b2a039",
+        "multiplier": 30
+      },
+      "18": {
+        "file": "policies/regions/18/POLICY.json",
+        "sha256": "b5b971374249d00b7da82865726476e5ca0a19de91d781331877547242746e17",
+        "multiplier": 10
+      },
+      "19": {
+        "file": "policies/regions/19/POLICY.json",
+        "sha256": "07de6beef368462c67c87c66c7e295ebfa2f0c8d01a13013a607731b14a6a00d",
+        "multiplier": 30
+      },
+      "20": {
+        "file": "policies/regions/20/POLICY.json",
+        "sha256": "f9e3372cac373810ae1f5fc2922688509047699cc3e1ce4d3165e68c27669a8d",
+        "multiplier": 30
+      },
+      "21": {
+        "file": "policies/regions/21/POLICY.json",
+        "sha256": "9694829283887dc71cb59f7550b6625cc1ce3ad0d9d3b60ff21f1186a9a61ae4",
+        "multiplier": 30
+      },
+      "23": {
+        "file": "policies/regions/23/POLICY.json",
+        "sha256": "8aae9715bbbe2792c9313ef8398ea3c8c1fd86c1fdae508b02c490362d6c21f2",
+        "multiplier": 30
+      },
+      "24": {
+        "file": "policies/regions/24/POLICY.json",
+        "sha256": "04ae487baf2a99ca7d97526074b7eccc232067bf95a5cb07095942019d865a2d",
+        "multiplier": 30
+      },
+      "25": {
+        "file": "policies/regions/25/POLICY.json",
+        "sha256": "dbc0bbe5be76ef2444872ff5f8cf55737a570d09838e173eb8371410b8014862",
+        "multiplier": 30
+      },
+      "26": {
+        "file": "policies/regions/26/POLICY.json",
+        "sha256": "ccff57d8441b375d6e14d1c5b73f7490f4a0cbe6f59a18c245f59eb2b92667e5",
+        "multiplier": 30
+      },
+      "27": {
+        "file": "policies/regions/27/POLICY.json",
+        "sha256": "075393e16d5df5a643dae74acb4ddc039b93de7fa6d1a484987f3001102e0c20",
+        "multiplier": 30
+      },
+      "28": {
+        "file": "policies/regions/28/POLICY.json",
+        "sha256": "2fce5daaec96244619d964e10b44a3e2d7afbc970c1d48c884eadb2050faf529",
+        "multiplier": 30
+      },
+      "29": {
+        "file": "policies/regions/29/POLICY.json",
+        "sha256": "ec4e6e493822759d18f2761fcd299af0ede97071cbfd3b22f69eda65eb2c9809",
+        "multiplier": 30
+      },
+      "30": {
+        "file": "policies/regions/30/POLICY.json",
+        "sha256": "73da9fd620bc4925271c6015dc001aa4a89841add288811a7b3191b82cad1948",
+        "multiplier": 30
+      },
+      "31": {
+        "file": "policies/regions/31/POLICY.json",
+        "sha256": "1b4ec5787053c8c99a8136232e179f5f7282ee5efba622a7f4599293217d5fc5",
+        "multiplier": 30
+      },
+      "32": {
+        "file": "policies/regions/32/POLICY.json",
+        "sha256": "4cbfda2e69e661cabdef8ed5e2857b58d1643ac04a6d28fb8c01933162270955",
+        "multiplier": 30
+      },
+      "33": {
+        "file": "policies/regions/33/POLICY.json",
+        "sha256": "9c6354a072a5ce08471bbbbed03767714f807d772a424db03fa4218c597def4c",
+        "annual_count": [
+          10,
+          30
+        ]
+      },
+      "34": {
+        "file": "policies/regions/34/POLICY.json",
+        "sha256": "2f8ea1d36555fcbe28faf49ef2eaf58a7f1fadd8872e90a57289a95988a69b92",
+        "multiplier": 30
+      },
+      "35": {
+        "file": "policies/regions/35/POLICY.json",
+        "sha256": "8f6ec84311d73879389ff426ea06d0c3b43dca5e868d83125097aa36563bdc07",
+        "multiplier": 30
+      },
+      "36": {
+        "file": "policies/regions/36/POLICY.json",
+        "sha256": "e26e3fc14c9d1818b7718dc91a7d1f0f95bec361c5a4f204c4cf2b5a3143ed41",
+        "multiplier": 30
+      },
+      "37": {
+        "file": "policies/regions/37/POLICY.json",
+        "sha256": "c8c59b32a58c24d9149340927c4382e5e2023a4cf669bb646663874544cd5c02",
+        "annual_count": [
+          10,
+          30
+        ]
+      },
+      "38": {
+        "file": "policies/regions/38/POLICY.json",
+        "sha256": "e26e5712e48c9668bd632fbac6016abb940048474e52350e777831a1353511d9",
+        "multiplier": 30
+      },
+      "5.1": {
+        "file": "policies/regions/5.1/POLICY.json",
+        "sha256": "3574dc3b8891469515e6f8458f073f2df9782647ae87071b4ec73a43d7f837fd",
+        "multiplier": 30
+      },
+      "10.1": {
+        "file": "policies/regions/10.1/POLICY.json",
+        "sha256": "2c4fdbfacba703544c303e3faf1963af25feccf2aaa5642713d5ac15721c5629",
+        "multiplier": 30
+      },
+      "30.1": {
+        "file": "policies/regions/30.1/POLICY.json",
+        "sha256": "09941cabed6af51d7b0e3931c83b7c45d85a17c1c62af4f6793401dc5d216123",
+        "multiplier": 30
+      }
+    }
+  },
+  "2": {
+    "edition": "February_final_model/production_builds/FEBRUARY_MODEL_C_PRODUCTION_V1/20261126_v1",
+    "runtime": {
+      "POLICY_INDEX.json": "2bfcefe395148e73a655c2de5e7b689fa4b4ea2fdfffcf3f9f6f1028bad6fd95",
+      "package.py": "e5e6fa89e51851a3fca9e40864c35f13b8afaf7267a83275910019b8fb9ef0d6",
+      "regional.py": "287c5a575a63e1dca1b816a17948744e2699eaae79ec007651cf12a7f75e880e"
+    },
+    "entries": {
+      "1": {
+        "file": "February_final_model/releases/FINAL_REGION1_POLICY_V4/20261122_v1/POLICY.json",
+        "sha256": "6b9857ff2b0c80016c8149d7a062b1f067d3992ce28825daf9055a2a3b634221",
+        "count_seed_hex": "51fd91f159777859792b461be1c14c4769c3e6e1285c16dae59d325019243801",
+        "multiplier": 30
+      },
+      "2": {
+        "file": "February_final_model/releases/FINAL_REGION2_POLICY_V2/20261123_v1/POLICY.json",
+        "sha256": "db7e8df56ed134ec974627045e6f229aaaed286fdde3a1fb9da340339d65bc31",
+        "multiplier": 30
+      },
+      "3": {
+        "file": "February_final_model/releases/FINAL_REGION3_POLICY_V2/20261124_v1/POLICY.json",
+        "sha256": "e16a19cef24f27ce1c3d7e184a90c15cce8e977535d86c0ab76fa3a499f22479",
+        "multiplier": 30
+      },
+      "4": {
+        "file": "February_final_model/releases/FINAL_REGION4_POLICY_V2/20261124_v1/POLICY.json",
+        "sha256": "c2d190fb3af36000df32cfabafcd8b88266e24c1cead0c9dac61dd2f77428dfa",
+        "multiplier": 30
+      },
+      "5": {
+        "file": "February_final_model/releases/FINAL_REGION5_POLICY_V2/20261124_v1/POLICY.json",
+        "sha256": "687f9c0d185ea6ebe45368ab4e437ab625ebda7581f3ed4d01c6640a879030e9",
+        "multiplier": 30
+      },
+      "6": {
+        "file": "February_final_model/releases/FINAL_REGION6_POLICY_V2/20261124_v1/POLICY.json",
+        "sha256": "4b4ce19eb86951af2badab6f0aa6441971c4898e72bc2b7a0100e10718dc64fb",
+        "multiplier": 30
+      },
+      "7": {
+        "file": "February_final_model/releases/FINAL_REGION7_POLICY_V2/20261124_v1/POLICY.json",
+        "sha256": "501f9010a3ba36b3763b76dae1982cce5523db2279f252f02fac237e7a36551c",
+        "multiplier": 30
+      },
+      "8": {
+        "file": "February_final_model/releases/FINAL_REGION8_POLICY_V2/20261124_v1/POLICY.json",
+        "sha256": "52956b4929c5009d33b8b20152a293dadb1d8ab718e94c66cefd49427afe6d2e",
+        "multiplier": 30
+      },
+      "9": {
+        "file": "February_final_model/releases/FINAL_REGION9_POLICY_V2/20261124_v1/POLICY.json",
+        "sha256": "d3420b279e2eb6638e2cd0c0da16d5b48fa67ef25b3f5e25d514b386768c8288",
+        "multiplier": 30
+      },
+      "10": {
+        "file": "February_final_model/releases/FINAL_REGION10_POLICY_V2/20261124_v1/POLICY.json",
+        "sha256": "b225630633828ae545bf74ee2614388ea7bbfcf934c061c9576b9487e419281d",
+        "multiplier": 30
+      },
+      "11": {
+        "file": "February_final_model/releases/FINAL_REGION11_POLICY_V2/20261124_v1/POLICY.json",
+        "sha256": "e1bef6d1daba0989bbe182ea51e580321201e080d0a268b4c87056bb658d5b9b",
+        "multiplier": 30
+      },
+      "12": {
+        "file": "February_final_model/releases/FINAL_REGION12_POLICY_V2/20261124_v1/POLICY.json",
+        "sha256": "b52d232601a7ce71ef0343801c8d1df61b755a3ded8590a0ff7e820d7b216f7b",
+        "multiplier": 30
+      },
+      "13": {
+        "file": "February_final_model/releases/FINAL_REGION13_POLICY_V2/20261124_v1/POLICY.json",
+        "sha256": "937a32bea0fcca0abea8f84892b5aff24c3ee230dd5f99e13d469ab36a5093e0",
+        "multiplier": 30
+      },
+      "14": {
+        "file": "February_final_model/releases/FINAL_REGION14_POLICY_V1/20261124_v1/POLICY.json",
+        "sha256": "a5e003fe4ef30f3e309480c7959164bb1d6844aa0e2a1c0377610bce7aa0f00c",
+        "multiplier": 30
+      },
+      "15": {
+        "file": "February_final_model/releases/FINAL_REGION15_POLICY_V1/20261124_v1/POLICY.json",
+        "sha256": "4a0bd296f0f0b4d9c91edf119d3aa7e6d8e1fa2e15b8473856ec135272f32c9e",
+        "multiplier": 30
+      },
+      "16": {
+        "file": "February_final_model/releases/FINAL_REGION16_POLICY_V1/20261124_v1/POLICY.json",
+        "sha256": "a7ed136ca5fbe91f097839ed50902a51a9e86ce5bbb80976a9c879474cb060bf",
+        "multiplier": 30
+      },
+      "17": {
+        "file": "February_final_model/releases/FINAL_REGION17_POLICY_V1/20261124_v1/POLICY.json",
+        "sha256": "4e559bf908969b7309d8f88b053e926aadb1fbbefd152b5be7e5ff864e853414",
+        "multiplier": 30
+      },
+      "18": {
+        "file": "February_final_model/releases/FINAL_REGION18_POLICY_V1/20261124_v1/POLICY.json",
+        "sha256": "838cbc1cd0557dac44affd8f95461febf6cbc66dfc3879a5c2628b1867a406af",
+        "count_seed": "dec64ecbbc5ce7e053d2e9f1cd4a767c",
+        "multiplier": 30
+      },
+      "19": {
+        "file": "February_final_model/releases/FINAL_REGION19_POLICY_V1/20261124_v1/POLICY.json",
+        "sha256": "4318742744d3d8da71d9f8ac68ccc36decde41fc6431b41709749bff9712884f",
+        "multiplier": 30
+      },
+      "20": {
+        "file": "February_final_model/releases/FINAL_REGION20_POLICY_V1/20261124_v1/POLICY.json",
+        "sha256": "c8d32e905ece692b93900ed1cde647b378b3406f2a10d798bb8436a18ec990f3",
+        "multiplier": 30
+      },
+      "21": {
+        "file": "February_final_model/releases/FINAL_REGION21_POLICY_V1/20261124_v1/POLICY.json",
+        "sha256": "248b10f21ae3b903b76c4a250e7d2681b739fcf86aa3b41fda432dab5890c473",
+        "multiplier": 30
+      },
+      "22": {
+        "file": "February_final_model/releases/FINAL_REGION22_POLICY_V2/20261124_v1/POLICY.json",
+        "sha256": "9cb8cc6fd4ab8993766ca24a84c3b4d5b71f89971781e736d935ff154f5eb192",
+        "multiplier": 30
+      },
+      "23": {
+        "file": "February_final_model/releases/FINAL_REGION23_POLICY_V1/20261124_v1/POLICY.json",
+        "sha256": "ce77a4d4409393ad5fc5565942af5321daeb044c475fd82aca35eaf667ad49e5",
+        "multiplier": 30
+      },
+      "24": {
+        "file": "February_final_model/releases/FINAL_REGION24_POLICY_V1/20261124_v1/POLICY.json",
+        "sha256": "4ef72ed69020faa58b241068708cf8c1d35c6a9a1748a2d866052482822c704f",
+        "multiplier": 30
+      },
+      "25": {
+        "file": "February_final_model/releases/FINAL_REGION25_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "f6686072d993c64d2172985fdf88a5b72cd9648daae9ad65c3141aed69bfaad1",
+        "multiplier": 30
+      },
+      "26": {
+        "file": "February_final_model/releases/FINAL_REGION26_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "afdeea1e4a38258f737ffcdfb0c5c4443575c5dcc1b66a0da3007ab42922b102",
+        "multiplier": 30
+      },
+      "27": {
+        "file": "February_final_model/releases/FINAL_REGION27_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "4e056a803ac4c6b262c2d8749e3b8a7c0876bcb6e5e9ccd8218579ec01094bb6",
+        "multiplier": 30
+      },
+      "28": {
+        "file": "February_final_model/releases/FINAL_REGION28_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "5a33ab131efe02fe3cf9277e117f54a1cecde3869dd5155dd6eaafbf822948e5",
+        "multiplier": 30
+      },
+      "29": {
+        "file": "February_final_model/releases/FINAL_REGION29_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "ee870fd078909efe09b675e186dd5fe43967313c7d8aee57febfc5b6ab6c30b8",
+        "multiplier": 30
+      },
+      "30": {
+        "file": "February_final_model/releases/FINAL_REGION30_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "dc6d718545b9b81bcca1672497e32e37d5a3090552c6673f666b925ecf9e9d1d",
+        "count_seed": "3d2cfa15363bfb9a2a12996ad165b6cf",
+        "multiplier": 30
+      },
+      "31": {
+        "file": "February_final_model/releases/FINAL_REGION31_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "ba66f2c71be4bdf1eaccb8a377829dc1de678a13cf3407ab9f063ef077e18b51",
+        "multiplier": 30
+      },
+      "32": {
+        "file": "February_final_model/releases/FINAL_REGION32_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "3b12efd7c56d615158812e8e5a0bdd50dd265eea2afb6594f17a6dd788628058",
+        "multiplier": 30
+      },
+      "33": {
+        "file": "February_final_model/releases/FINAL_REGION33_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "f0742d9066bbfdbebb1559d1ee112dad81bdc6090eb9d74794ba5126bfa84a89",
+        "multiplier": 30
+      },
+      "34": {
+        "file": "February_final_model/releases/FINAL_REGION34_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "cdf147eb50a10952f2883907b7ddf986478455110a39f45aee2f8289e3a2bc2a",
+        "multiplier": 30
+      },
+      "35": {
+        "file": "February_final_model/releases/FINAL_REGION35_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "c327f97f33b62ffb515280bb10a6b9560479552050180eb18611b6d1f3100121",
+        "multiplier": 30
+      },
+      "36": {
+        "file": "February_final_model/releases/FINAL_REGION36_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "744670fe94b780160798b1b4382cc3b502b3fcb701e25238f188cf4edce504cb",
+        "multiplier": 30
+      },
+      "37": {
+        "file": "February_final_model/releases/FINAL_REGION37_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "6ff9a97e28744aaf28e1668895997217015d02c491e84e8bc5df0b90a3cba1eb",
+        "multiplier": 30
+      },
+      "38": {
+        "file": "February_final_model/releases/FINAL_REGION38_POLICY_V1/20261125_v1/POLICY.json",
+        "sha256": "9d5ba194bc6471cd7687285a6c4c1914622d3b8d2622244943273c41d54dca8b",
+        "multiplier": 30
+      }
+    }
+  },
+  "3": {
+    "edition": "March_final_model/production_builds/MARCH_MODEL_C_PRODUCTION_V1/20261129_v1",
+    "runtime": {
+      "POLICY_INDEX.json": "1a36b1f55c9e27b4b7d169372c40b784030bd4304ecc4c7c2e6417c18846f282",
+      "package.py": "fc9b10e5f125fbb709afae68534f27db91a78f851ff35d64a36fe6954439466a",
+      "regional.py": "35dadcb24aa33217aa0f69c70b7073e15a1f8850dce963c74c7ce7170b7a01c2"
+    },
+    "entries": {
+      "1": {
+        "file": "policies/R01/POLICY.json",
+        "sha256": "715924f26fffdf517e340e61d43195cd5d05b329f60a612f5f1a3d548ffa9bfa",
+        "multiplier": 30
+      },
+      "2": {
+        "file": "policies/R02/POLICY.json",
+        "sha256": "1f7cbbccd6dc22a9962dabb28bc56fd59570e64f254fa63813b4b470891005a5",
+        "multiplier": 20
+      },
+      "3": {
+        "file": "policies/R03/POLICY.json",
+        "sha256": "e9d729076fb79d30f91c97c1a499a910904c14113a1b2662a628b21501359379",
+        "multiplier": 30
+      },
+      "4": {
+        "file": "policies/R04/POLICY.json",
+        "sha256": "51dde016b226c952e02b71ae1ae5fd8ae1aecc6dcd1a22c292d9b1aaccc1d1f8",
+        "multiplier": 30
+      },
+      "5": {
+        "file": "policies/R05/POLICY.json",
+        "sha256": "6143e2ebc15ecf07b517a34bab775dd14597ab010bee2d713223d5230bf3c015",
+        "multiplier": 30
+      },
+      "6": {
+        "file": "policies/R06/POLICY.json",
+        "sha256": "67361158831ad578c32f54d61e8b9a9ede00d2be303139d764410708b4073626",
+        "multiplier": 30
+      },
+      "7": {
+        "file": "policies/R07/POLICY.json",
+        "sha256": "c09c8bac5d79541e48841c0e077b6b4c33d28baf51e5f9d80595f3dbb383021c",
+        "multiplier": 30
+      },
+      "8": {
+        "file": "policies/R08/POLICY.json",
+        "sha256": "165d134246393c6bd7743acc5a09d35f75aacf02464b2aeb7f89a6cc0a065224",
+        "multiplier": 30
+      },
+      "9": {
+        "file": "policies/R09/POLICY.json",
+        "sha256": "34aff07a4082b9a06d1f40fda47ac3d3a961f487a3ba1021f647b55b974e3b2f",
+        "multiplier": 30
+      },
+      "10": {
+        "file": "policies/R10/POLICY.json",
+        "sha256": "577a2ffef7af8e96e6f709e45f64eacfdaa4b4d5010811aee22440caec569ae9",
+        "multiplier": 30
+      },
+      "11": {
+        "file": "policies/R11/POLICY.json",
+        "sha256": "0b3940e3e6b15b51c6661d5f16d1b3d7954f9542f9a0ab88413b554237d78df8",
+        "multiplier": 30
+      },
+      "12": {
+        "file": "policies/R12/POLICY.json",
+        "sha256": "0bc14639bf4d3b6db1cdad0122b5707e5f5fa5d498f971f1836226f951c2a995",
+        "multiplier": 30
+      },
+      "13": {
+        "file": "policies/R13/POLICY.json",
+        "sha256": "bf1110838ebacfece294a4c070ddb254465eca6b4e8d426da179917bf78c8c3f",
+        "multiplier": 30
+      },
+      "14": {
+        "file": "policies/R14/POLICY.json",
+        "sha256": "531159a5ec59946db3e5507ce152e8ce2e65255e857dc1c0d6481fd0d23baf68",
+        "multiplier": 30
+      },
+      "15": {
+        "file": "policies/R15/POLICY.json",
+        "sha256": "5e122c40e442a9b5c268a43cd8cf1d32b206576f1a6d1734d3e2f5afa58aee33",
+        "multiplier": 30
+      },
+      "16": {
+        "file": "policies/R16/POLICY.json",
+        "sha256": "de20c600a75636c3421f6ab788d06a0472e88b6964d49e0f0333f6c4f0562a43",
+        "multiplier": 30
+      },
+      "17": {
+        "file": "policies/R17/POLICY.json",
+        "sha256": "e6cdd9058726e69d15a03bcda7458722335ced747165e642b68f2a35a42285f0",
+        "multiplier": 30
+      },
+      "18": {
+        "file": "policies/R18/POLICY.json",
+        "sha256": "2e276dc083c2020245af1abb21081fb5108801733dde5b60905ad5d3b41517c5",
+        "multiplier": 30
+      },
+      "19": {
+        "file": "policies/R19/POLICY.json",
+        "sha256": "66cb7c07245d93847d3b3d7646a8fe40d7ca024c959c13e537aff2a88828b72a",
+        "multiplier": 30
+      },
+      "20": {
+        "file": "policies/R20/POLICY.json",
+        "sha256": "a1e91d4549f812c05ea76659fb1121b221b3ff3aaa8c906b5680f6e1aeeb139a",
+        "multiplier": 30
+      },
+      "21": {
+        "file": "policies/R21/POLICY.json",
+        "sha256": "fb288945b29dd6ca68968cf2a0744f2097b316b51ffff30b440c4d62ddae9a2e",
+        "multiplier": 30
+      },
+      "22": {
+        "file": "policies/R22/POLICY.json",
+        "sha256": "b992c50b1e48c3926832624c0b6f5fb58ef7bb7d86439a595954f0bc4b566b59",
+        "multiplier": 30
+      },
+      "23": {
+        "file": "policies/R23/POLICY.json",
+        "sha256": "d74d249661a8074ad34b2b0e05fbc8e1471b97c0f23f99491d18c153c4b824e5",
+        "multiplier": 30
+      },
+      "24": {
+        "file": "policies/R24/POLICY.json",
+        "sha256": "e8b0dbc603f770e98de5624373a0984fe7b8091edd5cb09efa6fdbd313d45dbd",
+        "multiplier": 30
+      },
+      "25": {
+        "file": "policies/R25/POLICY.json",
+        "sha256": "f23b302c7b5d21a5e622f6d1db87cbbe48a1fb7bc08f495c941609f5fef6652d",
+        "multiplier": 30
+      },
+      "26": {
+        "file": "policies/R26/POLICY.json",
+        "sha256": "607d7302beda1bda90d451f68c567ba52d82e40e8579147bea52cefcaeaf2801",
+        "multiplier": 30
+      },
+      "27": {
+        "file": "policies/R27/POLICY.json",
+        "sha256": "f179e4d007e3f4348ef5486e7db224ab297b8b5d05b77e78e13c1465a7599f3d",
+        "multiplier": 30
+      },
+      "28": {
+        "file": "policies/R28/POLICY.json",
+        "sha256": "c6b47a1f7f137b1be5863dc737ab15ec1d990709cb4de6ead23df881ccd99407",
+        "multiplier": 30
+      },
+      "29": {
+        "file": "policies/R29/POLICY.json",
+        "sha256": "22e7df624440470fcb8bc5aae5cf95b1097a1c73aff285a7bc5bac38d48568a4",
+        "multiplier": 30
+      },
+      "30": {
+        "file": "policies/R30/POLICY.json",
+        "sha256": "e15533d0646601955a5e3389ce087f5f5d99a6941e580a7e0f86296879789597",
+        "multiplier": 30
+      },
+      "31": {
+        "file": "policies/R31/POLICY.json",
+        "sha256": "a69b1d9aa18444e13a0d6e26b2392aa6104bb1214e5b2c581a655996b1d2f846",
+        "multiplier": 30
+      },
+      "32": {
+        "file": "policies/R32/POLICY.json",
+        "sha256": "832bf31910f1b9339024fb494980a22d3e4ca8f9a104222d5ca0b53c5fa1aee0",
+        "multiplier": 30
+      },
+      "33": {
+        "file": "policies/R33/POLICY.json",
+        "sha256": "06a6f3ccf92155fea6650d659c70086e46388d2fd727a6436d02369973ea6f8c",
+        "multiplier": 30
+      },
+      "34": {
+        "file": "policies/R34/POLICY.json",
+        "sha256": "34dc5313b2c75ca9799f06fb5910d51c16821fa87f7b642b0ba4cf737f26b067",
+        "multiplier": 30
+      },
+      "35": {
+        "file": "policies/R35/POLICY.json",
+        "sha256": "45d475eb6dee32ac77cae0decc1cc437d5591d0cfc71ebd63bf2d868f4af620c",
+        "multiplier": 30
+      }
+    }
+  },
+  "4": {
+    "edition": "April_final_model/production_builds/APRIL_MODEL_C_PRODUCTION_V1/20261130_v1",
+    "runtime": {
+      "POLICY_INDEX.json": "35de308c27a96cc75a9aa9e15c270f7048c6aad7de83e6ebd49fd5e2967e69e0",
+      "package.py": "3861ae39834c1e5fb73b5e21ca4d5e904f23609fc6c465ec2a614c645095c1de",
+      "policy_assets.py": "e7ffb424a35387f035e83375b1d4c5df46b4d61ac216d7b9b5eece120b229e87",
+      "policy_features.py": "21f966bcaa607fb9d35c42b8ea06f3a20f8ef49570b4eb6ca66ff330337405ac",
+      "regional.py": "d243d85c344fe6cc6805d3daa31b5ac7658d46373fd17a17fdd62536ea643ee6"
+    },
+    "entries": {
+      "1": {
+        "file": "policies/R01/POLICY.json",
+        "sha256": "df4476c0addcc97f297177accf5da41e90ae196c53d1afa7ac33dcace4c169de",
+        "multiplier": 10
+      },
+      "2": {
+        "file": "policies/R02/POLICY.json",
+        "sha256": "36e715804fafee3d1560e80bd1afa5100611118678338fc78837ce684f824aa3",
+        "multiplier": 3
+      },
+      "3": {
+        "file": "policies/R03/POLICY.json",
+        "sha256": "77623c988b245a487146cd58c2db018b6c785b451bee5c06b42a7d4b57179866",
+        "multiplier": 20
+      },
+      "4": {
+        "file": "policies/R04/POLICY.json",
+        "sha256": "d9455f6ee2558217128d6b328575ba28f0ee7e7471451dc29ae22a80471e34ec",
+        "multiplier": 20
+      },
+      "5": {
+        "file": "policies/R05/POLICY.json",
+        "sha256": "d48d59cef65f25eee6f9e4f70bcfaf0bedbb54c74b1fd8895c1c71b475ec2728",
+        "multiplier": 20
+      },
+      "6": {
+        "file": "policies/R06/POLICY.json",
+        "sha256": "b2b62b49db63dc53c927dbedd8a7ce8b4d16a21395d943ca27c22dc2af21f9c6",
+        "multiplier": 20
+      },
+      "7": {
+        "file": "policies/R07/POLICY.json",
+        "sha256": "ed87dc22b13dfc62103fb50bb7457d91208f23b9bd552c8324c38497fe513642",
+        "multiplier": 20
+      },
+      "8": {
+        "file": "policies/R08/POLICY.json",
+        "sha256": "cc8c461f5bb5d3053e139c981dea471f87247fe9d83bcd509ac370d3a6f18687",
+        "multiplier": 20
+      },
+      "9": {
+        "file": "policies/R09/POLICY.json",
+        "sha256": "d6a50cf434b4b19c8b7f136ed99dd0baab107d8ae43c9b6d92c9debf1d521392",
+        "multiplier": 20
+      },
+      "10": {
+        "file": "policies/R10/POLICY.json",
+        "sha256": "62b787c9a35644c1a9c63d952ce6b31ee0085a2fd4e4b903333f66dc0585aa1e",
+        "multiplier": 20
+      },
+      "11": {
+        "file": "policies/R11/POLICY.json",
+        "sha256": "f443f80568bf62e72c652c95f605d7c023f2f9bad24daaf52113c7f7a14df4b3",
+        "multiplier": 20
+      },
+      "12": {
+        "file": "policies/R12/POLICY.json",
+        "sha256": "ad26394a4c879d901aacdead8b150ea33c8867ce4de64431803cc0f4cd2f73eb",
+        "multiplier": 20
+      },
+      "13": {
+        "file": "policies/R13/POLICY.json",
+        "sha256": "e24f10a1cda4089d286f97ee69f743f268387942d4551c3945c30d60a4d75af0",
+        "multiplier": 20
+      },
+      "14": {
+        "file": "policies/R14/POLICY.json",
+        "sha256": "54b018fce9a4ca8e7cd84b7c7ff0db94e4aa49c3ffe8ffda77ab26570cf83afb",
+        "multiplier": 20
+      },
+      "15": {
+        "file": "policies/R15/POLICY.json",
+        "sha256": "c1eeeb069a72775da35aa7c221c15d22a4650a7c5bba3d4c196c56f2ba4a3754",
+        "multiplier": 20
+      },
+      "16": {
+        "file": "policies/R16/POLICY.json",
+        "sha256": "2daa31e6963291fdcd317e64c1dca9e1d2222aefab094d0f49ccdd4c0e60b4de",
+        "multiplier": 20
+      },
+      "17": {
+        "file": "policies/R17/POLICY.json",
+        "sha256": "13d1f019092bfa9043fe58ba47082d14c35fd381a441ad0a445d167b5405c6df",
+        "multiplier": 20
+      },
+      "18": {
+        "file": "policies/R18/POLICY.json",
+        "sha256": "904762ff223ccc05ca62743d783ca512c6c2a9f89b5fa9de0209eff20d365ef1",
+        "multiplier": 20
+      },
+      "19": {
+        "file": "policies/R19/POLICY.json",
+        "sha256": "c2456129645b1412ade45edd72e9e42316cf8ae044ac4c0989587ed30f92152d",
+        "multiplier": 20
+      },
+      "20": {
+        "file": "policies/R20/POLICY.json",
+        "sha256": "6cf43785753ef94d9a6c13a5f667dae0d0fdeadf45c6f6f0ed0c468b14662b32",
+        "multiplier": 20
+      },
+      "21": {
+        "file": "policies/R21/POLICY.json",
+        "sha256": "6f3044e2f375c0e38e88eb5261b2066c837b12dbec0e8ef39db1cf37e308c134",
+        "multiplier": 5
+      },
+      "22": {
+        "file": "policies/R22/POLICY.json",
+        "sha256": "3003e283f6d8d9e222832ca6d83d1d2c1321db1740c8044dc2cd1f694ccad80f",
+        "multiplier": 10
+      },
+      "23": {
+        "file": "policies/R23/POLICY.json",
+        "sha256": "b18b648ab29422ed038ca396589243a617225ea4563b8e0d09b61d25fc5414fe",
+        "multiplier": 20
+      },
+      "24": {
+        "file": "policies/R24/POLICY.json",
+        "sha256": "f53782db87cfa956a98bd5cb829d6bb5acd89bbfe1bc234acfc81806d2043a9b",
+        "multiplier": 20
+      },
+      "25": {
+        "file": "policies/R25/POLICY.json",
+        "sha256": "063908cb5a9b96bcdfb286ac56b6ed357ed892aa5a1ebd263b8f994ab91593a7",
+        "multiplier": 5
+      },
+      "26": {
+        "file": "policies/R26/POLICY.json",
+        "sha256": "366c68984cf90d68673ffee05cc81ae9f4524e29eafde0f6f81cfa8150c2b7ae",
+        "multiplier": 20
+      },
+      "27": {
+        "file": "policies/R27/POLICY.json",
+        "sha256": "d4e9d86007bb6d072046c415fb21251bcdaf771d97486f26c924f4d1c8b2a6ec",
+        "multiplier": 20
+      },
+      "28": {
+        "file": "policies/R28/POLICY.json",
+        "sha256": "903ddc47bfe65043ad43304231bef7d2afc6d520c4009c716155d69b09a568d9",
+        "multiplier": 20
+      },
+      "29": {
+        "file": "policies/R29/POLICY.json",
+        "sha256": "57789d9e1a6ddc6742749d20953eab23b14dca1f2de1d05ede7dd2d23f9e9b7f",
+        "multiplier": 20
+      },
+      "30": {
+        "file": "policies/R30/POLICY.json",
+        "sha256": "c2eb66bfc5dd15226700d9037c7be4b2c0ec425917d4f7cea657419499606c5f",
+        "multiplier": 20
+      },
+      "31": {
+        "file": "policies/R31/POLICY.json",
+        "sha256": "5390b82cac9f95e82aab7b8bdcfd4564f8a5087881e4520d80e60cb867ef6abc",
+        "multiplier": 5
+      },
+      "32": {
+        "file": "policies/R32/POLICY.json",
+        "sha256": "201c49f738a493f68ce815e028c670a7800e6623904bb34ba1195d4292c955b0",
+        "multiplier": 5
+      },
+      "33": {
+        "file": "policies/R33/POLICY.json",
+        "sha256": "03d2ad466e3d28012956ebccb39ba21aaf34af786c965448cd4ace757fdaa088",
+        "multiplier": 20
+      }
+    }
+  },
+  "5": {
+    "edition": "May_final_model/production_builds/MAY_MODEL_C_PRODUCTION_V1/20261205_v1",
+    "runtime": {
+      "POLICY_INDEX.json": "1372c74edfe3540c38bc6d42a7ff0842e1d9a67cbb16cf391117407b1656cfb6",
+      "feature_math.py": "ef8155610d29efb0fcde61a57b6dc25a2e56e4179e9a6909bafd51c684489de6",
+      "issue_features.py": "54fdaab28bf550268bde52a61deb789bb4720ace852ad839a7f5e24fb56984bb",
+      "package.py": "0b66c63734dc06ef760575d5f2f2e63e61fcde788e198bc1c59d42b595646d1d",
+      "policy_assets.py": "a91f3c052797feef24564a392fbcf52c29355c7b97eacf610509bd0e3152b5cc",
+      "regional.py": "da9d73ed473c0d3dcdcee0518aeaeb513f3fc7be809278827517ca6f62abafbc"
+    },
+    "entries": {
+      "1": {
+        "file": "policies/R01/POLICY.json",
+        "sha256": "623667182316e2fa69ea881f6e06139f6fa3f84271bf8e6ae14ada481ae42ac2",
+        "multiplier": 2
+      },
+      "2": {
+        "file": "policies/R02/POLICY.json",
+        "sha256": "526bcb69ff76ec8a1960a5b6134ccacd64a79538b17bfc8c9865f93f36618169",
+        "multiplier": 5
+      },
+      "3": {
+        "file": "policies/R03/POLICY.json",
+        "sha256": "d469bb8be89b170a5f23948c7dcd43dab5deba398dc1da72e8a7a6765161c7b8",
+        "multiplier": 30
+      },
+      "4": {
+        "file": "policies/R04/POLICY.json",
+        "sha256": "48ce76b28420411a2efaa8cac5ef0bb9a0f898d6370b482b3031b522104cab19",
+        "multiplier": 30
+      },
+      "5": {
+        "file": "policies/R05/POLICY.json",
+        "sha256": "2d6382d22286689b5ba2bc7ce55e6026cf2d25b5f8235684e7608b7f4b5ce7af",
+        "multiplier": 30
+      },
+      "6": {
+        "file": "policies/R06/POLICY.json",
+        "sha256": "e0e90ac22c382229b36015b01e3e0bd33cd3a72c5f3f8008ced1d22edabe6aae",
+        "multiplier": 10
+      },
+      "7": {
+        "file": "policies/R07/POLICY.json",
+        "sha256": "8fd6632b72d2ab1f7c07e2edc556896a51fd01ab3b3ac5fdb01a819a2749a93b",
+        "multiplier": 30
+      },
+      "8": {
+        "file": "policies/R08/POLICY.json",
+        "sha256": "6399fb52d1a8132768e0707367ef232a81a1c702fa36d4f12c4aab10d4a66738",
+        "multiplier": 10
+      },
+      "9": {
+        "file": "policies/R09/POLICY.json",
+        "sha256": "47643711c756cb728af5cca00b0ac39ddf0eeab35197cf45e97a2dd33756bf9e",
+        "multiplier": 10
+      },
+      "10": {
+        "file": "policies/R10/POLICY.json",
+        "sha256": "dba86b1f96a3f76c310c0df2850190ab8d77e021bb955d4ae2ed9ea8a892ee24",
+        "multiplier": 10
+      },
+      "11": {
+        "file": "policies/R11/POLICY.json",
+        "sha256": "b23f1fa5318da1ef1d9b4deec9b7b8f72e8e556cd1b0282bd6cdb58e5aa00ddc",
+        "multiplier": 10
+      },
+      "12": {
+        "file": "policies/R12/POLICY.json",
+        "sha256": "f0f62b26b696b16d3ad59036b718b4fb6964a6a52f6cb87fc2a5fb4bba1e6562",
+        "multiplier": 10
+      },
+      "13": {
+        "file": "policies/R13/POLICY.json",
+        "sha256": "e02cbd36dd538b176e707b4c68d2470d98dc802f04d167a3140a3af5fc61a39f",
+        "multiplier": 30
+      },
+      "14": {
+        "file": "policies/R14/POLICY.json",
+        "sha256": "c4382350e557f7b32bf9b7c44a037a3d94f751284427df611ef477ec865e22fc",
+        "multiplier": 30
+      },
+      "15": {
+        "file": "policies/R15/POLICY.json",
+        "sha256": "a1e010c92048afc77837c895b1354f53267adf9883b075fb2b23fc34376c0d94",
+        "multiplier": 30
+      },
+      "16": {
+        "file": "policies/R16/POLICY.json",
+        "sha256": "c0bfc58c3bba0b0fa8e4ba4e4e031cc13a66dc55d561c148218f8a4100c4a27e",
+        "multiplier": 30
+      },
+      "17": {
+        "file": "policies/R17/POLICY.json",
+        "sha256": "60446cddb0bfca85aedc4bfa9d9b7139af200883734d75c77ebae7b226496a2f",
+        "multiplier": 30
+      },
+      "18": {
+        "file": "policies/R18/POLICY.json",
+        "sha256": "21e137441630cb18b4be0e8bceaadc9941346a009a0f062e0d2555301db22633",
+        "multiplier": 30
+      },
+      "19": {
+        "file": "policies/R19/POLICY.json",
+        "sha256": "739dc94455ee6034c6d51200c0fe6ce13a058d36e155f1339ec305ee5fb57db9",
+        "multiplier": 10
+      },
+      "20": {
+        "file": "policies/R20/POLICY.json",
+        "sha256": "aead2c7e93a979ffee4d4162e21fdb34e5ea5cb479c2f3d194b9d41bdf260c63",
+        "multiplier": 30
+      },
+      "21": {
+        "file": "policies/R21/POLICY.json",
+        "sha256": "c31132ece303edaa707890ee66aa1831edbb3ad778837220e9a6594f11e939c1",
+        "multiplier": 30
+      },
+      "22": {
+        "file": "policies/R22/POLICY.json",
+        "sha256": "f1dc5bb519a983c25085fdaa0ee37ae69e9295775b39a6a27b079b67c7bbab9e",
+        "multiplier": 30
+      },
+      "23": {
+        "file": "policies/R23/POLICY.json",
+        "sha256": "37da898b3bc1810dfc8058f270e1b1ef54e5f121154608f92da8225b327d8edc",
+        "multiplier": 10
+      },
+      "24": {
+        "file": "policies/R24/POLICY.json",
+        "sha256": "085976aff489926a5521c3f1406af4b511b1febf74e2be56f10dcc85403202af",
+        "multiplier": 30
+      },
+      "25": {
+        "file": "policies/R25/POLICY.json",
+        "sha256": "780c6a25458212f6ca74f84e703a20445a98c9a209d980fe8677b924e93eae8d",
+        "multiplier": 30
+      },
+      "26": {
+        "file": "policies/R26/POLICY.json",
+        "sha256": "a8fc872db84eea60992a11d8401cc895be6aebd801ef47d8885778f154270822",
+        "multiplier": 30
+      },
+      "27": {
+        "file": "policies/R27/POLICY.json",
+        "sha256": "6793af9a283af39f65092b1f97361b6022d9b06c4532128ec1e2c8173425b22e",
+        "multiplier": 10
+      },
+      "28": {
+        "file": "policies/R28/POLICY.json",
+        "sha256": "df6165857a00b104427cf690f32d5255d4efc0a4fe44f5e7fc3cbcd57727c79f",
+        "multiplier": 30
+      },
+      "29": {
+        "file": "policies/R29/POLICY.json",
+        "sha256": "d3fc070f0c5981a3432dfde33f394343df99732d155c5e0aed3e6aadf4bcf5d1",
+        "multiplier": 30
+      }
+    }
+  },
+  "6": {
+    "edition": "June_final_model/production_builds/JUNE_MODEL_C_PRODUCTION_V1/20261205_v1",
+    "runtime": {
+      "POLICY_INDEX.json": "0bee881b4035fd81616deee408354c07ad2ccd40dad29697cdf5ee02a0f7ddbd",
+      "apply_region.py": "35352a3f6522fcaf0c4012df967ae79bb164cd0cc67a1122bfe6b1de4f3a8556",
+      "package.py": "906a7ad83e3fb5c0193d46e93d76d3dc64ee2a394193928ff5dc3705025445c7",
+      "policy_features.py": "e41691285dd23d82c58d11260746d700646dde74448b4f5d1b93975959d074d1",
+      "policy_scores.py": "fc97731eee3b4a8b3f75561bdcdc3d9920d633ece5b2cd96cbf324f5afc97e7c",
+      "regional.py": "e36547cc4ab565b324764ccb4f56ba27eb5362ca49b642a70adc7d83ff9da597"
+    },
+    "entries": {
+      "1": {
+        "file": "policies/R01/POLICY.json",
+        "sha256": "d65f150625a1d34861f0a9abe07565a9f9df10dd4d664995712762d0437b1d88",
+        "multiplier": 2
+      },
+      "2": {
+        "file": "policies/R02/POLICY.json",
+        "sha256": "fe4890326db2e932c81cce6dd6649b8839fe04d77e53c5556e8846664b8b0020",
+        "multiplier": 10
+      },
+      "3": {
+        "file": "policies/R03/POLICY.json",
+        "sha256": "a5fd6f0c071a38e2338a25b20f247149a06beab221e79e8eb66edc966bfc6cfb",
+        "multiplier": 30
+      },
+      "4": {
+        "file": "policies/R04/POLICY.json",
+        "sha256": "14c01cd9c90d19bd875828b6d931c6f5cf4b04936c5c22afb20f2565d8308738",
+        "multiplier": 30
+      },
+      "5": {
+        "file": "policies/R05/POLICY.json",
+        "sha256": "dd3b3d12435fcfc3c4396bcf4c1cc2d7d73741e8c99310da84474476645dc72f",
+        "multiplier": 5
+      },
+      "6": {
+        "file": "policies/R06/POLICY.json",
+        "sha256": "3dc4ed2e5c1fd2caf15bdb436505a2dd4d2ecc45be161ee09f4795c5c3591a0f",
+        "multiplier": 10
+      },
+      "7": {
+        "file": "policies/R07/POLICY.json",
+        "sha256": "afeacce6f4dfaba9b6525c2d5888d355c3233cc768c54a810ef987b390a0d551",
+        "multiplier": 10
+      },
+      "8": {
+        "file": "policies/R08/POLICY.json",
+        "sha256": "333ccfad6803950f6a82e7349a265479d69a39c6f832bc23a6e4786cfde75009",
+        "multiplier": 30
+      },
+      "9": {
+        "file": "policies/R09/POLICY.json",
+        "sha256": "afe6b94efe98a8db6535c2f0b90368e6b86794979b8addf567552b9d3f58247a",
+        "multiplier": 10
+      },
+      "10": {
+        "file": "policies/R10/POLICY.json",
+        "sha256": "6474ba40f4d452f1c34d8ab1833926a38f1f45c19d9edcaeb2ecf0ecb29101d8",
+        "multiplier": 20
+      },
+      "11": {
+        "file": "policies/R11/POLICY.json",
+        "sha256": "05c95362f10f8f7fc3ce71143e4f25e92680cc000b21d65125944eced7b1e922",
+        "multiplier": 10
+      },
+      "12": {
+        "file": "policies/R12/POLICY.json",
+        "sha256": "c46a8361ff1558620128e6dee96523718aa3ea0281ba4361bce20bf696dc1b3c",
+        "multiplier": 30
+      },
+      "13": {
+        "file": "policies/R13/POLICY.json",
+        "sha256": "157d3019efb5798299eb2352691a2cde1764021943deb8bc86cecd722b9aa8b5",
+        "multiplier": 20
+      },
+      "14": {
+        "file": "policies/R14/POLICY.json",
+        "sha256": "e3e5c07f8904a2267b19657771ccbc83bafe3dd64b47e6be55595f7f0ccdde7e",
+        "multiplier": 30
+      },
+      "15": {
+        "file": "policies/R15/POLICY.json",
+        "sha256": "21e4e52515c5d24f914525042c9174b29711fd95b7e71d07e8a477d0daceb6c7",
+        "multiplier": 30
+      },
+      "16": {
+        "file": "policies/R16/POLICY.json",
+        "sha256": "50daf3ddb1c76bb3d5067150a44d4018e4ecc7fead819b8281df829fda79b822",
+        "multiplier": 30
+      },
+      "17": {
+        "file": "policies/R17/POLICY.json",
+        "sha256": "6f8b45f510b022915ef00c0f570f2a23f0272c7bd7ff5622470197ac4a968441",
+        "multiplier": 20
+      },
+      "18": {
+        "file": "policies/R18/POLICY.json",
+        "sha256": "1aecee7363fb1c63dbe9f72928af193e7b9789451a43b8d2c30b2a0e842759f7",
+        "multiplier": 30
+      },
+      "19": {
+        "file": "policies/R19/POLICY.json",
+        "sha256": "6a5f71ed7d97ab7cab496b279e03be4ac3b4ad4fea39dc7914f7e47bd77f35f3",
+        "multiplier": 30
+      },
+      "20": {
+        "file": "policies/R20/POLICY.json",
+        "sha256": "2bc29ededcd1a4d051bb3033d4a8c0e6458dc2563837b92fed5447dfc32e12e9",
+        "multiplier": 30
+      },
+      "21": {
+        "file": "policies/R21/POLICY.json",
+        "sha256": "b0388e4b6ca878d1efdf7ebce71c4a100745bf2be92e90439b17f66db44e116b",
+        "multiplier": 30
+      },
+      "22": {
+        "file": "policies/R22/POLICY.json",
+        "sha256": "b7239d815f38a046f6bf356f5e8660ed401dfaf3d3e739e01a6ad0742ceaa867",
+        "multiplier": 30
+      },
+      "23": {
+        "file": "policies/R23/POLICY.json",
+        "sha256": "a5e84e9f14201c1285181374bc54e87a57c8995b4745c97806541bb139298620",
+        "multiplier": 30
+      },
+      "24": {
+        "file": "policies/R24/POLICY.json",
+        "sha256": "2c88479124ffcbbc1519bb51d9e34b0f814f337a010bccd44939b4d84bd31167",
+        "multiplier": 30
+      },
+      "25": {
+        "file": "policies/R25/POLICY.json",
+        "sha256": "d885f4775ff28c56e99bbca6ebe8709e4c744c9886467e5bb0ba678aa8ba5e43",
+        "multiplier": 30
+      }
+    }
+  },
+  "7": {
+    "edition": "July_final_model/releases/JULY_MODEL_C_PRODUCTION_V1/20261213_v1",
+    "runtime": {
+      "POLICY_INDEX.json": "c22a5b41a7576ecbfec321be61f97c4f0f911098185d228294c3d08c7c103b1d",
+      "apply_region.py": "0354c6faf13dcf1ddd3c3ad9a7e62d92d388f8826efe94f735767f5a58e44668",
+      "features.py": "18eea3bef50612329addc9ee480c0b097a049d0dc33044f82b5339d7291bfa79",
+      "package.py": "0c826a0831f2442e31f4ff16b3aa249299937724125deea45f632b610ce832a2",
+      "regional.py": "ef6bedbe06c9ff432d89abe0ef519309eadac56650561bc20d8f1191c23e0eb8"
+    },
+    "entries": {
+      "1": {
+        "file": "policies/R01/POLICY.json",
+        "sha256": "adfc9ae988b430f0f50f82f45f0115e04daef206b5053f78a8e1642ff279d706",
+        "multiplier": 3
+      },
+      "2": {
+        "file": "policies/R02/POLICY.json",
+        "sha256": "4681ce85565a52e0f47d905f65de66b185b5c3a228248410eced42dd951e4a71",
+        "multiplier": 20
+      },
+      "3": {
+        "file": "policies/R03/POLICY.json",
+        "sha256": "62e46ab196da6d73726f1af6e5a943653b8ad9e2346f240c5d96536a99b9513c",
+        "multiplier": 30
+      },
+      "4": {
+        "file": "policies/R04/POLICY.json",
+        "sha256": "150e1208f6d31ef8999127b8feb3aebb9a29dc2f96a51c4119729d482c9f0d85",
+        "multiplier": 1
+      },
+      "5": {
+        "file": "policies/R05/POLICY.json",
+        "sha256": "9747dc7b669d2db1a78fde2e35faf4e2ba49a752ce64f8804af70abfa2c08407",
+        "multiplier": 1
+      },
+      "6": {
+        "file": "policies/R06/POLICY.json",
+        "sha256": "1f5a86a517e6dfe2dd5b81dbf5440206e62f106ab07ac2844d8a7a1c25a20f4c",
+        "multiplier": 5
+      },
+      "7": {
+        "file": "policies/R07/POLICY.json",
+        "sha256": "37b279ebddeaefa9c3b5e4e787bfedbc86f7e95fdc70e97be6dc66ab11ad2246",
+        "multiplier": 30
+      },
+      "8": {
+        "file": "policies/R08/POLICY.json",
+        "sha256": "c9795fa2286e1ae81702d36107712d9835d305a215f49c104fe473039c2a0f49",
+        "multiplier": 20
+      },
+      "9": {
+        "file": "policies/R09/POLICY.json",
+        "sha256": "d8b28b93ea27b8b1c0db3ea2654fe60341e9413f0b4a73afef14923d88b40fe0",
+        "multiplier": 30
+      },
+      "10": {
+        "file": "policies/R10/POLICY.json",
+        "sha256": "bc7381c95ca075dcf83707fe82d23ad06857fc25e1b1d61e15b34c8837034905",
+        "multiplier": 10
+      },
+      "11": {
+        "file": "policies/R11/POLICY.json",
+        "sha256": "a4aa5f5921db603d924e92097345739c4a77c0233a4f206f9674cdef957ea809",
+        "multiplier": 30
+      },
+      "12": {
+        "file": "policies/R12/POLICY.json",
+        "sha256": "3e1a0561913544bec500f81c003f216251ac3058b57f5de5a95d9f4dda45582b",
+        "multiplier": 30
+      },
+      "13": {
+        "file": "policies/R13/POLICY.json",
+        "sha256": "1bef1817ec6c9166b11a8f02b11be0b5535d4d49798ed0d4e50985e6d380ccd8",
+        "multiplier": 20
+      },
+      "14": {
+        "file": "policies/R14/POLICY.json",
+        "sha256": "3978ffe67e496eee79080ef5c549fe95bf4250094bc46ac6fc612889e8a1872a",
+        "multiplier": 30
+      },
+      "15": {
+        "file": "policies/R15/POLICY.json",
+        "sha256": "0b6d7a21e06d6d34662252889b776f60abf2112a907353b88c82e1e62626e4b6",
+        "multiplier": 30
+      },
+      "16": {
+        "file": "policies/R16/POLICY.json",
+        "sha256": "05c6aa975a8c05364d090352aea6f29bb4992ad5e7c5ad3160709b042c8d802e",
+        "multiplier": 30
+      },
+      "17": {
+        "file": "policies/R17/POLICY.json",
+        "sha256": "07417339694863da5a50b57fce9453fa97b0aac78a49e20bd4aa852df23f6d8f",
+        "multiplier": 30
+      },
+      "18": {
+        "file": "policies/R18/POLICY.json",
+        "sha256": "d888c2c6f88cdd09ab7a6d1faf87acb69d6efeafbb4529a506e6ed7702f3bd37",
+        "multiplier": 30
+      },
+      "19": {
+        "file": "policies/R19/POLICY.json",
+        "sha256": "f0fffe59eee565cbfc391a4e949d8272d1e5aa664515b452705c85fb95fc575f",
+        "multiplier": 30
+      },
+      "20": {
+        "file": "policies/R20/POLICY.json",
+        "sha256": "0884b6213b3274748f8b0f61a45859164502ceef0f19aa8b1e4cf790efd1b907",
+        "multiplier": 30
+      },
+      "21": {
+        "file": "policies/R21/POLICY.json",
+        "sha256": "9547b4d0a062de4b37f4c5d55da459310995d8444a8bdbac58d28c68a8885873",
+        "multiplier": 30
+      },
+      "22": {
+        "file": "policies/R22/POLICY.json",
+        "sha256": "1a2b1e049d012f8f39ec9562c615625893cb081df47da4cc6f749858fc24f644",
+        "multiplier": 30
+      },
+      "23": {
+        "file": "policies/R23/POLICY.json",
+        "sha256": "ad6fe4cd1ade33a8bdd5c39159a9744d93bec89efbf8edffbd0347779d61fbfd",
+        "multiplier": 30
+      },
+      "24": {
+        "file": "policies/R24/POLICY.json",
+        "sha256": "07bda71cc8f7877e62b62804f811551ef18b0523046dca690412cc55f4f0dedf",
+        "multiplier": 30
+      },
+      "25": {
+        "file": "policies/R25/POLICY.json",
+        "sha256": "e474269d2b1c3a732667a5afbb44780f5fa24e2db16b4e81f2c858f94f84505b",
+        "multiplier": 30
+      },
+      "26": {
+        "file": "policies/R26/POLICY.json",
+        "sha256": "ff91c59af05af76f9016aacfdca8efdc86b5626893b23a24d6a853473c23cb26",
+        "multiplier": 30
+      }
+    }
+  },
+  "8": {
+    "edition": "August_final_model/releases/AUGUST_MODEL_C_PRODUCTION_V1/20261213_v1",
+    "runtime": {
+      "POLICY_INDEX.json": "c17c41e3331c59bbc443c7db3b1b8c6f38a466ce8f2f7f89e45f52815e053b2e",
+      "apply_region.py": "598d7075b53b590f01960b94faa610d308eb2baf3fac7610d5d45abe2292d408",
+      "features.py": "85c605767b5d17b06713a5cc974b38ac75c55abce625d180f5441e41304700fb",
+      "package.py": "c7cc6592bdb9340980f59f311fb72008243fb4a056e1d59b8bb882cafbe0108e",
+      "regional.py": "aca8c103804300d1bac9c8ee3d5d251b87108cf2ab4e5c0bbb313902c65cf195"
+    },
+    "entries": {
+      "1": {
+        "file": "policies/R01/POLICY.json",
+        "sha256": "50faf4e7094d6f4d52693685cd4dde32995b11c43c46beed4c0062960c276a94",
+        "multiplier": 5
+      },
+      "2": {
+        "file": "policies/R02/POLICY.json",
+        "sha256": "9c746fcc9bd4b2150bafa2df0101320ba5cd6050fe094a779ddb4e4dc6186ced",
+        "multiplier": 10
+      },
+      "3": {
+        "file": "policies/R03/POLICY.json",
+        "sha256": "3691b2407098cbce8c482a3db4fd16bfd76221f501a7e7a1ba718a39400b2045",
+        "multiplier": 30
+      },
+      "4": {
+        "file": "policies/R04/POLICY.json",
+        "sha256": "0016cf9ab6aeff95185105a38275984876327ebf919b2c7d053362195ad143c9",
+        "multiplier": 30
+      },
+      "5": {
+        "file": "policies/R05/POLICY.json",
+        "sha256": "c60f6acef690b2ba81ca0420cc7741595694612baaaae2b4598497289c4fbaf7",
+        "multiplier": 30
+      },
+      "6": {
+        "file": "policies/R06/POLICY.json",
+        "sha256": "1037fdcfc957763ee2c10c23ecdbc89888707ff3037ab4c9c8a65801a3193333",
+        "multiplier": 3
+      },
+      "7": {
+        "file": "policies/R07/POLICY.json",
+        "sha256": "138176af23952ceb4e3848bf95f95002dfdbcc31082c1fea5a1b109d5a02054d",
+        "multiplier": 20
+      },
+      "8": {
+        "file": "policies/R08/POLICY.json",
+        "sha256": "3916265de0265fd17d2effff56510123ff63d451f46204f7c9a1cbca62b6077c",
+        "multiplier": 20
+      },
+      "9": {
+        "file": "policies/R09/POLICY.json",
+        "sha256": "00acad4d2dbba3a5b742217516fa71c9ab32ca596af708c30974f64b4d34da23",
+        "multiplier": 10
+      },
+      "10": {
+        "file": "policies/R10/POLICY.json",
+        "sha256": "8ccb8b933d492b30196e11d469fc84a8a51e2b7cf2d7c98f5b421a9d79885ab6",
+        "multiplier": 20
+      },
+      "11": {
+        "file": "policies/R11/POLICY.json",
+        "sha256": "d549bff3526e4b1b0a8986e863c6d8af762a86916fd094104e6fdf5257b5731d",
+        "multiplier": 3
+      },
+      "12": {
+        "file": "policies/R12/POLICY.json",
+        "sha256": "4fc728c4c40ccb4112786730f3be874ba13aa2bfac1d040d23410d846e16078c",
+        "multiplier": 30
+      },
+      "13": {
+        "file": "policies/R13/POLICY.json",
+        "sha256": "71ae67ff8b8abc45363c031464c07e459bf5ed73092e3a8700f48b30dc27dd59",
+        "multiplier": 30
+      },
+      "14": {
+        "file": "policies/R14/POLICY.json",
+        "sha256": "a91192a10975378a7d0ed2247cf5593e518d25724a83ed82ebeaf7529626e111",
+        "annual_multipliers": {
+          "2021": 30,
+          "2022": 30,
+          "2023": 1,
+          "2024": 1,
+          "2025": 20
+        }
+      },
+      "15": {
+        "file": "policies/R15/POLICY.json",
+        "sha256": "a45d1cf5b21122882d74e824ff86ede355de6a3ddc7392fdf56bea2686a23810",
+        "multiplier": 30
+      },
+      "16": {
+        "file": "policies/R16/POLICY.json",
+        "sha256": "f8b6ff62e238b30c18002f7a86a599a138a8d091417768f434ead378007159a7",
+        "multiplier": 30
+      },
+      "17": {
+        "file": "policies/R17/POLICY.json",
+        "sha256": "3f67dc04b4e7d3134e8e5264346b3eece3845bccc0713fdac0d5830a02de1ac8",
+        "multiplier": 30
+      },
+      "18": {
+        "file": "policies/R18/POLICY.json",
+        "sha256": "088da573cb71330f61919272116bd4cedcc39624f8e20e88e0a652987aab914e",
+        "multiplier": 30
+      },
+      "19": {
+        "file": "policies/R19/POLICY.json",
+        "sha256": "25ddecdfcc35eac067c00a89218236c9d74dba51148730308daca7df7b00d72d",
+        "multiplier": 20
+      },
+      "20": {
+        "file": "policies/R20/POLICY.json",
+        "sha256": "0fd334b72287c2059fb162300e8a411f4670553e56254486121407ecfbdc20cb",
+        "multiplier": 30
+      },
+      "21": {
+        "file": "policies/R21/POLICY.json",
+        "sha256": "c37d25c5eb418832de51b5b48e1b219c0ba592063df873417a8a053d6c8a07e7",
+        "multiplier": 30
+      },
+      "22": {
+        "file": "policies/R22/POLICY.json",
+        "sha256": "ee5cf8699a6310955da2ced593f263a1c1e14c797cc7c0c298861e96e3241004",
+        "multiplier": 20
+      },
+      "23": {
+        "file": "policies/R23/POLICY.json",
+        "sha256": "0e98db964e8a5683510981f1eee253f7bf16956ca1775c7e24ecce723c86d830",
+        "multiplier": 30
+      },
+      "24": {
+        "file": "policies/R24/POLICY.json",
+        "sha256": "aa3df13aa421791efb079410b905500b2ef94fedc0579347d9e0bf5da12b13e4",
+        "multiplier": 30
+      },
+      "25": {
+        "file": "policies/R25/POLICY.json",
+        "sha256": "b7194fe90373e13e187f6ee744bc03ac12cec8a879226b8dc1208121b08ceda4",
+        "multiplier": 30
+      },
+      "26": {
+        "file": "policies/R26/POLICY.json",
+        "sha256": "909fc3a2b54ed5433c0516efde9682f0030dbc7043c78487494d22bc2cfb4297",
+        "multiplier": 30
+      },
+      "27": {
+        "file": "policies/R27/POLICY.json",
+        "sha256": "2df2c24865887cd6d580e7486bcdf84e3e3020cc1bf5573cc5a72d8fa64f9147",
+        "multiplier": 30
+      },
+      "28": {
+        "file": "policies/R28/POLICY.json",
+        "sha256": "5cfdc1432982b35b9ed47ca8a467d4569c2defa9d02692836035b3bd6159663c",
+        "multiplier": 30
+      },
+      "29": {
+        "file": "policies/R29/POLICY.json",
+        "sha256": "1588c3c3b9888c9d487327f0037d29068817e56392ab338153cf7b3fe3178c0c",
+        "multiplier": 30
+      },
+      "30": {
+        "file": "policies/R30/POLICY.json",
+        "sha256": "18ca14f0ddaaae65df74400637e58ee9fb3f8a5f94ec65a167b977c19553b84f",
+        "multiplier": 30
+      }
+    }
+  },
+  "9": {
+    "edition": "September_Model_Production/20261213_v1",
+    "runtime": {
+      "POLICY_MASTER_REGISTRY.json": "67f20df32539f529429eaf4beadb959f003366b2d4e2053a3b40feb91ce2681d",
+      "issue_features.py": "40f939d47962d6bbae50fef832998773c69b4f29f9250fb0d98942525ad270ad",
+      "issue_policy.py": "01b38878e8cf0a67057fceeeab4c9b98e742db5635c466fd60dfdd84f1057498",
+      "library.py": "677802588c15e7142cf363f7fcbddfa00f7e4a4abc1d32942ec5241d49a29e95",
+      "package.py": "d454baabc210320c27eb2e33441cf33de4a9d2b7e4399b68b3c65a931e0f7d1f"
+    },
+    "entries": {
+      "1": {
+        "file": "policies/R01/rule_2025.json",
+        "sha256": "e846e424fe5710e707293237e0bdc6ad48c02467dbd0393f137f168200c2ad8f",
+        "multiplier": 5
+      },
+      "2": {
+        "file": "policies/R02/rule_2025.json",
+        "sha256": "41768483011bc50989602d33b339b67daa277e36ef5cc28d14fe2a0910faa9e2",
+        "multiplier": 5
+      },
+      "3": {
+        "file": "policies/R03/rule_2025.json",
+        "sha256": "82c82a9eab8d2840d1304a72199a18bd1ce04921bd10e5598104ba3788a9d50a",
+        "multiplier": 30
+      },
+      "4": {
+        "file": "policies/R04/rule_2025.json",
+        "sha256": "9f6bf037e33ebeea3d5b502b3e1e9c999707f1963a7f1d74b7594f70d790ab23",
+        "multiplier": 30
+      },
+      "5": {
+        "file": "policies/R05/rule_2025.json",
+        "sha256": "25568a082a35eb0771335c99bfdd35147cd398958c73d869dadce72e13bc2d0a",
+        "multiplier": 30
+      },
+      "6": {
+        "file": "policies/R06/rule_2025.json",
+        "sha256": "bb991278cab0b18e89e363b28cf5db1b2f3b520ec14d6d8658ded9a9b701fe2e",
+        "multiplier": 5
+      },
+      "7": {
+        "file": "policies/R07/rule_2025.json",
+        "sha256": "a9e2d7e87c7b197b48729d5df6901980e534139eb545b8c7701b733def835f97",
+        "multiplier": 10
+      },
+      "8": {
+        "file": "policies/R08/rule_2025.json",
+        "sha256": "702dec35d16d9b78175aeeec5104fdf08f1ae82025e5eee623aaf348acc34124",
+        "multiplier": 10
+      },
+      "9": {
+        "file": "policies/R09/rule_2025.json",
+        "sha256": "4278eed45394ebdf717a015cc2510eb6f346c3d8714e1bd8cbb2e1e21d9eba6e",
+        "multiplier": 5
+      },
+      "10": {
+        "file": "policies/R10/rule_2025.json",
+        "sha256": "5b594a18d7d4d2b06fd15c37c6136a10012d1729a072107c643a1748560dcbc3",
+        "multiplier": 30
+      },
+      "11": {
+        "file": "policies/R11/rule_2025.json",
+        "sha256": "c6d312398b40795ec06ab98d32ad2ff7ce9ff667b312361b2b6b7b0f34475d13",
+        "multiplier": 30
+      },
+      "12": {
+        "file": "policies/R12/rule_2025.json",
+        "sha256": "ca6abdaa759f338c89ec2e18d7488c5911835ec0510356b1e71e28c86fe268d0",
+        "multiplier": 5
+      },
+      "13": {
+        "file": "policies/R13/rule_2025.json",
+        "sha256": "abf2d9c8cc3e6902cf4a9bd1ce082b80cb581fca1bebdf88d2003ab7a1b6c92b",
+        "multiplier": 30
+      },
+      "14": {
+        "file": "policies/R14/rule_2025.json",
+        "sha256": "eaf1756b4ab0989fbe2b0dd65f9a34a91179066e9d4897b5ca0bb59c5d5b4de7",
+        "multiplier": 10
+      },
+      "15": {
+        "file": "policies/R15/rule_2025.json",
+        "sha256": "3ab1ac4aa919eaa687b2363c7aabef899949980931d2a5096a6a7443fa18a723",
+        "multiplier": 30
+      },
+      "16": {
+        "file": "policies/R16/rule_2025.json",
+        "sha256": "59de67b43ff6dda0bb92691e754bad3bc11f5c6ce5d77d44bb946f83bf67c680",
+        "multiplier": 30
+      },
+      "17": {
+        "file": "policies/R17/rule_2025.json",
+        "sha256": "313a7b42a90ce6f4b0e30ced61ca6939534abcb11887c27e63cc7a8f41d38a1e",
+        "multiplier": 30
+      },
+      "18": {
+        "file": "policies/R18/rule_2025.json",
+        "sha256": "cb44e5b521d86036cfa913e13896dad2aac8ffa0bd6bec59dac233849d4a8a73",
+        "multiplier": 30
+      },
+      "19": {
+        "file": "policies/R19/rule_2025.json",
+        "sha256": "1a6eca66cfe03f56b4d995db96958f72d899a9378d35a1319f0cb7b1a7579391",
+        "multiplier": 5
+      },
+      "20": {
+        "file": "policies/R20/rule_2025.json",
+        "sha256": "108801bf929140e2ad591699f6dc67b664c4669f72a196957d04854a379bb4c4",
+        "multiplier": 30
+      },
+      "21": {
+        "file": "policies/R21/rule_2025.json",
+        "sha256": "29f296ddf3ebf8e15436facf56895f5e9f271a7aa7d6db4990df0b1940557b01",
+        "multiplier": 30
+      },
+      "22": {
+        "file": "policies/R22/rule_2025.json",
+        "sha256": "07e437825217eee45dc2c540b247368a216e9776357087f270c9350391bedd13",
+        "multiplier": 10
+      },
+      "23": {
+        "file": "policies/R23/rule_2025.json",
+        "sha256": "743b97994c2439dbc2ce822fe0234e906794d8fbde0be010886bba7d2fc6ec71",
+        "multiplier": 30
+      },
+      "24": {
+        "file": "policies/R24/rule_2025.json",
+        "sha256": "ec189843159707d5217daaf3d9e4b8694579172649190cd2769601513161b1b4",
+        "multiplier": 30
+      },
+      "25": {
+        "file": "policies/R25/rule_2025.json",
+        "sha256": "9c69b852322eff5151b0c7056a508c86969aee9f63856620262c155fdbb01325",
+        "multiplier": 30
+      },
+      "26": {
+        "file": "policies/R26/rule_2025.json",
+        "sha256": "f6de4ac53340a8d8ecc502addc2379aa453037b88d85ae587a00adb50de43ff9",
+        "multiplier": 30
+      },
+      "27": {
+        "file": "policies/R27/rule_2025.json",
+        "sha256": "3e9d4e85a6db8c57f4ab51d7528c9b9ece120d54729610eafe19a8e3dc743881",
+        "multiplier": 30
+      },
+      "28": {
+        "file": "policies/R28/rule_2025.json",
+        "sha256": "e9af34654d4db565b0c0f79406e2ada8374b408fe4eb5436d0ee2515159c4147",
+        "multiplier": 30
+      }
+    }
+  },
+  "10": {
+    "edition": "October_Model_Production/20261213_v1",
+    "runtime": {
+      "POLICY_MASTER_REGISTRY.json": "72d1a68f96ffcbb877294bf7fdfb77768e17f2a0aad6d9ff439664e58a058d85",
+      "issue_features.py": "c966386772cd8983a1a7e38bceb357678bdb4d040b73bf543845eaf8189b0968",
+      "issue_policy.py": "f64b8755e842c75dbd360b7d1938f80d6acb78163d3e6da9b1f1907678cb7522",
+      "library.py": "2c460bf4030d679ca67badaaf0ce637d2c10e61af63dfb179e0a40b287adb1fd",
+      "package.py": "3d0788e04629848e0826f9f02d3d708dcafd94524f825e3dd9766e1f568d47bc"
+    },
+    "entries": {
+      "1": {
+        "file": "policies/R01/POLICY.json",
+        "sha256": "a2fff7936f97b472c42a7740fa1826a01a983d48e42ca553c3bf5b889752e06c",
+        "multiplier": 3
+      },
+      "2": {
+        "file": "policies/R02/POLICY.json",
+        "sha256": "650456a29548f450a5116704e7dc596f6929d455df67dc82af55d2dacda6e8e6",
+        "multiplier": 10
+      },
+      "3": {
+        "file": "policies/R03/POLICY.json",
+        "sha256": "6fffe3e8575fb06d8dd9dc8033d59a14beb4355177d09bc217786ff6867abb4d",
+        "multiplier": 3
+      },
+      "4": {
+        "file": "policies/R04/POLICY.json",
+        "sha256": "faf782f11f4b854c282b2844f0a8faa76cda7ad97a90960cae1b3a7985af66b6",
+        "multiplier": 10
+      },
+      "5": {
+        "file": "policies/R05/POLICY.json",
+        "sha256": "0d6a95d70d83df47b4637cf84ef8d0ad2f259be00e6c1da44f362be6c1c609de",
+        "multiplier": 10
+      },
+      "6": {
+        "file": "policies/R06/POLICY.json",
+        "sha256": "0599d3e06c1ec0e540d6e5798ab6aafd91ee8e2e781af82a794c6ecc6fdcae9c",
+        "multiplier": 30
+      },
+      "7": {
+        "file": "policies/R07/POLICY.json",
+        "sha256": "ae92bb808ec1ae6e9a561c2fde729db120d1630557f01651be5b600c036a19dd",
+        "multiplier": 5
+      },
+      "8": {
+        "file": "policies/R08/POLICY.json",
+        "sha256": "dbda899f255fc5568d268c527ec5b441a9e3742763e039aed3d4102829e746ce",
+        "multiplier": 10
+      },
+      "9": {
+        "file": "policies/R09/POLICY.json",
+        "sha256": "54b7a5130c1d69c6b01afcc4b4bf553d5a9c80a7f8fe3294968d63d281b9ce76",
+        "multiplier": 10
+      },
+      "10": {
+        "file": "policies/R10/POLICY.json",
+        "sha256": "522d1d0627973ce6c0e9237466642dbbfb0393f6e41216f4f1f1a63a2d6a4b50",
+        "multiplier": 10
+      },
+      "11": {
+        "file": "policies/R11/POLICY.json",
+        "sha256": "11872f6770f41a2e430dc211c12c6ba38ff59980c4ca76440129165b4c7061b9",
+        "multiplier": 3
+      },
+      "12": {
+        "file": "policies/R12/POLICY.json",
+        "sha256": "dcfaaf38daa30b055d621fc0c042d3a5660a5928810ebc0ec3dea5844f0a2fe2",
+        "multiplier": 10
+      },
+      "13": {
+        "file": "policies/R13/POLICY.json",
+        "sha256": "48992b74e2dc944f007a8150d74f78b669db1115dc6c29e8d14bb9bb01637695",
+        "multiplier": 30
+      },
+      "14": {
+        "file": "policies/R14/POLICY.json",
+        "sha256": "16ad818f74a64871249a7f002d4c19f683749af2ebab23205adc026eb64accd5",
+        "multiplier": 30
+      },
+      "15": {
+        "file": "policies/R15/POLICY.json",
+        "sha256": "141c20df8a90180f2ff73a88633cd87491fde949ec0deec2b147981ce891c3d2",
+        "multiplier": 30
+      },
+      "16": {
+        "file": "policies/R16/POLICY.json",
+        "sha256": "2130344a15835495cc70db91398fee91a7ad54e7cd5855ce56de147c1b7e49d8",
+        "multiplier": 30
+      },
+      "17": {
+        "file": "policies/R17/POLICY.json",
+        "sha256": "a1fdd9e78f525f56a421f09780beca373e0e96110d89cd7993702ff6b2bcc57c",
+        "multiplier": 30
+      },
+      "18": {
+        "file": "policies/R18/POLICY.json",
+        "sha256": "a9bddf52385ebc970627233f6900bd3fb50352bb6a15006a7db31f987046dcad",
+        "multiplier": 30
+      },
+      "19": {
+        "file": "policies/R19/POLICY.json",
+        "sha256": "6afb6d64b27c6c9af5e05580c98831f0b79a4c416de22c8cd845c328626102ca",
+        "multiplier": 10
+      },
+      "20": {
+        "file": "policies/R20/POLICY.json",
+        "sha256": "cf8f5d4b144fd3ba4a6a1978f8df8549a18c47889f723288c6a22b06d5cd22a4",
+        "multiplier": 10
+      },
+      "21": {
+        "file": "policies/R21/POLICY.json",
+        "sha256": "26772890705178dedf1da572533639a97bba09a379eb5d857cb22b2064735057",
+        "multiplier": 10
+      },
+      "22": {
+        "file": "policies/R22/POLICY.json",
+        "sha256": "026d24a2f109c71ce551f71fe9b1ff73e6ab79d0e785c68abe48953bb8998dbc",
+        "multiplier": 10
+      },
+      "23": {
+        "file": "policies/R23/POLICY.json",
+        "sha256": "1933d4747733cfafec43688b96e2439bc1dd874c6fee9603172895d669c2b1bf",
+        "multiplier": 10
+      },
+      "24": {
+        "file": "policies/R24/POLICY.json",
+        "sha256": "7bb1d7eb6afa4d3fc2d7dfab88324f8ecedc48b94a2deff67df775d3a0231227",
+        "multiplier": 10
+      },
+      "25": {
+        "file": "policies/R25/POLICY.json",
+        "sha256": "45fe59ccf77beeb247c85775d2d1508cd393bd7d89d195d5365cc8a33e759548",
+        "multiplier": 10
+      },
+      "26": {
+        "file": "policies/R26/POLICY.json",
+        "sha256": "d94107181e5ef0f445b82762d5b1dd80767d7c5f43c970d7d7d4d1b98750ad37",
+        "multiplier": 10
+      },
+      "27": {
+        "file": "policies/R27/POLICY.json",
+        "sha256": "04967992f5147303fe2aea5c3324a13b5730746859fa1d7675aa20fa19c9ca9f",
+        "multiplier": 10
+      },
+      "28": {
+        "file": "policies/R28/locked.json",
+        "sha256": "d6afe52dcbf050aa91deae78b552c4c3ec9fc8377faf019d8a0822bb04ea3609",
+        "multiplier": 10
+      }
+    }
+  },
+  "11": {
+    "edition": "November_Model_Production/20261214_v1",
+    "runtime": {
+      "POLICY_MASTER_REGISTRY.json": "3bfb041242984fb9899bd0a7dc35cfcc088b40770d3c02a2d09c717af8ce6a6d",
+      "issue_features.py": "2d401d53a7027ac70da7cf5e83152854e824eb806e0b6a1c5b6610e1180b39db",
+      "issue_policy.py": "3ad4dc2b59979c076ee0c6c85f68059a5e7433fcafe372279a38e32ab61936bb",
+      "library.py": "0bd9de4f5b1a85f43a445345e4c9b78eb5f4116875863f1e6d221a4883d651c9",
+      "package.py": "dbf1a3fb9d9daaa96d541125c82a80c7004969f349b5d6944d0c8834ff378a08"
+    },
+    "entries": {
+      "1": {
+        "file": "policies/R01_04/R01/POLICY.json",
+        "sha256": "064ed315839c75d2b4c5146f8d19640b50e1cb1d8ea36bfc0f9c232d2f8aa848",
+        "multiplier": 10
+      },
+      "2": {
+        "file": "policies/R01_04/R02/POLICY.json",
+        "sha256": "c72af788b991e68b9101050d494ea406385f70f536cca89fc1e58a3bc4cc4006",
+        "multiplier": 5
+      },
+      "3": {
+        "file": "policies/R01_04/R03/POLICY.json",
+        "sha256": "55b4ce3cb38d2fb5fb0f31c11669085aa5a5a407a7e91bb60956a97011bf9a0a",
+        "multiplier": 5
+      },
+      "4": {
+        "file": "policies/R01_04/R04/POLICY.json",
+        "sha256": "e1a0c87ee6e8a927680a584d140076d6cf67a4a409b49d02710b9879f78a7046",
+        "multiplier": 10
+      },
+      "5": {
+        "file": "policies/R05/POLICY.json",
+        "sha256": "2e0fc5ada07d14b5db36dd5532be9e92712d7355acbd3551d8d889b799c43db2",
+        "multiplier": 30
+      },
+      "6": {
+        "file": "policies/R06/POLICY.json",
+        "sha256": "6c5bd63361beee0000bdc4c0991d2babbd53e6268b3258487f2048ed57df0efe",
+        "multiplier": 20
+      },
+      "7": {
+        "file": "policies/R07/POLICY.json",
+        "sha256": "445b3b3ce2a1aff2be77a380172cc7416c78aa81803e1bc5fe609dab103167f3",
+        "multiplier": 3
+      },
+      "8": {
+        "file": "policies/R08/POLICY.json",
+        "sha256": "d9ffd5ed77265d73b5a8680014232fdb0190f3aa87f782489de7833dd1f48f4d",
+        "multiplier": 10
+      },
+      "9": {
+        "file": "policies/R09/POLICY.json",
+        "sha256": "4d33d2773085b788896648652c067962069dad6afb899e5932b1c03e6d89c57d",
+        "multiplier": 10
+      },
+      "10": {
+        "file": "policies/R10/POLICY.json",
+        "sha256": "76da6c8a7af10612f40236d66754dec24df4b8ec3986545189d08733478e3670",
+        "multiplier": 10
+      },
+      "11": {
+        "file": "policies/R11/POLICY.json",
+        "sha256": "5020a39c18672eab1c4704ede21d0a8f17dbc1c947fa0a48a399433a53fe3587",
+        "multiplier": 10
+      },
+      "12": {
+        "file": "policies/R12/POLICY.json",
+        "sha256": "5cd271a7313469da3c3183e07a6c4ac0565173c829b90bcdba52dbafc73aedd3",
+        "multiplier": 10
+      },
+      "13": {
+        "file": "policies/R13/POLICY.json",
+        "sha256": "25fc35cf0c002e76e06d0b742ed177f67eb1fa67d2f61ff58e1ead98cbc37973",
+        "multiplier": 10
+      },
+      "14": {
+        "file": "policies/R14/POLICY.json",
+        "sha256": "c8fd156859f4b07e1d995d3f0d5fc2a32c36cd1c663b4e3c98c411e5b2e0e15d",
+        "multiplier": 10
+      },
+      "15": {
+        "file": "policies/R15/POLICY.json",
+        "sha256": "374fe5429a4b9c36f1d1eea1787894e5f79b5b4cb78eb46e151ad62d411c3287",
+        "multiplier": 30
+      },
+      "16": {
+        "file": "policies/R16/POLICY.json",
+        "sha256": "cec49fd610cf2ddb5556e69d074af71d12a5462b464e4622eba3e20ac4176219",
+        "multiplier": 30
+      },
+      "17": {
+        "file": "policies/R17/POLICY.json",
+        "sha256": "f065d9947bdb65f1db92705ab6536e97d21db7676510cfe10498fca812121408",
+        "multiplier": 10
+      },
+      "18": {
+        "file": "policies/R18/POLICY.json",
+        "sha256": "dda212cf9b43ba77e474a84bc730a0cc414c98fc6fb45e8ff28a6c8257f62ba4",
+        "multiplier": 10
+      },
+      "19": {
+        "file": "policies/R19/POLICY.json",
+        "sha256": "79a5c38b7d8541528fe2321bca8430c129551cc307e5b0b0116a7d8cc8f9aaf1",
+        "multiplier": 20
+      },
+      "20": {
+        "file": "policies/R20/POLICY.json",
+        "sha256": "5f84df713bbcb8646ac1453c2814fdbc0a00b143bdceb1e674a3c956c276c737",
+        "multiplier": 10
+      },
+      "21": {
+        "file": "policies/R21/POLICY.json",
+        "sha256": "f9a019cd3e1b494d5efe16ba4687564b144549c86ec52afc2f68a44c556f6106",
+        "multiplier": 10
+      },
+      "22": {
+        "file": "policies/R22/POLICY.json",
+        "sha256": "62fb2f5be10bfdb9d902b00a1bac85f750a772064a643ae40bfbfc4776c81ae8",
+        "multiplier": 10
+      },
+      "23": {
+        "file": "policies/R23/POLICY.json",
+        "sha256": "2e60cdba86ab05f2aa8a447359df822171f9d1007ade5febdf1f16dbf93eaa3d",
+        "multiplier": 10
+      },
+      "24": {
+        "file": "policies/R24/POLICY.json",
+        "sha256": "1df3df343c0c4d4321441cf12075a252966a55898068879c0ba6e451a143723c",
+        "multiplier": 10
+      },
+      "25": {
+        "file": "policies/R25/POLICY.json",
+        "sha256": "40efaf0b72d24d5f3548df5842b5383bae568a889ce24feae8b70851b7b50b35",
+        "multiplier": 10
+      },
+      "26": {
+        "file": "policies/R26/POLICY.json",
+        "sha256": "173f867befec88cf33c0917e667cbf4211a850499cc8f407481ba37b6510bd9b",
+        "multiplier": 10
+      },
+      "27": {
+        "file": "policies/R27/POLICY.json",
+        "sha256": "00e78d458607080242c347f49623ed651d9c26aae8b4889a55135fbc4df567c7",
+        "multiplier": 10
+      },
+      "28": {
+        "file": "policies/R28/POLICY.json",
+        "sha256": "c981d127d6805d2a0e8207aa4c96f3426ef6f17cd091d8955fdc20c15b8bfb24",
+        "multiplier": 10
+      },
+      "29": {
+        "file": "policies/R29/POLICY.json",
+        "sha256": "6a9ccbbc442937f6bf77e845d10fa05ace9fd31dc841e6f96e14285c4f3d6923",
+        "multiplier": 10
+      },
+      "30": {
+        "file": "policies/R30/POLICY.json",
+        "sha256": "06a41a7b22292b6b63850e57aaae13e79acc73228363c4200ac2e1a35741d580",
+        "multiplier": 20
+      },
+      "31": {
+        "file": "policies/R31/POLICY.json",
+        "sha256": "12fcae454085205d556f5270a0eb3db1d4dc54f91e54c1b4ad7d48e3491ebca9",
+        "multiplier": 10
+      },
+      "32": {
+        "file": "policies/R32/POLICY.json",
+        "sha256": "b808d4825384c883d4ac3ebf66623b11aa4a5e3e2db575c9e3c084b3544fae06",
+        "multiplier": 10
+      }
+    }
+  },
+  "12": {
+    "edition": "December_final_model",
+    "entries": {
+      "1": {
+        "multiplier": 30,
+        "file": "policies/december/1.json"
+      },
+      "2": {
+        "multiplier": 10,
+        "file": "policies/december/2.json"
+      },
+      "3": {
+        "multiplier": 4,
+        "file": "policies/december/3.json"
+      },
+      "4": {
+        "multiplier": 8,
+        "file": "policies/december/4.json"
+      },
+      "5": {
+        "multiplier": 15,
+        "file": "policies/december/5.json"
+      },
+      "6": {
+        "multiplier": 15,
+        "file": "policies/december/6.json"
+      },
+      "7": {
+        "multiplier": 5,
+        "file": "policies/december/7.json"
+      },
+      "8": {
+        "multiplier": 12,
+        "file": "policies/december/8.json"
+      },
+      "9": {
+        "multiplier": 22,
+        "file": "policies/december/9.json"
+      },
+      "11": {
+        "multiplier": 10,
+        "file": "policies/december/11.json"
+      },
+      "12": {
+        "multiplier": 20,
+        "file": "policies/december/12.json"
+      },
+      "13": {
+        "multiplier": 30,
+        "file": "policies/december/13.json"
+      },
+      "14": {
+        "multiplier": 20,
+        "file": "policies/december/14.json"
+      },
+      "15": {
+        "multiplier": 20,
+        "file": "policies/december/15.json"
+      },
+      "16": {
+        "multiplier": 30,
+        "file": "policies/december/16.json"
+      },
+      "17": {
+        "multiplier": 1,
+        "file": "policies/december/17.json"
+      },
+      "18": {
+        "multiplier": 20,
+        "file": "policies/december/18.json"
+      },
+      "19": {
+        "multiplier": 10,
+        "file": "policies/december/19.json"
+      },
+      "20": {
+        "multiplier": 10,
+        "file": "policies/december/20.json"
+      },
+      "21": {
+        "multiplier": 20,
+        "file": "policies/december/21.json"
+      },
+      "22": {
+        "multiplier": 10,
+        "file": "policies/december/22.json"
+      },
+      "23": {
+        "multiplier": 10,
+        "file": "policies/december/23.json"
+      },
+      "24": {
+        "multiplier": 5,
+        "file": "policies/december/24.json"
+      },
+      "25": {
+        "multiplier": 20,
+        "file": "policies/december/25.json"
+      },
+      "26": {
+        "geographic_share": 0.9,
+        "file": "policies/december/26.json"
+      },
+      "27": {
+        "multiplier": 10,
+        "file": "policies/december/27.json"
+      },
+      "28": {
+        "multiplier": 30,
+        "file": "policies/december/28.json"
+      },
+      "29": {
+        "multiplier": 60,
+        "file": "policies/december/29.json"
+      },
+      "30": {
+        "multiplier": 30,
+        "file": "policies/december/30.json"
+      },
+      "31": {
+        "multiplier": 40,
+        "file": "policies/december/31.json"
+      },
+      "32": {
+        "multiplier": 3,
+        "file": "policies/december/32.json"
+      },
+      "33": {
+        "multiplier": 30,
+        "file": "policies/december/33.json"
+      },
+      "34": {
+        "multiplier": 20,
+        "file": "policies/december/34.json"
+      },
+      "35": {
+        "multiplier": 30,
+        "file": "policies/december/35.json"
+      },
+      "36": {
+        "multiplier": 30,
+        "file": "policies/december/36.json"
+      },
+      "37": {
+        "multiplier": 10,
+        "file": "policies/december/37.json"
+      },
+      "38": {
+        "multiplier": 15,
+        "file": "policies/december/38.json"
+      },
+      "39": {
+        "multiplier": 20,
+        "activity_floor": 50,
+        "file": "policies/december/39.json"
+      },
+      "10.0": {
+        "geographic_share": 0.9,
+        "file": "policies/december/10.0.json"
+      },
+      "10.1": {
+        "multiplier": 40,
+        "activity_floor": 50,
+        "file": "policies/december/10.1.json"
+      }
+    }
+  }
+}

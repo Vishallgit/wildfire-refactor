@@ -1,0 +1,37 @@
+{
+  "label": "26",
+  "geographic_blocks": 22764,
+  "budget": {"fraction": 0.9, "kind": "GEOGRAPHIC_FRACTION"},
+  "terminal_score_cap": null,
+  "required_features": [
+    "aspect_degrees_sin__runtime_standardized_mean",
+    "aspect_sin__mean",
+    "aspect_sin__runtime_standardized_mean",
+    "awra_dd__Sep_minus_previous_Sep",
+    "awra_etot__runtime_anomaly_lag05",
+    "awra_ss__runtime_anomaly_lag03",
+    "cape_dmax__raw_lag23",
+    "cape_dmax__runtime_absolute_lag23",
+    "model_C__full_G_percentile_rank",
+    "prior90complete__time_since_peak__recent3_yoy",
+    "tsf__latest12_mean",
+    "tsf__older12_mean",
+    "vegetation__native_mode"
+  ],
+  "stages": [
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"category_value": 25.0, "feature": "vegetation__native_mode", "operator": "=="}]}]},
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "aspect_degrees_sin__runtime_standardized_mean", "operator": ">=", "quantile": 0.5}]}]},
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "aspect_sin__mean", "operator": ">=", "quantile": 0.5}]}]},
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "tsf__older12_mean", "operator": ">=", "quantile": 0.75}]}]},
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "aspect_sin__runtime_standardized_mean", "operator": ">=", "quantile": 0.5}]}]},
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "cape_dmax__raw_lag23", "operator": "<=", "quantile": 0.25}]}]},
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "cape_dmax__runtime_absolute_lag23", "operator": "<=", "quantile": 0.25}]}]},
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_CAP_30", "conditions": [{"feature": "tsf__latest12_mean", "operator": "<=", "quantile": 0.25}]}]},
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "awra_ss__runtime_anomaly_lag03", "operator": ">=", "quantile": 0.75}]}]},
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "awra_etot__runtime_anomaly_lag05", "operator": "<=", "quantile": 0.25}]}]},
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "prior90complete__time_since_peak__recent3_yoy", "operator": ">=", "quantile": 0.5}]}]},
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "awra_dd__Sep_minus_previous_Sep", "operator": ">=", "quantile": 0.75}]}]},
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "model_C__full_G_percentile_rank", "operator": ">=", "quantile": 0.5}]}]},
+    {"combination": "AND", "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "model_C__full_G_percentile_rank", "operator": "<=", "quantile": 0.75}]}]}
+  ]
+}

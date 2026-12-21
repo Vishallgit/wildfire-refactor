@@ -1,0 +1,16 @@
+{
+  "label": "18",
+  "geographic_blocks": 79641,
+  "budget": {"activity_floor": null, "kind": "ACTIVITY", "multiplier": 20},
+  "terminal_score_cap": null,
+  "required_features": [
+    "prior90complete__time_since_peak__recent3_yoy",
+    "tsf__older12_mean",
+    "tsf__runtime_absolute_lag11"
+  ],
+  "stages": [
+    {"combination": "AND", "minimum_remaining": 1, "stop_at_most": 999, "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "tsf__older12_mean", "operator": ">=", "quantile": 0.75}]}]},
+    {"combination": "AND", "minimum_remaining": 1, "stop_at_most": 999, "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "tsf__runtime_absolute_lag11", "operator": ">=", "quantile": 0.75}]}]},
+    {"combination": "AND", "minimum_remaining": 501, "stop_at_most": 999, "rules": [{"wrapper": "SINGLE_NO_CAP", "conditions": [{"feature": "prior90complete__time_since_peak__recent3_yoy", "operator": ">=", "quantile": 0.5}]}]}
+  ]
+}

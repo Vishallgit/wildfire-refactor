@@ -1,0 +1,9 @@
+{
+  "label": "17",
+  "geographic_blocks": 57740,
+  "budget": {"activity_floor": null, "kind": "ACTIVITY", "multiplier": 1},
+  "terminal_score_cap": null,
+  "required_features": [],
+  "stages": [
+  ]
+}
