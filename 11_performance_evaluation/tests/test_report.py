@@ -39,6 +39,14 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             write_report(self.path, [result()])
 
+    def test_policy_window_and_october_adjustments_are_distinct(self):
+        write_report(self.path, [result(year=2024, month=10)])
+        page = self.path.read_text(encoding="utf-8")
+        self.assertIn("same calendar month in the preceding five years", page)
+        self.assertIn("fires observed in the forecast month", page)
+        self.assertIn('id="october" hidden>The October 2021–2025 forecasts include', page)
+        self.assertIn("V6 national adjustments", page)
+
     def test_sparse_records_keep_counts_only(self):
         rows = [
             result(year=2033, month=5, observed=0, matched=0, recall_pct=None),

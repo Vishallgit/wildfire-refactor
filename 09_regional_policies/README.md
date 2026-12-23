@@ -4,6 +4,24 @@ Run the final decisions for **12 months and 383 month–region combinations** on
 
 Use the same forecast year and regional layout across [Steps 4](../04_target_preparation/README.md), [5](../05_feature_extraction/README.md), [6](../06_feature_preprocessing/README.md), [7](../07_activity_model/README.md) and [8](../08_spatial_model/README.md). Supply real inputs and forecasts. The input placeholders in this repository contain no observations.
 
+## Which years inform each policy
+
+For each region, the annual alert policy uses fire behaviour in the **same calendar month in the preceding five years**. The forecast year is excluded. Candidate rules are checked against regional alert limits and coverage requirements before approval. Step 9 applies the approved rules and yearly settings without fitting them again.
+
+| Forecast year | Five reference years for the target month |
+|---|---|
+| 2021 | 2016–2020 |
+| 2022 | 2017–2021 |
+| 2023 | 2018–2022 |
+| 2024 | 2019–2023 |
+| 2025 | 2020–2024 |
+| 2026 | 2021–2025 |
+| 2027 | 2022–2026 |
+
+For example, the May 2024 policy used the five Mays from 2019 to 2023. [Step 11](../11_performance_evaluation/README.md) scores the forecast against May 2024 fires. For May 2025, May 2024 enters the reference window and May 2019 drops out.
+
+The table describes the policy reference period. Model training, predictor history and any additional inputs required by individual rules have their own date ranges. Check the settings below before running a new year. [October’s national adjustments](../10_national_forecast/october/README.md) are applied separately in Step 10B.
+
 ## 1. Install and check the package
 
 Run these commands from the repository root. Use Python 3.10–3.12, with assertions enabled. The examples use a Linux shell. Step 9 runs on the CPU. The package includes roughly 163 MB of selectors and fitted parameters.

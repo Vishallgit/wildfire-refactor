@@ -84,7 +84,9 @@ Comparisons use the calculated counts and the exact forecast and observation loc
 4. Count each observed location once per distance even if several alerts reach it. A single alert may match several observed locations. For example, three matched burns out of four give 75% recall regardless of how many alerts cover those three burns.
 5. Calculate **recall (%) = 100 × matched / observed**. For pooled results, add the counts first. A month with confirmed observations but no burns has undefined recall, shown as a blank in CSV and N/A in the report. A month with burns and no alerts scores 0%. Missing months or entirely unknown land observations stop the run.
 
-Step 10D checks whether the selected cells cover the forecast areas. Step 11 measures how many observed fires the forecasts reached. Recall alone cannot quantify false alarms. The historical October V6 settings used observed outcomes, so these scores describe retrospective performance.
+Step 10D checks whether the selected cells cover the forecast areas. Step 11 measures how many observed fires the forecasts reached. Recall alone cannot quantify false alarms.
+
+**2021–2025 is the evaluation period.** Each [regional policy](../09_regional_policies/README.md#which-years-inform-each-policy) uses observations for the same calendar month in the preceding five years. For example, the May 2024 policy used the five Mays from 2019 to 2023. Step 11 compares the resulting forecast with fires observed in May 2024. The October 2021–2025 scores include the separate V6 national adjustments from Step 10B.
 
 ## 6. Review the outputs
 

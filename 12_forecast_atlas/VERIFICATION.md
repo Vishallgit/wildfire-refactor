@@ -27,7 +27,7 @@ The replay covered all 60 monthly releases in 2021–2025, plus December 2026, J
 | January 2027 | 10,086 | 5,478 |
 | February 2027 | 2,653 | 2,723 |
 
-These checks establish reproducibility against the saved releases. No future recall has been inferred. Historical outcomes informed some policy choices, including October V6.
+These checks compare the atlas with the saved releases. The 2021–2025 scores measure historical recall. Each [regional policy](../09_regional_policies/README.md#which-years-inform-each-policy) uses the same calendar month in the preceding five years. The October 2021–2025 releases include the separate V6 national adjustments from Step 10B. Future recall remains unknown until observations are available.
 
 ## Repeat the checks
 

@@ -75,7 +75,11 @@ class AtlasPipelineTests(unittest.TestCase):
         (run,) = self.output.glob("atlas_*")
         manifest = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["status"], "COMPLETE")
-        self.assertIn("catalog.js", (run / "index.html").read_text(encoding="utf-8"))
+        page = (run / "index.html").read_text(encoding="utf-8")
+        self.assertIn("catalog.js", page)
+        self.assertIn("same calendar month in the preceding five years", page)
+        self.assertIn("fires observed in each forecast month", page)
+        self.assertIn("V6 national adjustments", page)
         catalog = js_object(run / "catalog.js", "window.CATALOG")
         self.assertEqual(catalog["radii"], [0, 5, 8, 10, 12, 15])
         (issue,) = catalog["issues"]

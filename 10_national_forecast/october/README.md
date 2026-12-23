@@ -81,6 +81,7 @@ option verifies the union, V2 and final ID sets using their hashes.
 | 2024 | 39,578 | 39,118 | 38,751 | 38,602 |
 | 2025 | 55,983 | — | — | 55,768 |
 
-Land correction and cell assignment follow this stage. These historical
-amendments were calibrated for particular years. Their historical scores
-should be interpreted separately from prospective validation.
+Step 10B applies year-specific V6 national adjustments to the October
+2021–2025 releases. These follow [Step 9](../../09_regional_policies/README.md#which-years-inform-each-policy),
+where each region’s October policy uses the five preceding Octobers.
+Land correction and cell assignment follow Step 10B.

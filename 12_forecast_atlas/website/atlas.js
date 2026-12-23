@@ -98,7 +98,7 @@
     const month = monthOf(current), word = scale === 'blocks' ? 'block' : '500 m cell';
     text('recall-title', names[month - 1] + ' ' + word + ' recall');
     text('recall-note', 'How many observed locations had a matching alert in each ' + names[month - 1] + '?' +
-      (month === 10 ? ' October 2021–2025 uses the retrospective V6 revision.' : ''));
+      (month === 10 ? ' The October 2021–2025 forecasts include the V6 national adjustments.' : ''));
     $('results-rows').replaceChildren();
     $('results-total').replaceChildren();
     const pool = {predicted: 0, observed: 0, hits: radii.map(() => 0)};

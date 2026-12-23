@@ -108,9 +108,11 @@ The coordinate files are sparse lists of positive alerts. An absent location cou
 
 ### Historical coverage
 
-The packaged history contains aggregate fire-positive block counts for each calendar month from 2004 through 2025, with January extending through 2026. It uses a fixed set of blocks where all eligible cells have observations in every reference year. Step 12 applies the same coverage mask to your own forecast. This explains why chart counts may be smaller than map totals. The reference period remains fixed for new issues.
+The packaged history contains aggregate fire-positive block counts for each calendar month from 2004 through 2025, with January extending through 2026. It uses a fixed set of blocks where all eligible cells have observations in every reference year. Step 12 applies the same coverage mask to your own forecast. This explains why chart counts may be smaller than map totals. The chart keeps this historical period fixed for new forecasts. The regional policy window moves forward each year.
 
-Each block centre determines its state and pyroregion. Unassigned coastal centres stay in Australia's total. These reporting areas are distinct from the 383 model regions. December uses the split 40-region map. Historical October uses the final V6 corrections. Historical outcomes informed policy selection, so these scores describe retrospective performance.
+Each block centre determines its state and pyroregion. Unassigned coastal centres stay in Australia's total. These reporting areas are distinct from the 383 model regions. December uses the split 40-region map.
+
+The atlas shows **2021–2025** as the historical evaluation period. Each [regional policy](../09_regional_policies/README.md#which-years-inform-each-policy) uses fire observations for the same calendar month in the preceding five years. The atlas measures recall against fires observed in the forecast month. The October 2021–2025 maps and scores include the separate V6 national adjustments from Step 10B.
 
 See [geographic data and attribution](geography/README.md) for the source and meaning of each packaged asset.
 

@@ -33,6 +33,12 @@ Follow all 12 steps with the January 2027 worked example. The manual includes se
 
 **December now has 40 model regions.** Use `10.0` (outer) and `10.1` (middle) as separate labels. If you have outputs from the former combined December region `10`, follow the [December update instructions](03_spatial_preparation/README.md#december-region-10) before running the models. January through November are unchanged.
 
+## How the five-year policy window works
+
+Each region’s annual alert policy uses fire observations for the **same calendar month in the preceding five years**. For May 2024, the policy used observations from May 2019, May 2020, May 2021, May 2022 and May 2023. [Step 9](09_regional_policies/README.md#which-years-inform-each-policy) applies the approved settings for the forecast year.
+
+**2021–2025 is the evaluation period.** Step 11 compares each of the 60 monthly forecasts with fires observed in its target month. May 2024 observations first enter the policy window for May 2025.
+
 ## What the historical checks establish
 
 The [regional comparison](09_regional_policies/VERIFICATION.md) matched all 1,755 original selections and 1,260 final policy selections. The other 495 final selections lack the historical predictors needed for an independent replay. The [national filter](10_national_forecast/VERIFICATION.md) matched 53 of 63 releases in full. January and July 2021–2025 have partial checks because some historical ranks are unavailable.

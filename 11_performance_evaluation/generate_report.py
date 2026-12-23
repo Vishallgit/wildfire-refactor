@@ -140,8 +140,10 @@ li {margin:8px 0}
     <li>Forecasts awaiting observations have no recall score. Step 10D checks coverage of
       the original alerts. Step 11 compares alerts with observed burns. Recall alone
       cannot measure false alarms.</li>
-    <li id="october" hidden>October 2021–2025 uses the V6 revision. Historical outcomes
-      informed that revision, so interpret those scores as retrospective.</li>
+    <li>Each regional policy uses fire observations for the same calendar month in the preceding five years.
+      Recall compares alerts with fires observed in the forecast month.</li>
+    <li id="october" hidden>The October 2021–2025 forecasts include the year-specific V6 national adjustments
+      applied after regional selection.</li>
   </ul>
 </section>
 </main>

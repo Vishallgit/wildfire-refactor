@@ -10,7 +10,9 @@
 4. For January through November, all 110 archived per-observation match arrays agreed byte for byte. The December records provided locations and counts without the original per-location flags. For all 498,908 December block and cell observations, a separate check searched by three-dimensional Earth-centred chord distance, evaluated candidate pairs directly on WGS84 and reproduced every match bit. This independent calculation supplements the December comparisons with saved totals.
 5. Reopen the 120 exported match arrays and recount the bits for every distance. Recalculate the predicted, observed, matched and missed counts for all 216 pooled summaries from the monthly CSV. Both full runs produced identical result and pooled CSV checksums.
 
-The comparison checks the implementation against the historical releases. October V6 incorporated historical outcomes, so its retrospective scores should not be treated as an independent estimate of performance on future fires. Forecasts outside 2021–2025 are excluded from this comparison.
+The 60 forecast months from 2021 to 2025 define the evaluation period. Each [regional policy](../09_regional_policies/README.md#which-years-inform-each-policy) draws on the same calendar month in the preceding five years. The October releases also include the year-specific V6 national adjustments from Step 10B.
+
+Matching the saved results verifies the scoring calculations for these releases. It does not establish how well future forecasts will perform.
 
 ## All 60 months pooled
 
