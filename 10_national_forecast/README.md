@@ -47,7 +47,7 @@ python 10_national_forecast/generate_forecast.py --month July --year 2025 \
   --policies-dir "$POLICIES" --union-only --output-dir "$NATIONAL"
 ~~~
 
-This command needs only Step 9. It reads the original and policy selections, checks the per-region union and emits one record per unique block. A block flagged by the original model in one region and by policy in another has both flags. Both contributing region lists are preserved. Step 10A never adds candidate-only blocks. It treats December `10.0` and `10.1` as distinct strings.
+This command needs only Step 9. It reads the model-based and policy selections, checks the per-region union and emits one record per unique block. A block carries both flags if it appears in the model-based selection for one region and the policy selection for another. Both contributing region lists are preserved. Step 10A never adds candidate-only blocks. It treats December `10.0` and `10.1` as distinct strings.
 
 ## 4. Produce national selections
 
@@ -71,7 +71,7 @@ For a new forecast, change the year and all paths together. Complete the [annual
 
 ## 5. Understand each filter
 
-For January through November, any block flagged by a regional policy enters the policy group, including blocks selected by both sources. Other blocks form the original-only group. Most months divide the policy group into A and B. The table describes A. B contains the remaining policy blocks.
+For January through November, any block flagged by a regional policy enters the policy group, including blocks selected by both sources. Blocks selected only by the models form the model-only group. Most months divide the policy group into A and B. The table describes A. B contains the remaining policy blocks.
 
 | Month | Regions | Group A or special treatment |
 | --- | ---: | --- |
@@ -79,7 +79,7 @@ For January through November, any block flagged by a regional policy enters the 
 | [February](policies/02.json) | 38 | Top context score in each occupied 5 × 5 tile |
 | [March](policies/03.json) | 35 | Top context score in each occupied 5 × 5 tile |
 | [April](policies/04.json) | 33 | Activity rate at or above the 50th percentile |
-| [May](policies/05.json) | 29 | Both original and policy flags set |
+| [May](policies/05.json) | 29 | Both model and policy flags set |
 | [June](policies/06.json) | 25 | March dryness at or above the 50th percentile |
 | [July](policies/07.json) | 26 | Top context score in each occupied 5 × 5 tile |
 | [August](policies/08.json) | 30 | Top context score in each occupied 5 × 5 tile |
@@ -90,7 +90,7 @@ For January through November, any block flagged by a regional policy enters the 
 
 Tile winners maximise twice the activity rate rank plus three times the policy density rank minus the union density rank plus the agreement flag. Then each group has its own ranking weights. Higher scores come first. Equal scores favour smaller global block IDs.
 
-Each group's limit is `min(group size, reference count × keep_bp // 10000)`. The reference may be the group itself, all policy blocks, all original blocks including overlaps, or the full union. Unused places do not transfer to another group. For example, in July 2025 the 19,407-block union produced 519 original-only, 2,076 A and 6,571 B alerts. The resulting 9,166 blocks still need the land check.
+Each group's limit is `min(group size, reference count × keep_bp // 10000)`. The reference may be the group itself, all policy blocks, all model-based alerts including overlaps, or the full union. Unused places do not transfer to another group. For example, in July 2025 the 19,407-block union produced 519 model-only, 2,076 A and 6,571 B alerts. The resulting 9,166 blocks still need the land check.
 
 ### October version selection
 
@@ -113,7 +113,7 @@ Use only directories whose top-level `manifest.json` says `COMPLETE`. A failed c
 | `filtered.csv`, `filtered.npy` | National alerts after Step 10B. Omitted in union-only mode. |
 | `v2.csv`, `v2.npy` | October V2 intermediate selections when applying V6 |
 | `panel.npz` | Optional local ranking inputs for January–November |
-| `summary.json` | Original, policy and overlap counts, decisions, checksums and comparison status |
+| `summary.json` | Model-based, policy and overlap counts, decisions, checksums and comparison status |
 
 The CSV includes the year, month, global block ID, centre latitude and longitude, model and policy flags, and JSON lists of contributing region labels. A flag describes the alert source. It is not a probability. An absent row means the list did not select that block. The NPY files contain the same IDs as signed 64-bit integers.
 

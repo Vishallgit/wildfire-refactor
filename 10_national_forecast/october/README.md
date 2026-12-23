@@ -26,8 +26,8 @@ decisions and national quota, with the year-specific caps supplied to Step 9.
    and 100%. Historical replacement leaves the other 27 regional policies
    unchanged by computing their neighbourhoods with the earlier R03 decision.
    Prospective runs propagate the new decision in region order.
-2. Step 10A merges the 28 original and regional policy branches by global
-   block ID. Step 10B applies the October [V2 quotas](../policies/10.json).
+2. Step 10A merges model-based and policy alerts from all 28 regions by
+   global block ID. Step 10B applies the October [V2 quotas](../policies/10.json).
 3. For V6, this module then applies the amendments for that issue year.
    Only blocks contributed by a single region across both branches can
    change. The amendments never create an ID outside the Step 10A union.
@@ -38,8 +38,8 @@ decisions and national quota, with the year-specific caps supplied to Step 9.
 | 2021 | V3 drying and sparse neighbourhood tests | V5 | V6 |
 | 2022 | V4 vegetation, time since fire and soil moisture tests | V5 | V6 |
 | 2023 | Unchanged | Unchanged | V6 from the regional policy branch |
-| 2024 | V4 vegetation, time since fire and soil moisture tests | V5 | V6 with original-block support |
-| 2025 | Unchanged | Unchanged | V6 with original-block support |
+| 2024 | V4 vegetation, time since fire and soil moisture tests | V5 | V6 with support from model-based alerts |
+| 2025 | Unchanged | Unchanged | V6 with support from model-based alerts |
 
 ## Inputs and calculation
 
@@ -59,7 +59,7 @@ uses no fire observations from the forecast month.
 - V6 retains 40%, 54%, 31%, 38% and 38% of the eligible Region 4 blocks
   from 2021 through 2025. In 2023 the eligible set is the policy branch.
   Other years use national survivors. In 2024 and 2025 a second pass can
-  restore up to 10 and 40 original blocks respectively with nearby support.
+  restore up to 10 and 40 model-based alerts respectively with nearby support.
 - Short distances use WGS84 surface measurements. The wider smoothing windows
   use Earth-centred chord distances. Integer quotas round down. Ties favour
   lower block IDs for retention and lower minimum IDs for retained groups.

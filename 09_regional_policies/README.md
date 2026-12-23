@@ -92,7 +92,7 @@ python 09_regional_policies/apply_policies.py --month July --year 2025 --region 
   --scratch-dir "$WORK" --output-dir /data/policy_results
 ~~~
 
-To inspect just the original and expanded lists, supply the Step 7 and 8 runs with `--candidates-only`. August region 14 still needs a reviewed multiplier for a new year.
+To inspect just the model-based and expanded lists, supply the Step 7 and 8 runs with `--candidates-only`. August region 14 still needs a reviewed multiplier for a new year.
 
 ~~~sh
 python 09_regional_policies/apply_policies.py --month January --year 2025 \
@@ -110,7 +110,7 @@ python 09_regional_policies/apply_policies.py --month all --year 2025 \
   --scratch-dir "$WORK" --output-dir /data/policy_results
 ~~~
 
-The runner ranks each region's blocks by descending spatial logit and resolves ties by ascending global block ID. The original count uses the activity mean rounded half up in January–November and rounded up in December. The candidate budget follows the region's specific multiplier, activity floor, geographic fraction or seeded count. The final filters apply in their released order. The code includes the calculations necessary to apply the rules, including historical risk estimates where required. It contains no policy search workflow.
+The runner ranks each region's blocks by descending spatial logit and resolves ties by ascending global block ID. The model-based alert count uses the activity mean rounded half up in January–November and rounded up in December. The candidate budget follows the region's specific multiplier, activity floor, geographic fraction or seeded count. The final filters apply in their released order. The code includes the calculations necessary to apply the rules, including historical risk estimates where required. It contains no policy search workflow.
 
 ## 6. Prepare a new year
 
@@ -137,11 +137,11 @@ Even with complete annual settings, some rules only apply to specific candidate 
 
 | Month and region | Approved limits |
 |---|---|
-| February region 30 | Fewer than 50 candidates except in 2027. The 2027 rule requires 503 candidates and 17 original alerts, and keeps the top 90 candidates. |
+| February region 30 | Fewer than 50 candidates except in 2027. The 2027 rule requires 503 candidates and 17 model-based alerts, and keeps the top 90 candidates. |
 | August regions 23, 25, 26 and 30 | Fewer than 50 candidates per region. |
 | September regions 17 and 25, November region 25 | Fewer than 50 candidates per region. November region 4 applies its removal sequence even below 50. |
 
-If selection stops because a pool is outside these limits or a filter cannot meet its required count, use `--candidates-only` to inspect the original and expanded lists. Check the month, year, region, inputs and annual settings. Correct any input error and rerun. If the counts are valid, record them and request a reviewed rule for that issue. Do not truncate the pool or use a partial result.
+If selection stops because a pool is outside these limits or a filter cannot meet its required count, use `--candidates-only` to inspect the model-based and expanded lists. Check the month, year, region, inputs and annual settings. Correct any input error and rerun. If the counts are valid, record them and request a reviewed rule for that issue. Do not truncate the pool or use a partial result.
 
 ## 7. Inspect the output and check predictions
 
@@ -149,7 +149,7 @@ The command prints a new directory under `--output-dir`. Only use a run with `st
 
 | File under `MM_month/Rnn/` | Contents |
 |---|---|
-| `original.csv` | Original 1× model alerts in rank order |
+| `original.csv` | Model-based alerts (1×) in rank order before policy filtering |
 | `candidates.csv` | Starting list for the policy |
 | `policy.csv` | Final regional policy alerts |
 | `combined.csv` | Union by block ID with separate model and policy flags |
@@ -158,7 +158,7 @@ The command prints a new directory under `--output-dir`. Only use a run with `st
 
 CSV coordinates are full 4 × 4 block centres. A block spanning two regional boundaries may occur in both regions. Preserve those records for national consolidation. A candidates-only run omits the final two lists.
 
-**Compare a known forecast.** Add `--compare` to a full selection for January–November 2021–2025, December 2026 or February 2027. The runner computes the original and final policy selections first, then checks both sets of IDs against the [saved reference hashes](policies/reference.json) or the [original October Region 3 record](policies/october_v1.json). A mismatch stops the run. Use the matching input vintage and model scores. A new training run or revised data may give different results.
+**Compare a known forecast.** Add `--compare` to a full selection for January–November 2021–2025, December 2026 or February 2027. The runner computes the model-based and final policy selections first, then checks both sets of IDs against the [saved reference hashes](policies/reference.json) or the [original October Region 3 record](policies/october_v1.json). A mismatch stops the run. Use the matching input vintage and model scores. A new training run or revised data may give different results.
 
 **Optional archive replay.** Users with a local copy of the original pre-outcome data can replay a saved issue without rebuilding Steps 4–8. This separate input reader recognises the [original folder layout](policies/archive_layout.json). The code and fitted filters still come from this checkout. Some historical predictors were deleted, so availability differs by region.
 

@@ -10,7 +10,7 @@ The result is a sorted array of unique national block IDs and a receipt containi
 
 ## Selection sequence
 
-1. **Regional scores.** Check that the original alerts are the highest scoring blocks, breaking ties by ascending ID. For a region containing `n` blocks and `k` original alerts, the rate score is `log((k + 0.5) / n)`. For logit `s`, spatial mass is `log(k + 0.5) + 0.5 × s − logsumexp(0.5 × all regional logits)`.
+1. **Regional scores.** Check that the model-based alerts are the highest scoring blocks, breaking ties by ascending ID. For a region containing `n` blocks and `k` model-based alerts, the rate score is `log((k + 0.5) / n)`. For logit `s`, spatial mass is `log(k + 0.5) + 0.5 × s − logsumexp(0.5 × all regional logits)`.
 2. **National union.** Merge each global block once. Record the presence of each branch and take the maximum of each score independently across contributing regions. Percentile ranks use average ranks for ties, subtract 0.5 and divide by the number of national blocks.
 3. **Groups.** Count opposite-branch neighbours within a 10 km Earth-centred WGS84 chord distance. A shared block counts policy neighbours, including itself. The support bins are zero, one, two to five, and six or more. Combine origin (model only, policy only, both), support bin and rate quintile into a group ID using `(4 × origin + support) × 5 + quintile`, with all indices starting at zero. Remove the fixed group IDs in `REMOVED_GROUPS`.
 4. **Model-only reductions.** Drop the lowest 26 per thousand of the remaining model-only alerts by raw-score percentile. Then drop the lowest 20 per thousand of the survivors using 65% rate percentile and 35% spatial-mass percentile. Round the number removed down after each pass. Smaller IDs win ties.

@@ -1,6 +1,6 @@
 # April and May policy application
 
-Use the [Step 9 runner](../../README.md) to produce forecast files. The regional functions here return the policy branch in selection order. The runner combines it with the original model branch.
+Use the [Step 9 runner](../../README.md) to produce forecast files. The regional functions here return the policy branch in selection order. The runner combines it with the model-based selection branch.
 
 ## New forecasts
 
